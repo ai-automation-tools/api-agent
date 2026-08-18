@@ -54,7 +54,7 @@
     "base_url": "https://api.worldbank.org",
     "status": "validated",
     "research_use_cases": ["country indicators", "economic development", "population and GDP"],
-    "supported_operations": ["search_indicators"],
+    "supported_operations": ["search_indicators", "get_indicator_values"],
     "risk_notes": ["Indicator search is broad; follow-up data calls should use selected indicator IDs."],
     "source_catalogs": ["curated"]
   },

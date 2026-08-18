@@ -16,13 +16,26 @@ class WorldBankAdapter(APIAdapter):
             description="Search World Bank indicators by text.",
             required_params=["q"],
             optional_params=["limit"],
-        )
+        ),
+        "get_indicator_values": OperationSpec(
+            name="get_indicator_values",
+            description="Fetch World Bank indicator values for a country or country group.",
+            required_params=["country", "indicator"],
+            optional_params=["date", "limit", "mrv", "mrnev"],
+        ),
     }
 
-    async def run(self, operation: str, params: dict[str, Any]) -> ResultEnvelope:
-        if operation != "search_indicators":
-            raise ValueError(f"Unsupported World Bank operation: {operation}")
+    def default_operation(self) -> str:
+        return "search_indicators"
 
+    async def run(self, operation: str, params: dict[str, Any]) -> ResultEnvelope:
+        if operation == "search_indicators":
+            return await self._search_indicators(params)
+        if operation == "get_indicator_values":
+            return await self._get_indicator_values(params)
+        raise ValueError(f"Unsupported World Bank operation: {operation}")
+
+    async def _search_indicators(self, params: dict[str, Any]) -> ResultEnvelope:
         query = str(params["q"]).lower()
         limit = int(params.get("limit", 10))
         payload, source_url = await self._get_json(
@@ -60,3 +73,47 @@ class WorldBankAdapter(APIAdapter):
             raw_payload=payload,
         )
 
+    async def _get_indicator_values(self, params: dict[str, Any]) -> ResultEnvelope:
+        country = str(params["country"]).lower()
+        indicator = str(params["indicator"]).upper()
+        limit = int(params.get("limit", 10))
+        request_params: dict[str, Any] = {"format": "json"}
+        if "mrv" not in params and "mrnev" not in params:
+            request_params["per_page"] = limit
+        for optional_name in ("date", "mrv", "mrnev"):
+            if optional_name in params and params[optional_name] is not None:
+                request_params[optional_name] = params[optional_name]
+
+        payload, source_url = await self._get_json(
+            f"/v2/country/{country}/indicator/{indicator}", params=request_params
+        )
+        raw_items = payload[1] if isinstance(payload, list) and len(payload) > 1 else []
+        records = [
+            {
+                "country": item.get("country", {}).get("value"),
+                "country_id": item.get("country", {}).get("id"),
+                "countryiso3code": item.get("countryiso3code"),
+                "indicator_id": item.get("indicator", {}).get("id"),
+                "indicator_name": item.get("indicator", {}).get("value"),
+                "date": item.get("date"),
+                "value": item.get("value"),
+                "unit": item.get("unit"),
+                "obs_status": item.get("obs_status"),
+                "decimal": item.get("decimal"),
+            }
+            for item in raw_items[:limit]
+        ]
+
+        query = {"country": country, "indicator": indicator, "limit": limit}
+        for optional_name in ("date", "mrv", "mrnev"):
+            if optional_name in request_params:
+                query[optional_name] = request_params[optional_name]
+
+        return make_envelope(
+            source_api=self.api_id,
+            source_url=source_url,
+            query=query,
+            records=records,
+            warnings=[] if records else ["No indicator values found for the requested country."],
+            raw_payload=payload,
+        )
