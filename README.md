@@ -80,7 +80,7 @@ See [**API Agent Commands**](Docs/development/commands.md) for the full command 
 | Area | What it holds |
 |:---|:---|
 | [**📚 Docs**](Docs/README.md) | User guide, development notes, command reference, roadmap, changelog, and repo-local skill rules. |
-| [**⚙️ Config**](config/api_registry.seed.json) | Curated API registry metadata, local overrides, and research profiles. |
+| [**⚙️ Config**](config/api_registry.seed.json) | Curated API registry metadata, local overrides, category taxonomy, and research profiles. |
 | [**🐍 Source**](src/api_agent/) | Catalog search, planner logic, adapter execution, normalization, citations, CLI, and MCP server code. |
 | [**🔌 Adapters**](src/api_agent/adapters/) | Allowlisted API clients for Open Library, REST Countries, Open-Meteo, World Bank, and Nominatim. |
 | [**🧪 Tests**](tests/) | Focused coverage for catalog loading, planner ranking, executor dispatch, result history, and mocked-HTTP adapter normalization. |

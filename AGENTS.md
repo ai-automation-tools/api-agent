@@ -23,7 +23,7 @@ Do not model this repo as an agent with dozens of unrelated raw API tools. The r
 |:---|:---|
 | [**README.md**](README.md) | Project front door, quick start, current API coverage, and validation commands. |
 | [**Docs/**](Docs/README.md) | User guide, development notes, architecture, commands, roadmap, changelog, and repo-local skill specification. |
-| [**config/**](config/api_registry.seed.json) | API registry seed, local overrides, and research profiles. |
+| [**config/**](config/api_registry.seed.json) | API registry seed, local overrides, category taxonomy, and research profiles. |
 | [**src/api_agent/**](src/api_agent/) | Catalog, planner, executor, normalization, citations, CLI, and MCP server. |
 | [**src/api_agent/adapters/**](src/api_agent/adapters/) | API-specific allowlisted execution. |
 | [**scripts/**](scripts/) | Catalog refresh, validation, smoke testing, and local skill helpers. |
