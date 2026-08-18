@@ -3,10 +3,11 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from api_agent.models import APIEntry
+from api_agent.models import APIEntry, CategoryEntry
 
 DEFAULT_SEED_PATH = Path("config/api_registry.seed.json")
 DEFAULT_LOCAL_PATH = Path("config/api_registry.local.json")
+DEFAULT_CATEGORIES_PATH = Path("config/api_categories.json")
 
 
 class Catalog:
@@ -65,3 +66,40 @@ class Catalog:
             counts[entry.status] = counts.get(entry.status, 0) + 1
         return dict(sorted(counts.items()))
 
+
+class CategoryTaxonomy:
+    """The controlled vocabulary every catalog entry's category must resolve to."""
+
+    def __init__(self, categories: list[CategoryEntry]) -> None:
+        self.categories = categories
+        self.by_id = {category.id: category for category in categories}
+
+    @classmethod
+    def load(cls, path: Path | str = DEFAULT_CATEGORIES_PATH) -> CategoryTaxonomy:
+        raw_categories = json.loads(Path(path).read_text(encoding="utf-8"))
+        categories = [CategoryEntry.model_validate(raw) for raw in raw_categories]
+        counts: dict[str, int] = {}
+        for category in categories:
+            counts[category.id] = counts.get(category.id, 0) + 1
+        duplicates = sorted(cid for cid, count in counts.items() if count > 1)
+        if duplicates:
+            raise ValueError(f"Duplicate category ids: {duplicates}")
+        return cls(categories)
+
+    def get(self, category_id: str) -> CategoryEntry:
+        try:
+            return self.by_id[category_id]
+        except KeyError as exc:
+            raise KeyError(f"Unknown category id: {category_id}") from exc
+
+    def hints_for(self, category_id: str) -> list[str]:
+        category = self.by_id.get(category_id)
+        return category.query_hints if category else []
+
+    def unknown_categories(self, catalog: Catalog) -> list[dict[str, str]]:
+        """Catalog entries whose category is not part of the taxonomy."""
+        return [
+            {"api": entry.id, "category": entry.category}
+            for entry in catalog.entries
+            if entry.category not in self.by_id
+        ]

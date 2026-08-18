@@ -1,21 +1,15 @@
 from __future__ import annotations
 
-from api_agent.catalog import Catalog
+from api_agent.catalog import Catalog, CategoryTaxonomy
 from api_agent.models import APIEntry, ResearchPlan
-
-CATEGORY_HINTS = {
-    "Books": ["book", "author", "isbn", "publication", "novel"],
-    "Economics / finance": ["gdp", "population", "country", "income", "economic", "indicator"],
-    "Weather / environment": ["weather", "forecast", "temperature", "climate", "rain"],
-    "Geography / places": ["place", "city", "coordinate", "latitude", "longitude", "geocode"],
-}
 
 STOPWORDS = {"a", "an", "and", "by", "for", "from", "in", "of", "on", "the", "to", "with"}
 
 
 class Planner:
-    def __init__(self, catalog: Catalog) -> None:
+    def __init__(self, catalog: Catalog, taxonomy: CategoryTaxonomy | None = None) -> None:
         self.catalog = catalog
+        self.taxonomy = taxonomy or CategoryTaxonomy.load()
 
     def plan(
         self,
@@ -79,8 +73,7 @@ class Planner:
         scored.sort(key=lambda pair: (-pair[0], pair[1].name))
         return [entry for _, entry in scored]
 
-    @staticmethod
-    def _category_score(entry: APIEntry, query_terms: set[str]) -> int:
-        hints = CATEGORY_HINTS.get(entry.category, [])
+    def _category_score(self, entry: APIEntry, query_terms: set[str]) -> int:
+        hints = self.taxonomy.hints_for(entry.category)
         return sum(2 for hint in hints if hint in query_terms)
 
