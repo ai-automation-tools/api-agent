@@ -1,0 +1,86 @@
+# AGENTS.md
+
+## Project Purpose
+
+Build this repository as a registry-driven API research agent. Keep the tool surface small: catalog search, research planning, allowlisted adapter execution, plan execution, and result summarization.
+
+Do not model this repo as an agent with dozens of unrelated raw API tools. The registry and adapters are the boundary.
+
+## Architecture Rules
+
+- Add new public APIs to `config/api_registry.seed.json` or `config/api_registry.local.json` before wiring execution.
+- Execute external APIs only through adapters in `src/api_agent/adapters/`.
+- Do not add a default arbitrary `http_get(url=...)` tool. Keep any generic HTTP fallback disabled unless the user explicitly asks for local development experimentation.
+- Every adapter operation must produce a `ResultEnvelope` with `source_api`, `source_url`, `retrieved_at`, `query`, `records`, `warnings`, and optional `raw_ref`.
+- Keep adapter operation names synchronized with each catalog entry's `supported_operations` list.
+- Prefer no-auth, HTTPS, structured JSON APIs for phase-1 expansion.
+- Mark catalog statuses explicitly: `candidate`, `validated`, `limited`, `requires_key`, or `disabled`.
+- Never commit API keys. Add only variable names and setup notes to `.env.example`.
+
+## Repository Map
+
+| Path | Purpose |
+|:---|:---|
+| [**README.md**](README.md) | Project front door, quick start, current API coverage, and validation commands. |
+| [**Docs/**](Docs/README.md) | User guide, development notes, architecture, commands, roadmap, changelog, and repo-local skill specification. |
+| [**config/**](config/api_registry.seed.json) | API registry seed, local overrides, and research profiles. |
+| [**src/api_agent/**](src/api_agent/) | Catalog, planner, executor, normalization, citations, CLI, and MCP server. |
+| [**src/api_agent/adapters/**](src/api_agent/adapters/) | API-specific allowlisted execution. |
+| [**scripts/**](scripts/) | Catalog refresh, validation, smoke testing, and local skill helpers. |
+| [**tests/**](tests/) | Focused tests for planner, catalog, and executor behavior. |
+
+## Commands
+
+Run from the repository root:
+
+```powershell
+python -m pip install -e ".[dev]"
+pytest
+python -m api_agent.cli catalog search "world bank gdp" --limit 5
+python -m api_agent.cli plan "population by country"
+python -m api_agent.cli run openlibrary search_books --params '{"q":"foundation isaac asimov","limit":3}'
+python scripts\validate_apis.py
+python scripts\smoke_test_adapters.py --dry-run
+python -m ruff check .
+```
+
+If editable install is blocked in the local Python environment, run from source in PowerShell:
+
+```powershell
+$env:PYTHONPATH='src'
+pytest
+python -m api_agent.cli plan "population by country"
+```
+
+Use `python -m api_agent.cli --help` to inspect the Typer CLI. See [**Docs/development/commands.md**](Docs/development/commands.md) for the full command reference.
+
+## Development Workflow
+
+- Start with catalog metadata and tests before adding live network behavior.
+- Keep planner heuristics deterministic and easy to inspect.
+- Add one smoke-testable operation per new adapter before adding more operations.
+- Cache raw payloads through `make_envelope(..., raw_payload=payload)` unless the payload is sensitive.
+- If an API requires attribution, rate-limit handling, or commercial-use caution, capture it in `risk_notes`.
+- Update README command examples when changing CLI behavior.
+- Update `Docs/README.md` when adding, renaming, or moving project docs.
+
+## Validation Expectations
+
+Before handing off code changes, run the narrowest useful checks and broaden them when shared behavior changes:
+
+```powershell
+pytest
+python scripts\validate_apis.py
+python scripts\smoke_test_adapters.py --dry-run
+python -m ruff check .
+```
+
+For live adapter work, run `python scripts\smoke_test_adapters.py` when network access and required keys are available.
+
+## Codex Skills
+
+Use `$api-agent-research` for API catalog, planner, adapter, executor, normalization, citation, smoke-test, and MCP-tool-surface work in this repository.
+
+Use `$repo-builder-mfs` when updating the root README, docs hub, documentation tree, or project navigation. Keep links relative so GitHub and Obsidian both render the docs cleanly.
+
+The intended repo-local `$api-agent-research` skill content is mirrored in `skills/api-agent-research/SKILL.md` and `Docs/development/api-agent-research-skill.md`. If `.agents/skills/api-agent-research/SKILL.md` is writable, synchronize it from that source skill before relying on it.

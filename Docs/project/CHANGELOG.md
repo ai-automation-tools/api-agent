@@ -1,0 +1,96 @@
+<a id="changelog-top"></a>
+
+<h1 align="center">📋 API Agent Changelog</h1>
+
+<p align="center">
+  <em>What changed while the API Agent moved from architecture note to working MCP-backed scaffold.</em>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/status-active-F59E0B?style=for-the-badge" alt="Active changelog">
+  <img src="https://img.shields.io/badge/releases-local_history-8B5CF6?style=for-the-badge" alt="Local project history">
+  <a href="../README.md"><img src="https://img.shields.io/badge/↩-docs_hub-6B7280?style=for-the-badge" alt="Docs hub"></a>
+</p>
+
+---
+
+## 2026-08-18
+
+### Added
+
+| Area | Change |
+|:---|:---|
+| [**Result history**](../../src/api_agent/result_store.py) | Added `ResultStore`, stable `result_id` generation, persisted envelope lookup, sample records, warning summaries, and citation output. |
+| [**CLI summarization**](../../src/api_agent/cli.py) | Added `python -m api_agent.cli summarize <result_id>` and included `result_id` in `run` and `research` output. |
+| [**CLI result listing**](../../src/api_agent/cli.py) | Added `python -m api_agent.cli results --limit 10` for recent result IDs, source APIs, timestamps, and record counts. |
+| [**Docs tree**](../README.md) | Grouped the docs into user guide, development, and project-note sections with folder indexes. |
+| [**User guide**](../user-guide/README.md) | Added a first-run guide for catalog search, planning, adapter execution, result history, and common setup problems. |
+| [**MCP summarization**](../../src/api_agent/server.py) | Replaced the placeholder `summarize_results` response with stored-result lookup and citation summaries. |
+| [**MCP runtime**](../development/commands.md) | Added a project-local `.venv` and wired Codex to run `api_agent.server` from that interpreter. |
+| [**Result store test**](../../tests/test_result_store.py) | Added coverage for saving an envelope, summarizing it, returning sample records, and reporting missing IDs. |
+
+### Changed
+
+| Area | Change |
+|:---|:---|
+| [**Dependency metadata**](../../pyproject.toml) | Raised the MCP extra to `fastmcp>=3.4.7` so fresh installs avoid the older FastMCP/Pydantic import failure. |
+| [**Executor**](../../src/api_agent/executor.py) | Persisted every successful adapter envelope after allowlisted execution. |
+| [**Adapters**](../../src/api_agent/adapters/) | Annotated adapter class configuration as `ClassVar` so the stricter venv Ruff baseline stays clean. |
+| [**Models**](../../src/api_agent/models.py) | Switched UTC timestamp defaults to `datetime.UTC` after Ruff auto-fix. |
+| [**Docs**](../README.md) | Documented result history, MCP setup, and the venv-backed command path. |
+
+### Verified
+
+| Check | Result |
+|:---|:---|
+| [**Pytest**](../../tests/) | `.venv\Scripts\python.exe -m pytest` passed with 8 tests. |
+| [**Registry validation**](../../scripts/validate_apis.py) | Five catalog entries validated with no missing adapters. |
+| [**Adapter dry run**](../../scripts/smoke_test_adapters.py) | All registered smoke cases were discovered without live API calls. |
+| [**Ruff**](../../pyproject.toml) | `.venv\Scripts\python.exe -m ruff check .` passed. |
+| [**MCP import**](../../src/api_agent/server.py) | `create_mcp_server()` constructed a `FastMCP` server from the project venv. |
+| [**Live CLI smoke**](../../src/api_agent/cli.py) | Open Library returned `openlibrary_674ef53ff4438e50`, and `summarize` found it with one record and a citation. |
+
+## 2026-08-17
+
+### Added
+
+| Area | Change |
+|:---|:---|
+| [**Architecture note**](../development/architecture.md) | Captured the registry-first design, adapter boundary, result envelope shape, MCP tool surface, and phased implementation plan. |
+| [**Project instructions**](../../AGENTS.md) | Added repo rules for registry updates, allowlisted adapter execution, envelope fields, status labels, secrets, and validation. |
+| [**API registry**](../../config/api_registry.seed.json) | Seeded five curated APIs: Open Library, REST Countries, Open-Meteo, World Bank, and Nominatim. |
+| [**Research profiles**](../../config/research_profiles.json) | Added profile metadata for no-auth-first research and broader candidate exploration. |
+| [**Catalog loader**](../../src/api_agent/catalog.py) | Added seed/local registry loading, entry lookup, status counts, and metadata search. |
+| [**Planner**](../../src/api_agent/planner.py) | Added deterministic source ranking with stopword handling, category hints, auth preference, and status weights. |
+| [**Executor**](../../src/api_agent/executor.py) | Added allowlisted operation dispatch and disabled-API rejection. |
+| [**Normalizer**](../../src/api_agent/normalizer.py) | Added `make_envelope` and raw payload caching under `data/result_cache/`. |
+| [**Citations**](../../src/api_agent/citations.py) | Added citation line generation from result envelopes. |
+| [**Adapters**](../../src/api_agent/adapters/) | Added API-specific adapters for Open Library, REST Countries, Open-Meteo, World Bank, and Nominatim. |
+| [**CLI**](../../src/api_agent/cli.py) | Added catalog status/search, research planning, direct adapter runs, and plan execution. |
+| [**MCP server**](../../src/api_agent/server.py) | Added the five-tool FastMCP surface: catalog search, planning, operation execution, plan execution, and result summarization. |
+| [**Scripts**](../../scripts/) | Added catalog refresh, registry validation, adapter smoke testing, and local skill helper scripts. |
+| [**Tests**](../../tests/) | Added focused tests for catalog loading, planner behavior, and executor allowlist enforcement. |
+| [**Docs hub**](../README.md) | Added the docs index, command reference, and repo-local skill specification. |
+| [**Root README**](../../README.md) | Added the project front door, API coverage table, architecture shape, setup commands, and validation notes. |
+| [**Environment example**](../../.env.example) | Documented optional API key variable names without committing secrets. |
+| [**Git ignore rules**](../../.gitignore) | Ignored virtualenvs, Python caches, local env files, runtime result caches, and temp output. |
+| [**Git repository**](../../README.md) | Initialized the local Git repository for the project workspace. |
+
+### Verified
+
+| Check | Result |
+|:---|:---|
+| [**Pytest**](../../tests/) | Initial scaffold test suite passed. |
+| [**Registry validation**](../../scripts/validate_apis.py) | Registry entries matched registered adapters. |
+| [**Adapter dry run**](../../scripts/smoke_test_adapters.py) | Smoke cases resolved without live API calls. |
+| [**Ruff**](../../pyproject.toml) | Linting passed on the project code. |
+
+<p align="right">(<a href="#changelog-top">back to top</a>)</p>
+
+---
+
+<p align="center">
+  <a href="../README.md">← Docs hub</a> ·
+  <a href="ROADMAP.md">Roadmap</a> ·
+  <a href="../../README.md">Repository home</a>
+</p>

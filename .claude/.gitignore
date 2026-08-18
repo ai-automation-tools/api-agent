@@ -1,0 +1,9 @@
+# Personal overrides — never shared
+settings.local.json
+
+# MCP memory server scratchpad — not the record; the repo is
+mcp-memory.json
+
+# Local secrets
+.env
+.env.*

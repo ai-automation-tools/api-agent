@@ -1,0 +1,15 @@
+# Pin line endings so the baseline diff stays clean regardless of which agent,
+# shell, or machine touches the tree. Without this, the global core.autocrlf=true
+# on this machine checks files out as CRLF while they are stored as LF, which
+# shows up as a whole-repo phantom diff.
+* text=auto eol=lf
+
+# Windows-only scripts keep CRLF.
+*.ps1 text eol=crlf
+
+# Binary-ish assets: never touch.
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.pdf binary
