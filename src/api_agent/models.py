@@ -1,9 +1,10 @@
 from __future__ import annotations
 
+import re
 from datetime import UTC, datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, HttpUrl
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl, field_validator
 
 CatalogStatus = Literal["candidate", "validated", "limited", "requires_key", "disabled"]
 
@@ -36,6 +37,28 @@ class APIEntry(BaseModel):
             " ".join(self.supported_operations),
         ]
         return " ".join(parts).lower()
+
+
+class CategoryEntry(BaseModel):
+    """One research domain in the catalog taxonomy."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]*$")
+    name: str
+    description: str
+    query_hints: list[str] = Field(default_factory=list)
+    scope_notes: list[str] = Field(default_factory=list)
+
+    @field_validator("query_hints")
+    @classmethod
+    def _reject_unmatchable_hints(cls, hints: list[str]) -> list[str]:
+        # Planner scoring tests each hint against whitespace-split query terms,
+        # so a hint carrying a space or an uppercase letter could never match.
+        invalid = [hint for hint in hints if not re.fullmatch(r"[a-z0-9]+", hint)]
+        if invalid:
+            raise ValueError(f"query hints must be single lowercase tokens: {invalid}")
+        return hints
 
 
 class ResearchPlan(BaseModel):
