@@ -107,7 +107,7 @@ Minimum fields:
 {
   "id": "openlibrary",
   "name": "Open Library",
-  "category": "Books",
+  "category": "books-media",
   "description": "Books, covers, authors, works, subjects, and editions.",
   "docs_url": "https://openlibrary.org/developers/api",
   "auth": "none",
@@ -118,6 +118,18 @@ Minimum fields:
   "risk_notes": ["Community data quality varies by record."]
 }
 ```
+
+`category` is not free text. It must be the `id` of an entry in
+[`config/api_categories.json`](../../config/api_categories.json), which carries the display
+name, description, `query_hints`, and `scope_notes` for each research domain.
+
+Two rules keep the taxonomy honest:
+
+- `scripts/validate_apis.py` fails if any catalog entry names a category the taxonomy does not
+  define. A misspelled category used to cost an entry its planner boost silently.
+- `query_hints` must be single lowercase tokens. Planner scoring tests each hint against the
+  whitespace-split query, so a hint like `"exchange rate"` could never match. `CategoryEntry`
+  rejects those at load time rather than letting them sit in the file looking useful.
 
 Status values should be explicit:
 
@@ -205,7 +217,9 @@ Do not pick 50 at random from the public lists. Start with 50 that are:
 - likely to return structured JSON
 - stable enough to smoke test
 
-Recommended category mix:
+Recommended category mix. This is the phase-1 sourcing target, not the taxonomy itself; each
+API still lands in one of the slugs defined in
+[`config/api_categories.json`](../../config/api_categories.json):
 
 | Domain | Count | Examples |
 |---|---:|---|

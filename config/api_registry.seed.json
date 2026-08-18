@@ -2,7 +2,7 @@
   {
     "id": "openlibrary",
     "name": "Open Library",
-    "category": "Books",
+    "category": "books-media",
     "description": "Books, authors, works, subjects, editions, and publication metadata.",
     "docs_url": "https://openlibrary.org/developers/api",
     "auth": "none",
@@ -16,7 +16,7 @@
   {
     "id": "restcountries",
     "name": "REST Countries",
-    "category": "Geography / places",
+    "category": "economics-development",
     "description": "Country profile data including names, capitals, regions, population, and borders.",
     "docs_url": "https://restcountries.com/docs/countries",
     "auth": "bearer",
@@ -33,7 +33,7 @@
   {
     "id": "openmeteo",
     "name": "Open-Meteo",
-    "category": "Weather / environment",
+    "category": "weather-environment",
     "description": "Weather forecasts and historical weather data by latitude and longitude.",
     "docs_url": "https://open-meteo.com/en/docs",
     "auth": "none",
@@ -47,7 +47,7 @@
   {
     "id": "worldbank",
     "name": "World Bank",
-    "category": "Economics / finance",
+    "category": "economics-development",
     "description": "Country, indicator, and development data from the World Bank API.",
     "docs_url": "https://datahelpdesk.worldbank.org/knowledgebase/topics/125589-developer-information",
     "auth": "none",
@@ -61,7 +61,7 @@
   {
     "id": "nominatim",
     "name": "Nominatim",
-    "category": "Geography / places",
+    "category": "geo-places",
     "description": "OpenStreetMap geocoding for place-name search and coordinate lookup.",
     "docs_url": "https://nominatim.org/release-docs/latest/api/Overview/",
     "auth": "none",
