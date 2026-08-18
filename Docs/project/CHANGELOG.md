@@ -28,6 +28,9 @@
 | [**MCP summarization**](../../src/api_agent/server.py) | Replaced the placeholder `summarize_results` response with stored-result lookup and citation summaries. |
 | [**MCP runtime**](../development/commands.md) | Added a project-local `.venv` and wired Codex to run `api_agent.server` from that interpreter. |
 | [**Result store test**](../../tests/test_result_store.py) | Added coverage for saving an envelope, summarizing it, returning sample records, and reporting missing IDs. |
+| [**Git baseline**](../../.gitattributes) | Committed the scaffold as the repository's first commit (66 files) so adapter work has a clean comparison point. |
+| [**Line-ending policy**](../../.gitattributes) | Added `.gitattributes` pinning `eol=lf` (CRLF for `*.ps1`) so the machine-global `core.autocrlf=true` cannot turn the baseline into a whole-repo phantom diff. |
+| [**Shared agent instructions**](../../CLAUDE.md) | Replaced the prose pointer in `CLAUDE.md` with an `@AGENTS.md` import so Claude Code actually loads the rules Codex reads, with a stripped HTML comment explaining why the bare import form is required. |
 
 ### Changed
 
@@ -49,6 +52,8 @@
 | [**Ruff**](../../pyproject.toml) | `.venv\Scripts\python.exe -m ruff check .` passed. |
 | [**MCP import**](../../src/api_agent/server.py) | `create_mcp_server()` constructed a `FastMCP` server from the project venv. |
 | [**Live CLI smoke**](../../src/api_agent/cli.py) | Open Library returned `openlibrary_674ef53ff4438e50`, and `summarize` found it with one record and a citation. |
+| [**Pre-baseline ladder**](../../tests/) | Before the first commit: `pytest` 10 passed, `validate_apis.py` 5 entries with 0 missing adapters, `smoke_test_adapters.py --dry-run` 5 operations discovered, `ruff check .` clean. |
+| [**Baseline contents**](../../.gitignore) | Confirmed no secrets, caches, `.venv`, or `settings.local.json` entered the commit, and that runtime data directories are recreated on demand. |
 
 ## 2026-08-17
 
