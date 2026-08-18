@@ -1,0 +1,75 @@
+[
+  {
+    "id": "openlibrary",
+    "name": "Open Library",
+    "category": "Books",
+    "description": "Books, authors, works, subjects, editions, and publication metadata.",
+    "docs_url": "https://openlibrary.org/developers/api",
+    "auth": "none",
+    "base_url": "https://openlibrary.org",
+    "status": "validated",
+    "research_use_cases": ["book lookup", "author research", "publication history"],
+    "supported_operations": ["search_books"],
+    "risk_notes": ["Community data quality varies by record."],
+    "source_catalogs": ["curated"]
+  },
+  {
+    "id": "restcountries",
+    "name": "REST Countries",
+    "category": "Geography / places",
+    "description": "Country profile data including names, capitals, regions, population, and borders.",
+    "docs_url": "https://restcountries.com/docs/countries",
+    "auth": "bearer",
+    "base_url": "https://api.restcountries.com",
+    "status": "requires_key",
+    "research_use_cases": ["country lookup", "population by country", "regional comparisons"],
+    "supported_operations": ["search_country"],
+    "risk_notes": [
+      "Legacy v3.1 endpoint is deprecated.",
+      "Hosted v5 API requires RESTCOUNTRIES_API_KEY bearer auth."
+    ],
+    "source_catalogs": ["curated"]
+  },
+  {
+    "id": "openmeteo",
+    "name": "Open-Meteo",
+    "category": "Weather / environment",
+    "description": "Weather forecasts and historical weather data by latitude and longitude.",
+    "docs_url": "https://open-meteo.com/en/docs",
+    "auth": "none",
+    "base_url": "https://api.open-meteo.com",
+    "status": "validated",
+    "research_use_cases": ["weather forecast", "environmental conditions", "climate context"],
+    "supported_operations": ["forecast"],
+    "risk_notes": ["Requires geocoded coordinates; pair with Nominatim for place-name queries."],
+    "source_catalogs": ["curated"]
+  },
+  {
+    "id": "worldbank",
+    "name": "World Bank",
+    "category": "Economics / finance",
+    "description": "Country, indicator, and development data from the World Bank API.",
+    "docs_url": "https://datahelpdesk.worldbank.org/knowledgebase/topics/125589-developer-information",
+    "auth": "none",
+    "base_url": "https://api.worldbank.org",
+    "status": "validated",
+    "research_use_cases": ["country indicators", "economic development", "population and GDP"],
+    "supported_operations": ["search_indicators"],
+    "risk_notes": ["Indicator search is broad; follow-up data calls should use selected indicator IDs."],
+    "source_catalogs": ["curated"]
+  },
+  {
+    "id": "nominatim",
+    "name": "Nominatim",
+    "category": "Geography / places",
+    "description": "OpenStreetMap geocoding for place-name search and coordinate lookup.",
+    "docs_url": "https://nominatim.org/release-docs/latest/api/Overview/",
+    "auth": "none",
+    "base_url": "https://nominatim.openstreetmap.org",
+    "status": "limited",
+    "research_use_cases": ["geocoding", "place lookup", "coordinates for weather APIs"],
+    "supported_operations": ["search_places"],
+    "risk_notes": ["Requires a descriptive User-Agent and respectful rate limits."],
+    "source_catalogs": ["curated"]
+  }
+]

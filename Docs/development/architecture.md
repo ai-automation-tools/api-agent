@@ -1,0 +1,317 @@
+# API Agent Architecture Note
+
+Date: 2026-08-17
+
+Target project:
+
+```text
+D:/AI_Agents/Projects/Mikes_AI_Lab/Agents/Specialized/API_Agent
+```
+
+Input resource:
+
+```text
+D:/AI_Agents/Projects/Mikes_AI_Lab/Agents/Specialized/API_Agent/Resources/github-repos.md
+```
+
+## Summary
+
+The API agent is feasible, but it should not be built as an agent with 50+ unrelated raw API tools loaded directly into the model context.
+
+The better design is a registry-driven research agent:
+
+1. Keep a local catalog of available APIs with category, auth type, endpoint docs, rate-limit notes, reliability status, and example queries.
+2. Let the agent search that catalog first.
+3. Let the agent choose a small number of candidate APIs for the user's research question.
+4. Execute calls through a controlled HTTP layer with allowlisted request templates.
+5. Normalize results into citations, source links, timestamps, and structured records.
+
+This keeps the agent useful without overwhelming it with a huge tool surface.
+
+## Source Catalogs
+
+The current resource file points to:
+
+- `https://github.com/public-apis/public-apis`
+- `https://github.com/public-api-lists/public-api-lists`
+
+As of 2026-08-17, `public-api-lists/public-api-lists` is the stronger bootstrap source because it exposes a structured JSON feed:
+
+```text
+https://public-api-lists.github.io/public-api-lists/api/all.json
+```
+
+That feed advertises hundreds of APIs across dozens of categories and includes fields like:
+
+- `name`
+- `url`
+- `description`
+- `auth`
+- `https`
+- `cors`
+- `category`
+
+Use `public-apis/public-apis` as a supplemental source, especially for APIs missing from the JSON feed or for cross-checking entries.
+
+## Recommended Shape
+
+```text
+API_Agent/
+├── AGENTS.md
+├── README.md
+├── .env.example
+├── pyproject.toml
+├── config/
+│   ├── api_registry.seed.json
+│   ├── api_registry.local.json
+│   └── research_profiles.json
+├── data/
+│   ├── catalog_cache/
+│   └── result_cache/
+├── src/
+│   └── api_agent/
+│       ├── __init__.py
+│       ├── catalog.py
+│       ├── planner.py
+│       ├── executor.py
+│       ├── normalizer.py
+│       ├── citations.py
+│       ├── server.py
+│       └── adapters/
+│           ├── base.py
+│           ├── openlibrary.py
+│           ├── nasa.py
+│           ├── worldbank.py
+│           └── ...
+├── scripts/
+│   ├── refresh_catalog.py
+│   ├── validate_apis.py
+│   └── smoke_test_adapters.py
+├── tests/
+└── artifacts/
+```
+
+## Core Components
+
+### Catalog
+
+The catalog is the heart of the system. It should be a local JSON file derived from the public API lists, then curated by hand.
+
+Minimum fields:
+
+```json
+{
+  "id": "openlibrary",
+  "name": "Open Library",
+  "category": "Books",
+  "description": "Books, covers, authors, works, subjects, and editions.",
+  "docs_url": "https://openlibrary.org/developers/api",
+  "auth": "none",
+  "base_url": "https://openlibrary.org",
+  "status": "candidate",
+  "research_use_cases": ["book lookup", "author research", "publication history"],
+  "supported_operations": ["search_books", "get_work", "get_author"],
+  "risk_notes": ["Community data quality varies by record."]
+}
+```
+
+Status values should be explicit:
+
+- `candidate`: discovered but not tested
+- `validated`: smoke-tested and usable
+- `limited`: usable with known constraints
+- `requires_key`: needs a configured API key
+- `disabled`: broken, deprecated, or blocked
+
+### Planner
+
+The planner maps a research question to APIs. Example:
+
+```text
+User asks: "Find data on electric vehicle adoption by country."
+
+Planner selects:
+- World Bank
+- Data.gov / government open data
+- Eurostat if Europe-specific
+- NHTSA or transport datasets if US-specific
+```
+
+The planner should return a plan before execution:
+
+```json
+{
+  "query": "electric vehicle adoption by country",
+  "selected_apis": ["worldbank", "data_gov", "eurostat"],
+  "reason": "The query asks for country-level indicators and government/open datasets.",
+  "steps": [
+    "Search catalog metadata",
+    "Call candidate APIs",
+    "Normalize returned records",
+    "Rank by source quality and recency"
+  ]
+}
+```
+
+### Executor
+
+The executor should never let the LLM freely construct arbitrary network requests by default. Use allowlisted request templates per adapter.
+
+Good:
+
+```text
+openlibrary.search_books(q="foundation isaac asimov")
+worldbank.search_indicators(q="gdp per capita")
+nasa.neo_feed(start_date="2026-08-01", end_date="2026-08-07")
+```
+
+Avoid:
+
+```text
+http_get(url="<whatever the model invented>")
+```
+
+Keep a generic HTTP fallback only for local development and keep it disabled by default.
+
+### Normalizer
+
+Every adapter should emit a shared result envelope:
+
+```json
+{
+  "source_api": "openlibrary",
+  "source_url": "https://openlibrary.org/search.json?q=...",
+  "retrieved_at": "2026-08-17T00:00:00Z",
+  "query": {},
+  "records": [],
+  "warnings": [],
+  "raw_ref": "data/result_cache/openlibrary/..."
+}
+```
+
+This makes it possible for the agent to compare results across APIs and cite where data came from.
+
+## First 50 API Strategy
+
+Do not pick 50 at random from the public lists. Start with 50 that are:
+
+- HTTPS
+- no-auth where possible
+- useful for research rather than novelty content
+- likely to return structured JSON
+- stable enough to smoke test
+
+Recommended category mix:
+
+| Domain | Count | Examples |
+|---|---:|---|
+| Government / open data | 8 | Data.gov, Census, Federal Register, USAspending, FEC |
+| Economics / finance | 7 | World Bank, FRED, SEC EDGAR, Treasury, exchangerate.host |
+| Weather / environment | 6 | NWS, Open-Meteo, NOAA, AirNow, NASA POWER |
+| Science / space | 6 | NASA, OpenAlex, Crossref, arXiv, Europe PMC |
+| Books / knowledge | 5 | Open Library, Wikipedia/Wikidata, Library of Congress |
+| Geography / places | 5 | Nominatim, REST Countries, GeoNames, Zippopotam |
+| News / events | 4 | GDELT, Hacker News, Reddit public JSON where appropriate |
+| Jobs / companies | 4 | RemoteOK, Arbeitnow, Adzuna if keyed, GitHub Jobs alternatives |
+| Security / web intel | 3 | Have I Been Pwned, URLHaus, Shodan if keyed |
+| Utilities / validation | 2 | email/domain/IP utilities |
+
+For phase 1, target 15 validated adapters, not 50. The catalog can contain 50+ APIs immediately, but execution should grow only after smoke tests prove the APIs are usable.
+
+## Recommended Implementation Stack
+
+Use Python unless there is a strong reason to align with a JS app:
+
+- Python 3.11+
+- `httpx` for HTTP
+- `pydantic` for request/result schemas
+- `typer` for CLI commands
+- `pytest` for adapter tests
+- optional `FastMCP` server if the agent should expose tools to Codex, Claude, OpenCode, or Agent-Chat
+- optional SQLite for persistent query/result history
+
+The most useful interface is an MCP server with a small tool surface:
+
+- `search_api_catalog(query, category?, auth?, limit?)`
+- `plan_research(query, constraints?)`
+- `run_api_operation(api_id, operation, params)`
+- `run_research_plan(query, max_sources?, require_no_auth?)`
+- `summarize_results(result_ids)`
+
+This exposes five reliable tools instead of 50+ noisy ones.
+
+## Development Phases
+
+### Phase 0: Catalog Bootstrap
+
+- Fetch `public-api-lists` JSON feed.
+- Normalize it into `config/api_registry.seed.json`.
+- Filter to HTTPS APIs.
+- Mark no-auth APIs as easiest first candidates.
+- Add source provenance for every catalog entry.
+
+### Phase 1: Validated No-Auth Research APIs
+
+Build 10-15 adapters that do not require keys.
+
+Each adapter needs:
+
+- docs link
+- supported operations
+- typed input schema
+- typed normalized output
+- one smoke test
+- one recorded example result
+
+### Phase 2: Agent Planner
+
+Add query-to-source selection:
+
+- lexical search over catalog metadata
+- category weighting
+- auth preference
+- freshness preference
+- source reliability score
+
+### Phase 3: MCP Server
+
+Expose the small tool set over MCP so any CLI agent can use it.
+
+### Phase 4: Keyed APIs
+
+Add optional `.env` support for APIs with useful free tiers.
+
+Rules:
+
+- never commit keys
+- `.env.example` only documents variable names
+- disabled adapters should fail with a clear missing-key message
+
+## Risks
+
+1. Public API lists include many stale, broken, deprecated, rate-limited, or marketing-gated APIs.
+2. "Free" often means limited, noncommercial, attribution-required, or key-required.
+3. Different APIs return incompatible shapes, so normalization is mandatory.
+4. Letting an LLM freely call arbitrary URLs creates reliability and security problems.
+5. Loading 50+ tools directly into an LLM context will hurt tool selection quality.
+
+## Recommended Next Step
+
+Create the `API_Agent` scaffold with:
+
+- `README.md`
+- `AGENTS.md`
+- `pyproject.toml`
+- `src/api_agent/`
+- `scripts/refresh_catalog.py`
+- `config/api_registry.seed.json`
+- first adapters: Open Library, REST Countries, Open-Meteo, World Bank, Nominatim
+
+That gets the architecture working with five real APIs before expanding to 50+.
+---
+
+<p align="center">
+  <a href="README.md">← Development docs</a> ·
+  <a href="commands.md">Command reference</a> ·
+  <a href="../../README.md">Repository home</a>
+</p>

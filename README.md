@@ -1,0 +1,140 @@
+<a id="readme-top"></a>
+
+<h1 align="center">API Agent</h1>
+
+<p align="center">
+  <em>A small tool surface for finding public APIs, planning research, and running only allowlisted adapter operations.<br>Built for source-backed results instead of a pile of raw HTTP tools.</em>
+</p>
+
+<p align="center">
+  <a href="Docs/README.md"><strong>Explore the docs &raquo;</strong></a>
+</p>
+
+<p align="center">
+  <a href="Docs/user-guide/README.md">User Guide</a>
+  ·
+  <a href="Docs/development/commands.md">Commands</a>
+  ·
+  <a href="Docs/development/architecture.md">Architecture</a>
+  ·
+  <a href="Docs/project/ROADMAP.md">Roadmap</a>
+  ·
+  <a href="config/api_registry.seed.json">API Registry</a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/status-MVP_Prototype-F59E0B?style=for-the-badge" alt="Status: MVP Prototype">
+  <img src="https://img.shields.io/badge/catalog-5_APIs-2ea44f?style=for-the-badge" alt="Catalog has 5 APIs">
+  <img src="https://img.shields.io/badge/tool_surface-5_MCP_tools-8B5CF6?style=for-the-badge" alt="Five MCP tools">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.11 plus">
+  <img src="https://img.shields.io/badge/Typer-CLI-0078D4?style=flat-square" alt="Typer CLI">
+  <img src="https://img.shields.io/badge/Pydantic-2.x-e92063?style=flat-square&logo=pydantic&logoColor=white" alt="Pydantic 2">
+  <img src="https://img.shields.io/badge/httpx-HTTP-2ea44f?style=flat-square" alt="httpx">
+  <img src="https://img.shields.io/badge/pytest-tests-0A9EDC?style=flat-square&logo=pytest&logoColor=white" alt="pytest">
+</p>
+
+---
+
+## What this is
+
+API Agent is a registry-driven research scaffold. It searches a curated API catalog, builds a deterministic source plan, runs selected operations through adapters, stores normalized result envelopes, and returns source URLs, timestamps, records, warnings, cache references, and result IDs.
+
+The important constraint is the point of the project: external APIs are not exposed as dozens of loose tools. Execution stays behind allowlisted adapter operations in `src/api_agent/adapters/`, so research workflows can grow without turning the model context into a junk drawer.
+
+## Quick start
+
+```powershell
+# 1. Create and activate a local virtual environment.
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+
+# 2. Install the package with development tools.
+python -m pip install -e ".[dev,mcp]"
+
+# 3. Run the test suite.
+pytest
+```
+
+> [!TIP]
+> If editable install is blocked by the local Python script-entry state, run commands from source with `$env:PYTHONPATH='src'` before the command.
+
+## Common commands
+
+```powershell
+python -m api_agent.cli catalog status
+python -m api_agent.cli catalog search "country population" --limit 5
+python -m api_agent.cli plan "population by country"
+python -m api_agent.cli run openlibrary search_books --params '{"q":"foundation isaac asimov","limit":3}'
+python -m api_agent.cli results --limit 10
+python scripts\validate_apis.py
+python scripts\smoke_test_adapters.py --dry-run
+```
+
+See [**API Agent Commands**](Docs/development/commands.md) for the full command list.
+
+## What's in here
+
+| Area | What it holds |
+|:---|:---|
+| [**📚 Docs**](Docs/README.md) | User guide, development notes, command reference, roadmap, changelog, and repo-local skill rules. |
+| [**⚙️ Config**](config/api_registry.seed.json) | Curated API registry metadata, local overrides, and research profiles. |
+| [**🐍 Source**](src/api_agent/) | Catalog search, planner logic, adapter execution, normalization, citations, CLI, and MCP server code. |
+| [**🔌 Adapters**](src/api_agent/adapters/) | Allowlisted API clients for Open Library, REST Countries, Open-Meteo, World Bank, and Nominatim. |
+| [**🧪 Tests**](tests/) | Focused coverage for catalog loading, planner ranking, and executor dispatch. |
+| [**🛠️ Scripts**](scripts/) | Catalog refresh, registry validation, adapter smoke tests, and local skill installation helpers. |
+
+## Architecture shape
+
+| Component | Job |
+|:---|:---|
+| [**Catalog**](src/api_agent/catalog.py) | Loads `config/api_registry.seed.json` and `config/api_registry.local.json`, then exposes search and status counts. |
+| [**Planner**](src/api_agent/planner.py) | Ranks catalog entries with deterministic query terms, category hints, auth filters, and status weights. |
+| [**Executor**](src/api_agent/executor.py) | Dispatches only operations listed in the catalog entry and registered adapter map, then persists result history. |
+| [**Adapters**](src/api_agent/adapters/) | Build API-specific requests and return `ResultEnvelope` objects. |
+| [**MCP Server**](src/api_agent/server.py) | Exposes catalog search, planning, operation execution, plan execution, and result summarization through FastMCP. |
+
+## Current API coverage
+
+| API | Status | Operation |
+|:---|:---|:---|
+| [**Open Library**](https://openlibrary.org/developers/api) | `validated` | `search_books` |
+| [**Open-Meteo**](https://open-meteo.com/en/docs) | `validated` | `forecast` |
+| [**World Bank**](https://datahelpdesk.worldbank.org/knowledgebase/topics/125589-developer-information) | `validated` | `search_indicators` |
+| [**Nominatim**](https://nominatim.org/release-docs/latest/api/Overview/) | `limited` | `search_places` |
+| [**REST Countries**](https://restcountries.com/docs/countries) | `requires_key` | `search_country` |
+
+REST Countries uses the hosted v5 API and needs `RESTCOUNTRIES_API_KEY`. Keep keys out of the repo; document variable names in `.env.example` only.
+
+## Validation
+
+```powershell
+pytest
+python scripts\validate_apis.py
+python scripts\smoke_test_adapters.py --dry-run
+python -m ruff check .
+```
+
+The dry-run smoke test checks adapter registration and default parameters without touching live APIs. Runtime result history is written under `data/result_history/`, while raw payload cache files stay under `data/result_cache/`; both are ignored by Git.
+
+## Documentation
+
+| Document | Why read it |
+|:---|:---|
+| [**Docs Hub**](Docs/README.md) | Start here when you want the repo map instead of a command snippet. |
+| [**User Guide**](Docs/user-guide/README.md) | Install the project, run catalog searches, plan research, execute adapters, and summarize saved results. |
+| [**Architecture Note**](Docs/development/architecture.md) | The original design decision: registry first, adapters only, small MCP surface. |
+| [**Command Reference**](Docs/development/commands.md) | Setup, catalog, planning, execution, validation, and refresh commands. |
+| [**Changelog**](Docs/project/CHANGELOG.md) | What changed while the scaffold, adapters, MCP setup, and result history came together. |
+| [**Roadmap**](Docs/project/ROADMAP.md) | Named next actions for API expansion, planner behavior, result history, and MCP hardening. |
+| [**Research Skill Spec**](Docs/development/api-agent-research-skill.md) | The repo-local Codex skill content used for API-agent work. |
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+<p align="center">
+  Built with <a href="https://www.python.org/">Python</a> · <a href="Docs/README.md">Docs</a>
+</p>

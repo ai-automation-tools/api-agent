@@ -1,0 +1,107 @@
+<a id="user-guide-top"></a>
+
+<h1 align="center">🧭 API Agent User Guide</h1>
+
+<p align="center">
+  <em>How to find APIs, plan research, run allowlisted operations, and summarize stored results.</em>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/audience-users-8B5CF6?style=for-the-badge" alt="Users">
+  <img src="https://img.shields.io/badge/interface-CLI-0078D4?style=for-the-badge" alt="CLI interface">
+  <a href="../README.md"><img src="https://img.shields.io/badge/↩-docs_hub-6B7280?style=for-the-badge" alt="Docs hub"></a>
+</p>
+
+---
+
+## 🎯 What API Agent Does
+
+API Agent helps you answer research questions with public APIs while keeping execution narrow. It searches a local registry, picks likely sources, runs only adapter operations that the repo has allowlisted, and stores normalized results with source URLs and timestamps.
+
+| Capability | What it gives you |
+|:---|:---|
+| [**Catalog search**](../development/commands.md#catalog) | Find candidate APIs by topic, category, or auth mode before calling anything. |
+| [**Research planning**](../development/commands.md#planning) | See which sources the planner would use for a question. |
+| [**Adapter execution**](../development/commands.md#adapter-execution) | Run a named operation such as `openlibrary.search_books` or `worldbank.search_indicators`. |
+| [**Result history**](../development/commands.md#adapter-execution) | List recent result IDs and summarize saved envelopes later. |
+| [**MCP server**](../development/commands.md#mcp-setup) | Expose the same small tool surface to Codex after the MCP server is configured. |
+
+## 🚀 Setup
+
+Run these commands from the repository root.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -e ".[dev,mcp]"
+pytest
+```
+
+If editable install is blocked in the local Python environment, run commands from source:
+
+```powershell
+$env:PYTHONPATH='src'
+pytest
+```
+
+## 🧪 First Run
+
+1. Check the catalog status.
+
+```powershell
+python -m api_agent.cli catalog status
+```
+
+2. Search for APIs related to the question.
+
+```powershell
+python -m api_agent.cli catalog search "country population" --limit 5
+```
+
+3. Ask the planner which sources it would use.
+
+```powershell
+python -m api_agent.cli plan "population by country"
+```
+
+4. Run one allowlisted operation.
+
+```powershell
+python -m api_agent.cli run worldbank search_indicators --params '{"q":"population","limit":3}'
+```
+
+5. List and summarize saved results.
+
+```powershell
+python -m api_agent.cli results --limit 10
+python -m api_agent.cli summarize worldbank_<result_hash>
+```
+
+## 🔌 Current APIs
+
+| API | What to use it for |
+|:---|:---|
+| [**Open Library**](https://openlibrary.org/developers/api) | Book and author searches through `search_books`. |
+| [**Open-Meteo**](https://open-meteo.com/en/docs) | Weather forecasts by latitude and longitude. |
+| [**World Bank**](https://datahelpdesk.worldbank.org/knowledgebase/topics/125589-developer-information) | Indicator discovery for economic and development data. |
+| [**Nominatim**](https://nominatim.org/release-docs/latest/api/Overview/) | Place lookup and geocoding. Respect its public-use limits. |
+| [**REST Countries**](https://restcountries.com/docs/countries) | Country profile lookup when `RESTCOUNTRIES_API_KEY` is set. |
+
+## 🧯 Common Problems
+
+| Symptom | What to check |
+|:---|:---|
+| [**Import error**](../development/commands.md#setup) | Activate `.venv`, install the package, or set `$env:PYTHONPATH='src'`. |
+| [**Missing API key**](../../.env.example) | Set only the documented environment variable. Do not put real keys in the repo. |
+| [**No MCP tools**](../development/commands.md#mcp-setup) | Restart Codex after changing MCP config. The server is loaded at startup. |
+| [**Unexpected source choice**](../development/architecture.md#planner) | Check the catalog entry metadata and planner status/auth weighting. |
+
+<p align="right">(<a href="#user-guide-top">back to top</a>)</p>
+
+---
+
+<p align="center">
+  <a href="../README.md">← Docs home</a> ·
+  <a href="../development/README.md">Development</a> ·
+  <a href="../project/README.md">Project notes</a>
+</p>

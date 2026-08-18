@@ -1,0 +1,15 @@
+{
+  "default": {
+    "max_sources": 3,
+    "require_no_auth": true,
+    "prefer_statuses": ["validated", "limited"],
+    "avoid_statuses": ["disabled", "requires_key"]
+  },
+  "catalog_expansion": {
+    "max_sources": 8,
+    "require_no_auth": false,
+    "prefer_statuses": ["candidate", "validated", "limited"],
+    "avoid_statuses": ["disabled"]
+  }
+}
+

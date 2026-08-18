@@ -1,0 +1,52 @@
+<a id="docs-top"></a>
+
+<h1 align="center">📚 API Agent Docs</h1>
+
+<p align="center">
+  <em>Guides, development notes, and project history for the registry-driven API research agent.</em>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/audience-users_and_builders-8B5CF6?style=for-the-badge" alt="Users and builders">
+  <img src="https://img.shields.io/badge/sections-3-2ea44f?style=for-the-badge" alt="Three documentation sections">
+  <a href="../README.md"><img src="https://img.shields.io/badge/↩-repository_root-6B7280?style=for-the-badge" alt="Repository root"></a>
+</p>
+
+---
+
+## 📍 Start Here
+
+| Section | What to read there |
+|:---|:---|
+| [**🧭 User Guide**](user-guide/README.md) | Install the project, search the catalog, plan research, run adapters, and summarize saved results. |
+| [**🛠️ Development**](development/README.md) | Architecture, command reference, and the repo-local Codex skill for API-agent work. |
+| [**🗺️ Project Notes**](project/README.md) | Roadmap and changelog entries that show what changed and what is queued next. |
+
+## 🧩 Fast Paths
+
+| Need | First stop |
+|:---|:---|
+| [**Run a query**](user-guide/README.md#-first-run) | Use the catalog, planner, direct operation, and result-summary commands in order. |
+| [**Change agent behavior**](development/architecture.md) | Read the registry, planner, adapter, envelope, and MCP boundaries before editing code. |
+| [**Check commands**](development/commands.md) | Copy the exact CLI, validation, smoke-test, and MCP setup commands. |
+| [**Pick the next task**](project/ROADMAP.md) | Work from the Now table before pulling items forward from Next or Later. |
+
+## 🔎 Navigation Audit
+
+| Check | Status |
+|:---|:---|
+| [**Root README links here**](../README.md) | The repository front door points to this docs hub. |
+| [**Section indexes exist**](README.md) | User guide, development, and project notes each have their own folder entry point. |
+| [**Leaf docs are reachable**](development/README.md) | Each moved document is linked from its section index instead of living only in a flat folder. |
+| [**Back-links are present**](project/README.md) | Section indexes link back to this hub, and this hub links back to the repository root. |
+
+<p align="right">(<a href="#docs-top">back to top</a>)</p>
+
+---
+
+<p align="center">
+  <a href="../README.md">← Repository home</a> ·
+  <a href="user-guide/README.md">User guide</a> ·
+  <a href="development/README.md">Development</a> ·
+  <a href="project/README.md">Project notes</a>
+</p>
