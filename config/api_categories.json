@@ -1,0 +1,64 @@
+[
+  {
+    "id": "books-media",
+    "name": "Books / media",
+    "description": "Books, authors, works, editions, and publication metadata.",
+    "query_hints": ["book", "author", "isbn", "publication", "novel"],
+    "scope_notes": ["Community-maintained catalogs vary in record quality; keep quality caveats in entry risk_notes."]
+  },
+  {
+    "id": "geo-places",
+    "name": "Geography / places",
+    "description": "Geocoding, place lookup, boundaries, and coordinates for downstream location queries.",
+    "query_hints": ["place", "city", "coordinate", "latitude", "longitude", "geocode"],
+    "scope_notes": ["Most open geocoders require a descriptive User-Agent and respectful rate limits."]
+  },
+  {
+    "id": "weather-environment",
+    "name": "Weather / environment",
+    "description": "Forecasts, historical weather, climate series, and air quality.",
+    "query_hints": ["weather", "forecast", "temperature", "climate", "rain"],
+    "scope_notes": ["Coordinate-based APIs should pair with a geo-places entry for place-name queries."]
+  },
+  {
+    "id": "economics-development",
+    "name": "Economics / development",
+    "description": "Country indicators, development statistics, demographics, and national profiles.",
+    "query_hints": ["gdp", "population", "country", "income", "economic", "indicator"],
+    "scope_notes": ["Indicator search is usually a two-step flow: resolve an indicator ID, then fetch its values."]
+  },
+  {
+    "id": "finance-markets",
+    "name": "Finance / markets",
+    "description": "Exchange rates, reference rates, securities filings, and market reference data.",
+    "query_hints": ["stock", "ticker", "exchange", "currency", "forex", "filing", "earnings", "market"],
+    "scope_notes": [
+      "No-auth anchor candidates: Frankfurter (ECB reference rates), SEC EDGAR (requires a descriptive User-Agent).",
+      "Keyed follow-ons such as FRED and Alpha Vantage stay out until the keyed setup flow lands.",
+      "Not investment advice; entries returning prices need a commercial-use caution in risk_notes."
+    ]
+  },
+  {
+    "id": "business-patents",
+    "name": "Business / patents",
+    "description": "Company records, corporate registrations, patents, and trademarks.",
+    "query_hints": ["patent", "trademark", "company", "corporate", "registration", "invention", "assignee", "edgar"],
+    "scope_notes": [
+      "No-auth anchor candidates: USPTO open patent search, SEC EDGAR company submissions and facts.",
+      "Keyed follow-ons: EPO OPS (OAuth), PatentsView, OpenCorporates.",
+      "Company-record APIs often restrict redistribution; capture the terms in risk_notes."
+    ]
+  },
+  {
+    "id": "cybersecurity-threat",
+    "name": "Cybersecurity / threat intelligence",
+    "description": "Published vulnerability records, security advisories, and reputation lookups.",
+    "query_hints": ["cve", "vulnerability", "exploit", "malware", "threat", "advisory", "breach", "ransomware", "phishing"],
+    "scope_notes": [
+      "No-auth anchor candidates: NVD CVE API, CISA KEV catalog, OSV.dev, EPSS.",
+      "Passive lookup of published data only. No file or URL submission, no active scanning or recon operations.",
+      "Non-commercial and no-redistribution terms are common in this category; risk_notes are mandatory.",
+      "NVD rate-limits unkeyed callers aggressively; record the limit before adding more operations."
+    ]
+  }
+]

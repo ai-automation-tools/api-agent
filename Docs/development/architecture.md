@@ -64,6 +64,7 @@ API_Agent/
 ├── config/
 │   ├── api_registry.seed.json
 │   ├── api_registry.local.json
+│   ├── api_categories.json
 │   └── research_profiles.json
 ├── data/
 │   ├── catalog_cache/
