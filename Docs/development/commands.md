@@ -44,6 +44,7 @@ without elevation. See [Validation](#validation) for the symptom and the fix.
 python -m api_agent.cli catalog status
 python -m api_agent.cli catalog search "country population" --limit 5
 python -m api_agent.cli catalog search "weather forecast" --auth none
+python -m api_agent.cli catalog search "" --category economics-development
 ```
 
 ## Planning

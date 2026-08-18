@@ -30,6 +30,10 @@
 | [**Result store test**](../../tests/test_result_store.py) | Added coverage for saving an envelope, summarizing it, returning sample records, and reporting missing IDs. |
 | [**Adapter fixture tests**](../../tests/test_adapters.py) | Added mocked-HTTP coverage for all five adapters: record normalization, envelope fields, outgoing query params and headers, limit truncation, missing-field defaults, raw-payload caching, empty-result warnings, and unsupported-operation errors. |
 | [**HTTP mock harness**](../../tests/conftest.py) | Added a `mock_http` fixture that routes adapter traffic through `httpx.MockTransport` and records the requests, so adapter tests never touch the network. |
+| [**Category taxonomy**](../../config/api_categories.json) | Added seven slug-keyed research categories with display names, descriptions, `query_hints`, and `scope_notes`. `finance-markets`, `business-patents`, and `cybersecurity-threat` are declared with their no-auth anchor candidates recorded; `cybersecurity-threat` is scoped to passive lookup of published data only. |
+| [**Category model**](../../src/api_agent/models.py) | Added `CategoryEntry`, which rejects any `query_hint` that is not a single lowercase token, because planner scoring matches hints against whitespace-split query terms and could never match a multi-word hint. |
+| [**Taxonomy loader**](../../src/api_agent/catalog.py) | Added `CategoryTaxonomy` with `hints_for`, duplicate-id rejection, and `unknown_categories` for validation. |
+| [**Category tests**](../../tests/test_categories.py) | Added coverage for taxonomy membership, duplicate ids, hint token rules, and a regression test proving a category hint alone can still select a source. |
 | [**Recorded payloads**](../../tests/fixtures/) | Added trimmed response fixtures for Open Library, Nominatim, Open-Meteo, World Bank, and REST Countries. |
 | [**Registry sync test**](../../tests/test_adapters.py) | Added a check that every adapter's operation names match its catalog entry's `supported_operations`. |
 | [**Git baseline**](../../.gitattributes) | Committed the scaffold as the repository's first commit (66 files) so adapter work has a clean comparison point. |
@@ -46,6 +50,9 @@
 | [**Executor**](../../src/api_agent/executor.py) | Persisted every successful adapter envelope after allowlisted execution. |
 | [**Adapters**](../../src/api_agent/adapters/) | Annotated adapter class configuration as `ClassVar` so the stricter venv Ruff baseline stays clean. |
 | [**Models**](../../src/api_agent/models.py) | Switched UTC timestamp defaults to `datetime.UTC` after Ruff auto-fix. |
+| [**Planner**](../../src/api_agent/planner.py) | Replaced the hardcoded `CATEGORY_HINTS` dict with hints read from the taxonomy. A category whose display string drifted by one character used to lose its scoring boost silently. |
+| [**Registry**](../../config/api_registry.seed.json) | Migrated the five seed entries to category slugs. REST Countries moved from geography to `economics-development`, which matches its country-profile use cases. |
+| [**Registry validation**](../../scripts/validate_apis.py) | Fails on any catalog entry whose category is not defined in the taxonomy, and reports the known category list. |
 | [**Docs**](../README.md) | Documented result history, MCP setup, and the venv-backed command path. |
 
 ### Verified
@@ -54,6 +61,7 @@
 |:---|:---|
 | [**Pytest**](../../tests/) | `.venv\Scripts\python.exe -m pytest` passed with 8 tests. |
 | [**Adapter fixture ladder**](../../tests/test_adapters.py) | After the adapter fixtures landed: `pytest` 32 passed, `validate_apis.py` 5 entries with 0 missing adapters, `smoke_test_adapters.py --dry-run` 5 operations discovered, `ruff check .` clean. |
+| [**Taxonomy enforcement**](../../scripts/validate_apis.py) | Confirmed by reintroducing the drift: reverting one entry to `Economics / finance` made `validate_apis.py` exit 1 and failed two tests, including the one showing that entry is no longer selected for `income`. |
 | [**Registry validation**](../../scripts/validate_apis.py) | Five catalog entries validated with no missing adapters. |
 | [**Adapter dry run**](../../scripts/smoke_test_adapters.py) | All registered smoke cases were discovered without live API calls. |
 | [**Ruff**](../../pyproject.toml) | `.venv\Scripts\python.exe -m ruff check .` passed. |

@@ -18,7 +18,6 @@
 
 | Action | Outcome |
 |:---|:---|
-| [**A06 - Category Taxonomy**](../../config/api_categories.json) | Make `category` a validated slug taxonomy: planner reads `query_hints` from `config/api_categories.json` instead of the hardcoded `CATEGORY_HINTS` dict, `validate_apis.py` rejects entries whose category is not a known id, and the five existing entries migrate to slugs in the same change. |
 | [**A02 - MCP Restart Check**](../development/commands.md) | Restart Codex and confirm the `api_agent` MCP server appears with the five intended tools. |
 | [**A05 - Live No-Auth Smoke Run**](../../scripts/smoke_test_adapters.py) | Run the live smoke suite for no-auth adapters and record any reliability warnings before expanding the catalog. |
 
@@ -41,7 +40,7 @@
 
 | Action | Outcome |
 |:---|:---|
-| [**C01 - Catalog Refresh Review Queue**](../../scripts/refresh_catalog.py) | Turn refreshed public API candidates into a reviewable local file before they enter the seed registry. |
+| [**C01 - Catalog Refresh Review Queue**](../../scripts/refresh_catalog.py) | Turn refreshed public API candidates into a reviewable local file before they enter the seed registry, mapping each feed category onto a taxonomy slug during review. `refresh_catalog.py` still writes the feed's own free-text label, which only stays valid because the cache is never loaded by `Catalog`. |
 | [**C02 - Adapter Expansion Batch 2**](../development/architecture.md) | Add another no-auth adapter batch after fixtures and live-smoke reliability checks are in place. |
 | [**C03 - Citation Pack Export**](../../src/api_agent/citations.py) | Export citation bundles as Markdown and JSON for research reports. |
 | [**C04 - Keyed API Setup Flow**](../../.env.example) | Add clear missing-key handling and setup notes for optional APIs such as FRED, NASA, AirNow, and GeoNames. |
@@ -63,6 +62,7 @@
 | [**D07 - CLI Result Listing**](../../src/api_agent/cli.py) | Added a result-history listing command for recent result IDs, source APIs, timestamps, and record counts. |
 | [**D08 - Initial Git Baseline**](../../.gitattributes) | Committed the 66-file scaffold as the first commit on `master` after a green validation ladder, and pinned line endings so the baseline stays a usable diff reference. |
 | [**D09 - Adapter Fixture Baseline**](../../tests/test_adapters.py) | Added mocked-HTTP tests for all five adapters covering record normalization, outgoing request details, limit handling, missing-field defaults, raw-payload caching, and unsupported-operation errors. |
+| [**D10 - Category Taxonomy**](../../config/api_categories.json) | Replaced the free-text `category` field with a slug taxonomy in `config/api_categories.json`. The planner reads `query_hints` from it instead of a hardcoded dict, `validate_apis.py` fails on a category the taxonomy does not define, and the five seed entries moved to slugs. |
 
 <p align="right">(<a href="#roadmap-top">back to top</a>)</p>
 
