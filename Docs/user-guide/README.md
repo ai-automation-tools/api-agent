@@ -22,7 +22,7 @@ API Agent helps you answer research questions with public APIs while keeping exe
 |:---|:---|
 | [**Catalog search**](../development/commands.md#catalog) | Find candidate APIs by topic, category, or auth mode before calling anything. |
 | [**Research planning**](../development/commands.md#planning) | See which sources the planner would use for a question. |
-| [**Adapter execution**](../development/commands.md#adapter-execution) | Run a named operation such as `openlibrary.search_books` or `worldbank.search_indicators`. |
+| [**Adapter execution**](../development/commands.md#adapter-execution) | Run a named operation such as `openlibrary.search_books` or `worldbank.get_indicator_values`. |
 | [**Result history**](../development/commands.md#adapter-execution) | List recent result IDs and summarize saved envelopes later. |
 | [**MCP server**](../development/commands.md#mcp-setup) | Expose the same small tool surface to Codex after the MCP server is configured. |
 
@@ -68,6 +68,7 @@ python -m api_agent.cli plan "population by country"
 
 ```powershell
 python -m api_agent.cli run worldbank search_indicators --params '{"q":"population","limit":3}'
+python -m api_agent.cli run worldbank get_indicator_values --params '{"country":"usa","indicator":"SP.POP.TOTL","mrv":1,"limit":1}'
 ```
 
 5. List and summarize saved results.
@@ -83,7 +84,7 @@ python -m api_agent.cli summarize worldbank_<result_hash>
 |:---|:---|
 | [**Open Library**](https://openlibrary.org/developers/api) | Book and author searches through `search_books`. |
 | [**Open-Meteo**](https://open-meteo.com/en/docs) | Weather forecasts by latitude and longitude. |
-| [**World Bank**](https://datahelpdesk.worldbank.org/knowledgebase/topics/125589-developer-information) | Indicator discovery for economic and development data. |
+| [**World Bank**](https://datahelpdesk.worldbank.org/knowledgebase/topics/125589-developer-information) | Indicator discovery and country-level indicator values for economic and development data. |
 | [**Nominatim**](https://nominatim.org/release-docs/latest/api/Overview/) | Place lookup and geocoding. Respect its public-use limits. |
 | [**REST Countries**](https://restcountries.com/docs/countries) | Country profile lookup when `RESTCOUNTRIES_API_KEY` is set. |
 

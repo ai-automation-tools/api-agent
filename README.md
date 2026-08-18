@@ -98,11 +98,11 @@ See [**API Agent Commands**](Docs/development/commands.md) for the full command 
 
 ## Current API coverage
 
-| API | Status | Operation |
+| API | Status | Operations |
 |:---|:---|:---|
 | [**Open Library**](https://openlibrary.org/developers/api) | `validated` | `search_books` |
 | [**Open-Meteo**](https://open-meteo.com/en/docs) | `validated` | `forecast` |
-| [**World Bank**](https://datahelpdesk.worldbank.org/knowledgebase/topics/125589-developer-information) | `validated` | `search_indicators` |
+| [**World Bank**](https://datahelpdesk.worldbank.org/knowledgebase/topics/125589-developer-information) | `validated` | `search_indicators`, `get_indicator_values` |
 | [**Nominatim**](https://nominatim.org/release-docs/latest/api/Overview/) | `limited` | `search_places` |
 | [**REST Countries**](https://restcountries.com/docs/countries) | `requires_key` | `search_country` |
 

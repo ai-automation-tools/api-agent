@@ -41,6 +41,8 @@
 | [**Shared agent instructions**](../../CLAUDE.md) | Replaced the prose pointer in `CLAUDE.md` with an `@AGENTS.md` import so Claude Code actually loads the rules Codex reads, with a stripped HTML comment explaining why the bare import form is required. |
 | [**Git environment notes**](../development/commands.md) | Documented the cross-account `safe.directory` requirement, the `.gitattributes` line-ending policy, and the sandbox-owned cache recovery steps in the command reference. |
 | [**Troubleshooting rows**](../user-guide/README.md) | Added user-guide entries for `detected dubious ownership`, pytest `WinError 5` cache permissions, and a whole-repo phantom diff. |
+| [**World Bank values operation**](../../src/api_agent/adapters/worldbank.py) | Added `get_indicator_values` for country and country-group indicator data after an indicator code is known. It supports `date`, `mrv`, `mrnev`, and local `limit` truncation. |
+| [**World Bank values fixture**](../../tests/fixtures/worldbank_indicator_values.json) | Added a trimmed response fixture for the new indicator-values operation. |
 
 ### Changed
 
@@ -54,6 +56,9 @@
 | [**Registry**](../../config/api_registry.seed.json) | Migrated the five seed entries to category slugs. REST Countries moved from geography to `economics-development`, which matches its country-profile use cases. |
 | [**Registry validation**](../../scripts/validate_apis.py) | Fails on any catalog entry whose category is not defined in the taxonomy, and reports the known category list. |
 | [**Docs**](../README.md) | Documented result history, MCP setup, and the venv-backed command path. |
+| [**World Bank adapter**](../../src/api_agent/adapters/worldbank.py) | Kept `search_indicators` as the default operation while adding the explicit values fetch path. |
+| [**Smoke suite**](../../scripts/smoke_test_adapters.py) | Added a live no-auth check for `worldbank.get_indicator_values`. |
+| [**User-facing docs**](../../README.md) | Updated the root README, user guide, and command reference with the new World Bank values command. |
 
 ### Verified
 
@@ -70,6 +75,8 @@
 | [**Pre-baseline ladder**](../../tests/) | Before the first commit: `pytest` 10 passed, `validate_apis.py` 5 entries with 0 missing adapters, `smoke_test_adapters.py --dry-run` 5 operations discovered, `ruff check .` clean. |
 | [**Baseline contents**](../../.gitignore) | Confirmed no secrets, caches, `.venv`, or `settings.local.json` entered the commit, and that runtime data directories are recreated on demand. |
 | [**Cache permissions cleared**](../development/commands.md) | After removing the sandbox-owned caches, plain `pytest` passed 10 of 10 with no `--basetemp` override. |
+| [**MCP restart check**](../development/commands.md#mcp-setup) | The active Codex session exposed the five intended `api_agent` tools. The already-running MCP process still needs a Codex restart to load `get_indicator_values`. |
+| [**B02 validation ladder**](../../tests/) | After adding World Bank values: `pytest` 43 passed, `validate_apis.py` reported no missing adapters, dry-run smoke listed 6 operations, `ruff check .` passed, and live smoke returned one record for the new operation with no warnings. |
 
 ## 2026-08-17
 
