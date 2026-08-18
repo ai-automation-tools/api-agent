@@ -14,6 +14,30 @@ If editable install is slow or blocked, run directly with:
 $env:PYTHONPATH='src'
 ```
 
+## Git Environment
+
+This workspace is driven by more than one agent, and Codex has run here under a
+different Windows account (`CodexSandboxOnline`) than the interactive user. That
+leaves two artifacts worth knowing about.
+
+Git refuses to touch a repository whose `.git` belongs to another account, so the
+path needs a one-time exception:
+
+```powershell
+git config --global --add safe.directory D:/AI_Agents/Projects/Mikes_AI_Lab/Agents/Specialized/API_Agent
+```
+
+Without it, every Git command in this repo fails with `detected dubious ownership`.
+
+`.gitattributes` pins `eol=lf` for the tree and `eol=crlf` for `*.ps1`. Keep it.
+The machine-global `core.autocrlf=true` would otherwise check the LF tree out as
+CRLF and turn any ordinary change into a whole-repo diff, which is exactly what
+the baseline commit exists to prevent.
+
+Tool caches written by the sandbox account (`.pytest_cache`, `.ruff_cache`, and
+`%LOCALAPPDATA%\Temp\pytest-of-<user>`) inherit its ACLs and cannot be deleted
+without elevation. See [Validation](#validation) for the symptom and the fix.
+
 ## Catalog
 
 ```powershell
@@ -73,6 +97,25 @@ pytest
 python scripts\validate_apis.py
 python scripts\smoke_test_adapters.py --dry-run
 python scripts\smoke_test_adapters.py
+```
+
+Run the first three before handing off any change. The fourth makes live calls, so
+save it for adapter work when network access and keys are available.
+
+If `pytest` reports `PermissionError: [WinError 5]` on `.pytest_cache` or on
+`%LOCALAPPDATA%\Temp\pytest-of-<user>`, the caches are owned by the sandbox
+account rather than by a failing test. Confirm the suite is actually green by
+sidestepping them:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider --basetemp $env:TEMP\api-agent-pytest
+```
+
+Then clear the stale directories from an elevated shell so plain `pytest` works again:
+
+```powershell
+Remove-Item -Recurse -Force .pytest_cache, .ruff_cache -ErrorAction SilentlyContinue
+Remove-Item -Recurse -Force "$env:LOCALAPPDATA\Temp\pytest-of-$env:USERNAME" -ErrorAction SilentlyContinue
 ```
 
 ## Catalog Refresh

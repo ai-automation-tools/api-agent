@@ -31,6 +31,8 @@
 | [**Git baseline**](../../.gitattributes) | Committed the scaffold as the repository's first commit (66 files) so adapter work has a clean comparison point. |
 | [**Line-ending policy**](../../.gitattributes) | Added `.gitattributes` pinning `eol=lf` (CRLF for `*.ps1`) so the machine-global `core.autocrlf=true` cannot turn the baseline into a whole-repo phantom diff. |
 | [**Shared agent instructions**](../../CLAUDE.md) | Replaced the prose pointer in `CLAUDE.md` with an `@AGENTS.md` import so Claude Code actually loads the rules Codex reads, with a stripped HTML comment explaining why the bare import form is required. |
+| [**Git environment notes**](../development/commands.md) | Documented the cross-account `safe.directory` requirement, the `.gitattributes` line-ending policy, and the sandbox-owned cache recovery steps in the command reference. |
+| [**Troubleshooting rows**](../user-guide/README.md) | Added user-guide entries for `detected dubious ownership`, pytest `WinError 5` cache permissions, and a whole-repo phantom diff. |
 
 ### Changed
 
@@ -54,6 +56,7 @@
 | [**Live CLI smoke**](../../src/api_agent/cli.py) | Open Library returned `openlibrary_674ef53ff4438e50`, and `summarize` found it with one record and a citation. |
 | [**Pre-baseline ladder**](../../tests/) | Before the first commit: `pytest` 10 passed, `validate_apis.py` 5 entries with 0 missing adapters, `smoke_test_adapters.py --dry-run` 5 operations discovered, `ruff check .` clean. |
 | [**Baseline contents**](../../.gitignore) | Confirmed no secrets, caches, `.venv`, or `settings.local.json` entered the commit, and that runtime data directories are recreated on demand. |
+| [**Cache permissions cleared**](../development/commands.md) | After removing the sandbox-owned caches, plain `pytest` passed 10 of 10 with no `--basetemp` override. |
 
 ## 2026-08-17
 

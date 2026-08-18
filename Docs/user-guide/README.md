@@ -95,6 +95,9 @@ python -m api_agent.cli summarize worldbank_<result_hash>
 | [**Missing API key**](../../.env.example) | Set only the documented environment variable. Do not put real keys in the repo. |
 | [**No MCP tools**](../development/commands.md#mcp-setup) | Restart Codex after changing MCP config. The server is loaded at startup. |
 | [**Unexpected source choice**](../development/architecture.md#planner) | Check the catalog entry metadata and planner status/auth weighting. |
+| [**`detected dubious ownership` from Git**](../development/commands.md#git-environment) | `.git` was created by the Codex sandbox account. Add the repo path to `safe.directory` once. |
+| [**`PermissionError [WinError 5]` in pytest**](../development/commands.md#validation) | Stale sandbox-owned caches, not a failing test. Re-run with `--basetemp`, then clear them from an elevated shell. |
+| [**Whole repo shows as modified**](../development/commands.md#git-environment) | `.gitattributes` is missing or overridden. It pins `eol=lf` against the machine-global `core.autocrlf=true`. |
 
 <p align="right">(<a href="#user-guide-top">back to top</a>)</p>
 
