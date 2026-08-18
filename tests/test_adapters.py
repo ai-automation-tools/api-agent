@@ -236,9 +236,98 @@ def test_worldbank_warns_when_nothing_matches(mock_http: MockHTTP) -> None:
     assert envelope.warnings == ["No matching indicators found on the first result page."]
 
 
+def test_worldbank_fetches_indicator_values(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("worldbank_indicator_values.json"))
+
+    envelope = run_sync(
+        WorldBankAdapter().run(
+            "get_indicator_values",
+            {"country": "USA", "indicator": "sp.pop.totl", "date": "2022:2023", "limit": 2},
+        )
+    )
+
+    assert envelope.source_api == "worldbank"
+    assert envelope.query == {
+        "country": "usa",
+        "indicator": "SP.POP.TOTL",
+        "limit": 2,
+        "date": "2022:2023",
+    }
+    assert envelope.records == [
+        {
+            "country": "United States",
+            "country_id": "US",
+            "countryiso3code": "USA",
+            "indicator_id": "SP.POP.TOTL",
+            "indicator_name": "Population, total",
+            "date": "2023",
+            "value": 334914895,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0,
+        },
+        {
+            "country": "United States",
+            "country_id": "US",
+            "countryiso3code": "USA",
+            "indicator_id": "SP.POP.TOTL",
+            "indicator_name": "Population, total",
+            "date": "2022",
+            "value": 333287557,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0,
+        },
+    ]
+    assert envelope.warnings == []
+    assert "/v2/country/usa/indicator/SP.POP.TOTL" in str(mock_http.request.url)
+    assert query_params(mock_http.request) == {
+        "format": ["json"],
+        "per_page": ["2"],
+        "date": ["2022:2023"],
+    }
+
+
+def test_worldbank_fetches_most_recent_values(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("worldbank_indicator_values.json"))
+
+    envelope = run_sync(
+        WorldBankAdapter().run(
+            "get_indicator_values", {"country": "all", "indicator": "SP.POP.TOTL", "mrv": 1}
+        )
+    )
+
+    assert envelope.query == {
+        "country": "all",
+        "indicator": "SP.POP.TOTL",
+        "limit": 10,
+        "mrv": 1,
+    }
+    assert query_params(mock_http.request) == {
+        "format": ["json"],
+        "mrv": ["1"],
+    }
+
+
+def test_worldbank_warns_when_indicator_values_are_empty(mock_http: MockHTTP) -> None:
+    mock_http.serve([{"page": 1, "pages": 0, "per_page": 10, "total": 0}, []])
+
+    envelope = run_sync(
+        WorldBankAdapter().run(
+            "get_indicator_values", {"country": "usa", "indicator": "SP.POP.TOTL"}
+        )
+    )
+
+    assert envelope.records == []
+    assert envelope.warnings == ["No indicator values found for the requested country."]
+
+
+def test_worldbank_keeps_indicator_search_as_default_operation() -> None:
+    assert WorldBankAdapter().default_operation() == "search_indicators"
+
 def test_worldbank_rejects_unknown_operation() -> None:
     with pytest.raises(ValueError, match="Unsupported World Bank operation"):
-        run_sync(WorldBankAdapter().run("indicator_values", {"q": "population"}))
+        run_sync(WorldBankAdapter().run("list_sources", {"q": "population"}))
 
 
 # --- REST Countries --------------------------------------------------------

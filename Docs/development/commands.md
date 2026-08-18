@@ -60,8 +60,11 @@ python -m api_agent.cli plan "country profile for Canada" --require-no-auth fals
 python -m api_agent.cli run openlibrary search_books --params '{"q":"foundation isaac asimov","limit":3}'
 python -m api_agent.cli run openmeteo forecast --params '{"latitude":47.6062,"longitude":-122.3321,"days":1}'
 python -m api_agent.cli run worldbank search_indicators --params '{"q":"population","limit":3}'
+python -m api_agent.cli run worldbank get_indicator_values --params '{"country":"usa","indicator":"SP.POP.TOTL","mrv":1,"limit":1}'
 python -m api_agent.cli run nominatim search_places --params '{"q":"Seattle, Washington","limit":1}'
 ```
+
+World Bank `get_indicator_values` accepts `country`, `indicator`, and optional `date`, `mrv`, `mrnev`, and `limit`. Use `search_indicators` first when you do not know the indicator code.
 
 Each successful run stores a normalized envelope in `data/result_history/index.json` and returns a stable `result_id` based on the source, query, records, warnings, and raw cache reference. List recent IDs before selecting entries for summarization.
 

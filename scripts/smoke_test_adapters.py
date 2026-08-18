@@ -11,6 +11,11 @@ SMOKE_CASES = [
     ("restcountries", "search_country", {"name": "Canada"}, "RESTCOUNTRIES_API_KEY"),
     ("openmeteo", "forecast", {"latitude": 47.6062, "longitude": -122.3321, "days": 1}),
     ("worldbank", "search_indicators", {"q": "population", "limit": 1}),
+    (
+        "worldbank",
+        "get_indicator_values",
+        {"country": "usa", "indicator": "SP.POP.TOTL", "mrv": 1, "limit": 1},
+    ),
     ("nominatim", "search_places", {"q": "Seattle, Washington", "limit": 1}),
 ]
 
