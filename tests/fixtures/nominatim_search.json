@@ -1,0 +1,26 @@
+[
+  {
+    "place_id": 298374012,
+    "display_name": "Seattle, King County, Washington, United States",
+    "lat": "47.6038321",
+    "lon": "-122.3300624",
+    "category": "place",
+    "type": "city",
+    "importance": 0.7362
+  },
+  {
+    "place_id": 129384756,
+    "display_name": "Seattle Center, Seattle, King County, Washington, United States",
+    "lat": "47.6205063",
+    "lon": "-122.3514661",
+    "category": "leisure",
+    "type": "park",
+    "importance": 0.4211
+  },
+  {
+    "place_id": 481920374,
+    "display_name": "Seattle Public Library, Seattle, Washington, United States",
+    "lat": "47.6067",
+    "lon": "-122.3325"
+  }
+]
