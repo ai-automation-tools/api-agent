@@ -19,7 +19,6 @@
 | Action | Outcome |
 |:---|:---|
 | [**A02 - MCP Restart Check**](../development/commands.md) | Restart Codex and confirm the `api_agent` MCP server appears with the five intended tools. |
-| [**A04 - Adapter Fixture Baseline**](../../tests/) | Add mocked HTTP tests for the five existing adapters so record normalization can be verified without live APIs. |
 | [**A05 - Live No-Auth Smoke Run**](../../scripts/smoke_test_adapters.py) | Run the live smoke suite for no-auth adapters and record any reliability warnings before expanding the catalog. |
 
 ## Next
@@ -56,6 +55,7 @@
 | [**D06 - Smoke-Test Mode Split**](../../scripts/smoke_test_adapters.py) | Documented dry-run adapter discovery separately from the live smoke suite, with keyed APIs skipped when required env vars are absent. |
 | [**D07 - CLI Result Listing**](../../src/api_agent/cli.py) | Added a result-history listing command for recent result IDs, source APIs, timestamps, and record counts. |
 | [**D08 - Initial Git Baseline**](../../.gitattributes) | Committed the 66-file scaffold as the first commit on `master` after a green validation ladder, and pinned line endings so the baseline stays a usable diff reference. |
+| [**D09 - Adapter Fixture Baseline**](../../tests/test_adapters.py) | Added mocked-HTTP tests for all five adapters covering record normalization, outgoing request details, limit handling, missing-field defaults, raw-payload caching, and unsupported-operation errors. |
 
 <p align="right">(<a href="#roadmap-top">back to top</a>)</p>
 

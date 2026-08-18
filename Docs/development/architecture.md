@@ -88,6 +88,9 @@ API_Agent/
 │   ├── validate_apis.py
 │   └── smoke_test_adapters.py
 ├── tests/
+│   ├── conftest.py
+│   ├── fixtures/
+│   └── test_adapters.py
 └── artifacts/
 ```
 

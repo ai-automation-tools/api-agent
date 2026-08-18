@@ -28,6 +28,10 @@
 | [**MCP summarization**](../../src/api_agent/server.py) | Replaced the placeholder `summarize_results` response with stored-result lookup and citation summaries. |
 | [**MCP runtime**](../development/commands.md) | Added a project-local `.venv` and wired Codex to run `api_agent.server` from that interpreter. |
 | [**Result store test**](../../tests/test_result_store.py) | Added coverage for saving an envelope, summarizing it, returning sample records, and reporting missing IDs. |
+| [**Adapter fixture tests**](../../tests/test_adapters.py) | Added mocked-HTTP coverage for all five adapters: record normalization, envelope fields, outgoing query params and headers, limit truncation, missing-field defaults, raw-payload caching, empty-result warnings, and unsupported-operation errors. |
+| [**HTTP mock harness**](../../tests/conftest.py) | Added a `mock_http` fixture that routes adapter traffic through `httpx.MockTransport` and records the requests, so adapter tests never touch the network. |
+| [**Recorded payloads**](../../tests/fixtures/) | Added trimmed response fixtures for Open Library, Nominatim, Open-Meteo, World Bank, and REST Countries. |
+| [**Registry sync test**](../../tests/test_adapters.py) | Added a check that every adapter's operation names match its catalog entry's `supported_operations`. |
 | [**Git baseline**](../../.gitattributes) | Committed the scaffold as the repository's first commit (66 files) so adapter work has a clean comparison point. |
 | [**Line-ending policy**](../../.gitattributes) | Added `.gitattributes` pinning `eol=lf` (CRLF for `*.ps1`) so the machine-global `core.autocrlf=true` cannot turn the baseline into a whole-repo phantom diff. |
 | [**Shared agent instructions**](../../CLAUDE.md) | Replaced the prose pointer in `CLAUDE.md` with an `@AGENTS.md` import so Claude Code actually loads the rules Codex reads, with a stripped HTML comment explaining why the bare import form is required. |
@@ -49,6 +53,7 @@
 | Check | Result |
 |:---|:---|
 | [**Pytest**](../../tests/) | `.venv\Scripts\python.exe -m pytest` passed with 8 tests. |
+| [**Adapter fixture ladder**](../../tests/test_adapters.py) | After the adapter fixtures landed: `pytest` 32 passed, `validate_apis.py` 5 entries with 0 missing adapters, `smoke_test_adapters.py --dry-run` 5 operations discovered, `ruff check .` clean. |
 | [**Registry validation**](../../scripts/validate_apis.py) | Five catalog entries validated with no missing adapters. |
 | [**Adapter dry run**](../../scripts/smoke_test_adapters.py) | All registered smoke cases were discovered without live API calls. |
 | [**Ruff**](../../pyproject.toml) | `.venv\Scripts\python.exe -m ruff check .` passed. |

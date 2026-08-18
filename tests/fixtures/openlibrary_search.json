@@ -1,0 +1,27 @@
+{
+  "numFound": 3,
+  "start": 0,
+  "numFoundExact": true,
+  "docs": [
+    {
+      "key": "/works/OL46125W",
+      "title": "Foundation",
+      "author_name": ["Isaac Asimov"],
+      "first_publish_year": 1951,
+      "edition_count": 120,
+      "language": ["eng"]
+    },
+    {
+      "key": "/works/OL46208W",
+      "title": "Foundation and Empire",
+      "author_name": ["Isaac Asimov"],
+      "first_publish_year": 1952,
+      "edition_count": 85,
+      "language": ["eng"]
+    },
+    {
+      "key": "/works/OL46211W",
+      "title": "Second Foundation"
+    }
+  ]
+}
