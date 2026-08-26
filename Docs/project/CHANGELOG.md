@@ -14,6 +14,31 @@
 
 ---
 
+## 2026-08-26
+
+### Added
+
+| Area | Change |
+|:---|:---|
+| [**Executor plan chaining**](../../src/api_agent/executor.py) | Added a place-to-weather execution path for `run_research_plan`: when Open-Meteo is selected for a place-name weather query, the executor geocodes the place through Nominatim and feeds the first returned coordinates into the Open-Meteo forecast operation. |
+| [**Executor regression test**](../../tests/test_executor.py) | Added a mocked-HTTP test proving a Seattle weather question calls Nominatim with the extracted place name, then calls Open-Meteo with the returned latitude and longitude while persisting both envelopes. |
+
+### Changed
+
+| Area | Change |
+|:---|:---|
+| [**Documentation refresh**](../../README.md) | Updated the root README, docs hub, user guide, development index, project notes, architecture note, command reference, roadmap, changelog, and mirrored skill docs for the place-to-weather execution path. |
+| [**Roadmap**](ROADMAP.md) | Moved B03 from Next to Done. |
+
+### Verified
+
+| Check | Result |
+|:---|:---|
+| [**Pytest**](../../tests/) | `python -m pytest -q -p no:cacheprovider --basetemp $env:TEMP\api-agent-pytest-b03-final` passed: 44 tests. |
+| [**Registry validation**](../../scripts/validate_apis.py) | `python scripts\validate_apis.py` reported 5 entries, no missing adapters, and no unknown categories. |
+| [**Adapter dry run**](../../scripts/smoke_test_adapters.py) | `python scripts\smoke_test_adapters.py --dry-run` listed the 6 registered smoke operations without live API calls. |
+| [**Ruff**](../../pyproject.toml) | `python -m ruff check .` passed. |
+
 ## 2026-08-18
 
 ### Added
