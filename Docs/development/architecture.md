@@ -308,6 +308,13 @@ The most useful interface is an MCP server with a small tool surface:
 
 This exposes five reliable tools instead of 50+ noisy ones.
 
+The tool surface is a public contract: renaming a tool or changing a parameter breaks every
+configured client silently. [`tests/test_mcp_contract.py`](../../tests/test_mcp_contract.py)
+pins the five names, each tool's parameter names and defaults, and the response shapes of the
+tools that read local state. `fastmcp` cannot be imported by the default test interpreter, so
+the test injects a recording stub for `FastMCP` and runs the real `create_mcp_server`
+registration path. A skipped test would have guarded nothing.
+
 ## Development Phases
 
 ### Phase 0: Catalog Bootstrap

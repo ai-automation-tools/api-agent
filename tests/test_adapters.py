@@ -16,6 +16,7 @@ import pytest
 from conftest import MockHTTP, load_fixture
 
 from api_agent.adapters import ADAPTERS
+from api_agent.adapters.frankfurter import FrankfurterAdapter
 from api_agent.adapters.nominatim import NominatimAdapter
 from api_agent.adapters.openlibrary import OpenLibraryAdapter
 from api_agent.adapters.openmeteo import OpenMeteoAdapter
@@ -380,6 +381,78 @@ def test_restcountries_rejects_unknown_operation(monkeypatch) -> None:
     monkeypatch.setenv("RESTCOUNTRIES_API_KEY", "test-key")
     with pytest.raises(ValueError, match="Unsupported REST Countries operation"):
         run_sync(RestCountriesAdapter().run("list_regions", {"name": "Canada"}))
+
+
+# --- Frankfurter -----------------------------------------------------------
+
+
+def test_frankfurter_normalizes_one_record_per_quote_currency(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("frankfurter_latest.json"))
+
+    envelope = run_sync(
+        FrankfurterAdapter().run("get_rates", {"base": "usd", "symbols": "eur,gbp,jpy"})
+    )
+
+    assert envelope.source_api == "frankfurter"
+    assert envelope.source_url.startswith("https://api.frankfurter.dev/v1/latest?")
+    assert envelope.query == {"base": "USD", "date": "latest", "symbols": ["EUR", "GBP", "JPY"]}
+    assert envelope.warnings == []
+    assert envelope.records == [
+        {"base": "USD", "quote": "EUR", "rate": 0.85697, "date": "2026-08-26", "amount": 1.0},
+        {"base": "USD", "quote": "GBP", "rate": 0.73368, "date": "2026-08-26", "amount": 1.0},
+        {"base": "USD", "quote": "JPY", "rate": 159.07, "date": "2026-08-26", "amount": 1.0},
+    ]
+    assert envelope.raw_ref is not None
+
+
+def test_frankfurter_sends_uppercased_base_and_joined_symbols(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("frankfurter_latest.json"))
+
+    run_sync(FrankfurterAdapter().run("get_rates", {"base": "usd", "symbols": [" eur ", "gbp"]}))
+
+    assert query_params(mock_http.request) == {"base": ["USD"], "symbols": ["EUR,GBP"]}
+
+
+def test_frankfurter_puts_a_date_in_the_path_not_the_query(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("frankfurter_latest.json"))
+
+    envelope = run_sync(FrankfurterAdapter().run("get_rates", {"base": "EUR", "date": "2026-08-20"}))
+
+    assert urlparse(mock_http.request.url.__str__()).path == "/v1/2026-08-20"
+    assert "date" not in query_params(mock_http.request)
+    assert envelope.query["date"] == "2026-08-20"
+
+
+def test_frankfurter_omits_symbols_when_none_requested(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("frankfurter_latest.json"))
+
+    envelope = run_sync(FrankfurterAdapter().run("get_rates", {"base": "USD"}))
+
+    assert query_params(mock_http.request) == {"base": ["USD"]}
+    assert "symbols" not in envelope.query
+
+
+def test_frankfurter_warns_about_symbols_the_api_did_not_return(mock_http: MockHTTP) -> None:
+    mock_http.serve({"amount": 1.0, "base": "USD", "date": "2026-08-26", "rates": {"EUR": 0.857}})
+
+    envelope = run_sync(FrankfurterAdapter().run("get_rates", {"base": "USD", "symbols": "EUR,XYZ"}))
+
+    assert [record["quote"] for record in envelope.records] == ["EUR"]
+    assert envelope.warnings == ["No rate returned for requested symbols: XYZ"]
+
+
+def test_frankfurter_warns_on_an_empty_rate_set(mock_http: MockHTTP) -> None:
+    mock_http.serve({"amount": 1.0, "base": "USD", "date": "2026-08-26", "rates": {}})
+
+    envelope = run_sync(FrankfurterAdapter().run("get_rates", {"base": "USD"}))
+
+    assert envelope.records == []
+    assert envelope.warnings == ["No exchange rates returned for the requested base currency."]
+
+
+def test_frankfurter_rejects_unknown_operation() -> None:
+    with pytest.raises(ValueError, match="Unsupported Frankfurter operation"):
+        run_sync(FrankfurterAdapter().run("convert", {"base": "USD"}))
 
 
 # --- Registry and adapter agreement ----------------------------------------
