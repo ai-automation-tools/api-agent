@@ -67,6 +67,7 @@ pytest
 python -m api_agent.cli catalog status
 python -m api_agent.cli catalog search "country population" --limit 5
 python -m api_agent.cli plan "population by country"
+python -m api_agent.cli plan "recent cve disclosures" --profile security
 python -m api_agent.cli research "weather forecast in Seattle tomorrow" --max-sources 1
 python -m api_agent.cli run openlibrary search_books --params '{"q":"foundation isaac asimov","limit":3}'
 python -m api_agent.cli results --limit 10
@@ -92,7 +93,7 @@ See [**API Agent Commands**](Docs/development/commands.md) for the full command 
 | Component | Job |
 |:---|:---|
 | [**Catalog**](src/api_agent/catalog.py) | Loads `config/api_registry.seed.json` and `config/api_registry.local.json`, then exposes search and status counts. |
-| [**Planner**](src/api_agent/planner.py) | Ranks catalog entries with deterministic query terms, category hints, auth filters, and status weights. |
+| [**Planner**](src/api_agent/planner.py) | Ranks catalog entries with deterministic query terms, category hints, auth filters, and the active research profile's status and category weights. |
 | [**Executor**](src/api_agent/executor.py) | Dispatches only allowlisted operations, persists result history, and chains Nominatim coordinates into Open-Meteo forecasts for place-name weather questions. |
 | [**Adapters**](src/api_agent/adapters/) | Build API-specific requests and return `ResultEnvelope` objects. |
 | [**MCP Server**](src/api_agent/server.py) | Exposes catalog search, planning, operation execution, plan execution, and result summarization through FastMCP. |

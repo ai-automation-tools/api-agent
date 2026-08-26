@@ -5,7 +5,7 @@ import httpx
 import pytest
 from conftest import MockHTTP, load_fixture
 
-from api_agent.catalog import Catalog, CategoryTaxonomy
+from api_agent.catalog import Catalog, CategoryTaxonomy, ProfileRegistry
 from api_agent.executor import Executor, run_sync
 from api_agent.result_store import ResultStore
 
@@ -18,7 +18,9 @@ def make_temp_executor(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Execu
         REPO_ROOT / "config/api_registry.local.json",
     )
     taxonomy = CategoryTaxonomy.load(REPO_ROOT / "config/api_categories.json")
+    profiles = ProfileRegistry.load(REPO_ROOT / "config/research_profiles.json")
     monkeypatch.setattr("api_agent.planner.CategoryTaxonomy.load", lambda: taxonomy)
+    monkeypatch.setattr("api_agent.planner.ProfileRegistry.load", lambda: profiles)
     monkeypatch.chdir(tmp_path)
     return Executor(catalog=catalog, result_store=ResultStore(tmp_path / "history/index.json"))
 

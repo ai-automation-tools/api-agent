@@ -28,10 +28,13 @@ def create_mcp_server() -> Any:
 
     @mcp.tool
     def plan_research(
-        query: str, max_sources: int = 3, require_no_auth: bool = True
+        query: str,
+        profile: str | None = None,
+        max_sources: int | None = None,
+        require_no_auth: bool | None = None,
     ) -> dict[str, Any]:
         plan = Planner(Catalog.load()).plan(
-            query, max_sources=max_sources, require_no_auth=require_no_auth
+            query, profile=profile, max_sources=max_sources, require_no_auth=require_no_auth
         )
         return plan.model_dump(mode="json")
 
@@ -44,11 +47,17 @@ def create_mcp_server() -> Any:
 
     @mcp.tool
     def run_research_plan(
-        query: str, max_sources: int = 3, require_no_auth: bool = True
+        query: str,
+        profile: str | None = None,
+        max_sources: int | None = None,
+        require_no_auth: bool | None = None,
     ) -> list[dict[str, Any]]:
         envelopes = run_sync(
             Executor().run_research_plan(
-                query, max_sources=max_sources, require_no_auth=require_no_auth
+                query,
+                profile=profile,
+                max_sources=max_sources,
+                require_no_auth=require_no_auth,
             )
         )
         results = []

@@ -115,9 +115,27 @@ Minimum fields:
   "status": "candidate",
   "research_use_cases": ["book lookup", "author research", "publication history"],
   "supported_operations": ["search_books", "get_work", "get_author"],
-  "risk_notes": ["Community data quality varies by record."]
+  "risk_notes": ["Community data quality varies by record."],
+  "attribution": "Data from Open Library (Internet Archive).",
+  "rate_limit_notes": ["No documented hard limit; keep request volume modest and cache results."],
+  "freshness": "Continuously edited by contributors.",
+  "commercial_use": "allowed",
+  "example_params": {"search_books": {"q": "foundation isaac asimov", "limit": 3}}
 }
 ```
+
+The last five fields are the catalog quality block. They are optional on the model so an
+entry can land before its terms are read, but `scripts/validate_apis.py` reports every gap
+under `missing_quality_fields` so the debt is visible instead of silent:
+
+- `attribution`: the credit line the API's terms require on published results.
+- `rate_limit_notes`: documented or observed request limits.
+- `freshness`: how often the upstream data actually changes.
+- `commercial_use`: `allowed`, `restricted`, or `unknown`. Anything a report might be sold
+  against needs this answered, not assumed.
+- `example_params`: one runnable parameter set per operation. `APIEntry` rejects an example
+  naming an operation the entry does not allowlist, so the examples cannot drift away from
+  `supported_operations`.
 
 `category` is not free text. It must be the `id` of an entry in
 [`config/api_categories.json`](../../config/api_categories.json), which carries the display
@@ -168,6 +186,37 @@ The planner should return a plan before execution:
   ]
 }
 ```
+
+### Research Profiles
+
+[`config/research_profiles.json`](../../config/research_profiles.json) turns planner settings
+into named research modes. A profile carries `max_sources`, `require_no_auth`,
+`prefer_statuses`, `avoid_statuses`, and `category_weights`:
+
+```json
+{
+  "security": {
+    "max_sources": 3,
+    "require_no_auth": true,
+    "prefer_statuses": ["validated", "limited"],
+    "avoid_statuses": ["disabled", "requires_key"],
+    "category_weights": {"cybersecurity-threat": 4}
+  }
+}
+```
+
+Scoring rules:
+
+- The first entry in `prefer_statuses` is the profile's strongest signal and scores `+3`;
+  later preferred statuses score `+1`; an avoided status scores `-3`.
+- `category_weights` adds its bonus to entries in that category, but only after an entry has
+  already scored as relevant. A weight re-ranks relevant sources; it never resurrects
+  irrelevant ones.
+- Explicit `max_sources` and `require_no_auth` arguments override the profile.
+
+The shipped profiles are `default` (no-auth first, the previous hardcoded behavior),
+`catalog_expansion` (wider net for sourcing work), `security`, and `market`. A weight naming
+a category the taxonomy does not define fails `scripts/validate_apis.py`.
 
 ### Executor
 
@@ -252,9 +301,9 @@ Use Python unless there is a strong reason to align with a JS app:
 The most useful interface is an MCP server with a small tool surface:
 
 - `search_api_catalog(query, category?, auth?, limit?)`
-- `plan_research(query, constraints?)`
+- `plan_research(query, profile?, max_sources?, require_no_auth?)`
 - `run_api_operation(api_id, operation, params)`
-- `run_research_plan(query, max_sources?, require_no_auth?)`, including the Nominatim-to-Open-Meteo chain for place-name weather questions
+- `run_research_plan(query, profile?, max_sources?, require_no_auth?)`, including the Nominatim-to-Open-Meteo chain for place-name weather questions
 - `summarize_results(result_ids)`
 
 This exposes five reliable tools instead of 50+ noisy ones.
