@@ -77,12 +77,16 @@ For place-name weather questions, plan execution geocodes the place through Nomi
 ## Adapter Execution
 
 ```powershell
+python -m api_agent.cli run frankfurter get_rates --params '{"base":"USD","symbols":"EUR,GBP"}'
+python -m api_agent.cli run frankfurter get_rates --params '{"base":"EUR","symbols":"USD","date":"2026-08-20"}'
 python -m api_agent.cli run openlibrary search_books --params '{"q":"foundation isaac asimov","limit":3}'
 python -m api_agent.cli run openmeteo forecast --params '{"latitude":47.6062,"longitude":-122.3321,"days":1}'
 python -m api_agent.cli run worldbank search_indicators --params '{"q":"population","limit":3}'
 python -m api_agent.cli run worldbank get_indicator_values --params '{"country":"usa","indicator":"SP.POP.TOTL","mrv":1,"limit":1}'
 python -m api_agent.cli run nominatim search_places --params '{"q":"Seattle, Washington","limit":1}'
 ```
+
+Frankfurter `get_rates` requires `base` and accepts optional `symbols` (a comma-separated string or a list) and `date`. Omitting `date` returns the latest published rates; a weekend or holiday date returns the previous working day.
 
 World Bank `get_indicator_values` accepts `country`, `indicator`, and optional `date`, `mrv`, `mrnev`, and `limit`. Use `search_indicators` first when you do not know the indicator code.
 

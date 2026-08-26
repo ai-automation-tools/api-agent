@@ -14,7 +14,36 @@
 
 ---
 
-## 2026-08-26 (later)
+## 2026-08-26 (finance anchor and MCP contract)
+
+### Added
+
+| Area | Change |
+|:---|:---|
+| [**Frankfurter adapter**](../../src/api_agent/adapters/frankfurter.py) | Added the first no-auth `finance-markets` adapter: `get_rates` returns ECB reference exchange rates for a base currency, with optional `symbols` and a `date` that becomes a path segment rather than a query filter. Records are one row per quote currency. |
+| [**Frankfurter catalog entry**](../../config/api_registry.seed.json) | Registered Frankfurter as `validated` with the quality block filled and ECB caveats in `risk_notes`: reference rates are not tradable prices, and non-working-day requests return the previous working day. |
+| [**Frankfurter tests and smoke case**](../../tests/test_adapters.py) | Added mocked-HTTP coverage for record normalization, uppercasing and joining symbols, date-in-path handling, omitted symbols, missing-symbol warnings, empty rate sets, and unsupported operations, plus a live smoke case. |
+| [**MCP contract tests**](../../tests/test_mcp_contract.py) | Pinned the five tool names, every tool's parameter names and defaults, and the response shapes of the tools that read local state. A recording stub stands in for `FastMCP` so the contract runs on every `pytest` rather than skipping in the interpreter that cannot import `fastmcp`. |
+
+### Changed
+
+| Area | Change |
+|:---|:---|
+| [**Market profile reachability**](../../config/research_profiles.json) | `--profile market` now selects Frankfurter for exchange-rate questions. It returned an empty plan before, because the profile weighted a category with no catalog entries. |
+| [**Documentation refresh**](../../README.md) | Added Frankfurter to the API coverage tables and command reference, and documented the MCP contract test in the architecture note. |
+| [**Roadmap**](ROADMAP.md) | Moved B06 and B08 from Next to Done. |
+
+### Verified
+
+| Check | Result |
+|:---|:---|
+| [**Pytest**](../../tests/) | `python -m pytest -q` passed: 70 tests. |
+| [**Contract drift check**](../../tests/test_mcp_contract.py) | Renaming the `plan_research` `profile` parameter failed 3 contract tests, confirming the guard bites. The change was reverted. |
+| [**Registry validation**](../../scripts/validate_apis.py) | `python scripts\validate_apis.py` reported 6 entries, no missing adapters, no unknown categories, no unknown profile categories, and no missing quality fields. |
+| [**Live smoke**](../../scripts/smoke_test_adapters.py) | `python scripts\smoke_test_adapters.py` returned records with no warnings for Frankfurter, Open Library, Open-Meteo, World Bank, and Nominatim. REST Countries was skipped because `RESTCOUNTRIES_API_KEY` is unset. One earlier run aborted on an Open Library `ConnectTimeout`; the retry passed. |
+| [**Ruff**](../../pyproject.toml) | `python -m ruff check .` passed. |
+
+## 2026-08-26 (research profiles and catalog quality)
 
 ### Added
 

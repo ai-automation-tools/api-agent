@@ -7,6 +7,7 @@ import os
 from api_agent.executor import Executor, run_sync
 
 SMOKE_CASES = [
+    ("frankfurter", "get_rates", {"base": "USD", "symbols": "EUR,GBP"}),
     ("openlibrary", "search_books", {"q": "foundation isaac asimov", "limit": 1}),
     ("restcountries", "search_country", {"name": "Canada"}, "RESTCOUNTRIES_API_KEY"),
     ("openmeteo", "forecast", {"latitude": 47.6062, "longitude": -122.3321, "days": 1}),
