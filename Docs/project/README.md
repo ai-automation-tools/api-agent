@@ -19,7 +19,7 @@
 | Document | Purpose |
 |:---|:---|
 | [**Roadmap**](ROADMAP.md) | Named Now, Next, Later, and Done actions for adapter, planner, result-history, and MCP work. |
-| [**Changelog**](CHANGELOG.md) | Dated notes for scaffold work, validation runs, MCP setup, and recent CLI changes. |
+| [**Changelog**](CHANGELOG.md) | Dated notes for scaffold work, validation runs, MCP setup, recent CLI changes, and plan-execution behavior. |
 
 ## 🧭 How to Use This Section
 

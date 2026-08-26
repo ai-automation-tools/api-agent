@@ -171,13 +171,14 @@ The planner should return a plan before execution:
 
 ### Executor
 
-The executor should never let the LLM freely construct arbitrary network requests by default. Use allowlisted request templates per adapter.
+The executor should never let the LLM freely construct arbitrary network requests by default. Use allowlisted request templates per adapter. Plan execution may chain adapters, but only through explicit repo logic and only when both operations are already registered in the catalog.
 
 Good:
 
 ```text
 openlibrary.search_books(q="foundation isaac asimov")
 worldbank.search_indicators(q="gdp per capita")
+nominatim.search_places(q="Seattle", limit=1) -> openmeteo.forecast(latitude=..., longitude=...)
 nasa.neo_feed(start_date="2026-08-01", end_date="2026-08-07")
 ```
 
@@ -187,7 +188,7 @@ Avoid:
 http_get(url="<whatever the model invented>")
 ```
 
-Keep a generic HTTP fallback only for local development and keep it disabled by default.
+Keep a generic HTTP fallback only for local development and keep it disabled by default. For place-name weather questions, `run_research_plan` geocodes the place with Nominatim and passes the first returned coordinates into Open-Meteo instead of inventing coordinates.
 
 ### Normalizer
 
@@ -253,7 +254,7 @@ The most useful interface is an MCP server with a small tool surface:
 - `search_api_catalog(query, category?, auth?, limit?)`
 - `plan_research(query, constraints?)`
 - `run_api_operation(api_id, operation, params)`
-- `run_research_plan(query, max_sources?, require_no_auth?)`
+- `run_research_plan(query, max_sources?, require_no_auth?)`, including the Nominatim-to-Open-Meteo chain for place-name weather questions
 - `summarize_results(result_ids)`
 
 This exposes five reliable tools instead of 50+ noisy ones.

@@ -54,6 +54,14 @@ python -m api_agent.cli plan "electric vehicle adoption by country"
 python -m api_agent.cli plan "country profile for Canada" --require-no-auth false
 ```
 
+## Research Plan Execution
+
+```powershell
+python -m api_agent.cli research "weather forecast in Seattle tomorrow" --max-sources 1
+```
+
+For place-name weather questions, plan execution geocodes the place through Nominatim and then uses the first returned coordinates for the Open-Meteo forecast call.
+
 ## Adapter Execution
 
 ```powershell

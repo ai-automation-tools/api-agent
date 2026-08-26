@@ -34,6 +34,7 @@ Use this skill to preserve the project architecture: a searchable API registry, 
 - Prefer no-auth validated sources first.
 - Treat keyed APIs as phase-4 work unless the user provides explicit setup instructions.
 - Return a plan before execution when the user asks for research.
+- For place-name weather execution, chain only through the allowlisted Nominatim `search_places` operation and Open-Meteo `forecast`; do not invent coordinates or call a generic geocoder.
 
 ## Validation Commands
 
@@ -46,4 +47,3 @@ python scripts\validate_apis.py
 python scripts\smoke_test_adapters.py --dry-run
 python -m api_agent.cli plan "population by country"
 ```
-

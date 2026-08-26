@@ -36,6 +36,7 @@ The intended repository-scoped Codex skill path is `.agents/skills/api-agent-res
 - Prefer no-auth validated sources first.
 - Treat keyed APIs as phase-4 work unless the user provides explicit setup instructions.
 - Return a plan before execution when the user asks for research.
+- For place-name weather execution, chain only through the allowlisted Nominatim `search_places` operation and Open-Meteo `forecast`; do not invent coordinates or call a generic geocoder.
 
 ## Validation Commands
 
