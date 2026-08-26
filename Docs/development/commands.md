@@ -51,13 +51,25 @@ python -m api_agent.cli catalog search "" --category economics-development
 
 ```powershell
 python -m api_agent.cli plan "electric vehicle adoption by country"
-python -m api_agent.cli plan "country profile for Canada" --require-no-auth false
+python -m api_agent.cli plan "country profile for Canada" --no-require-no-auth
+python -m api_agent.cli plan "recent cve disclosures" --profile security
+python -m api_agent.cli profiles
 ```
+
+`--profile` selects a research mode from
+[`config/research_profiles.json`](../../config/research_profiles.json): `default`,
+`catalog_expansion`, `security`, or `market`. The profile supplies `max_sources` and the
+no-auth constraint, and weights the categories that mode cares about. Passing
+`--max-sources` or `--no-require-no-auth` overrides the profile for that run.
+
+`require_no_auth` is a flag pair, not a value option. Use `--no-require-no-auth` to include
+keyed APIs; `--require-no-auth false` is a parse error.
 
 ## Research Plan Execution
 
 ```powershell
 python -m api_agent.cli research "weather forecast in Seattle tomorrow" --max-sources 1
+python -m api_agent.cli research "gdp growth by country" --profile market
 ```
 
 For place-name weather questions, plan execution geocodes the place through Nominatim and then uses the first returned coordinates for the Open-Meteo forecast call.

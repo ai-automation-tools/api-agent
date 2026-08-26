@@ -3,13 +3,34 @@
     "max_sources": 3,
     "require_no_auth": true,
     "prefer_statuses": ["validated", "limited"],
-    "avoid_statuses": ["disabled", "requires_key"]
+    "avoid_statuses": ["disabled", "requires_key"],
+    "category_weights": {}
   },
   "catalog_expansion": {
     "max_sources": 8,
     "require_no_auth": false,
     "prefer_statuses": ["candidate", "validated", "limited"],
-    "avoid_statuses": ["disabled"]
+    "avoid_statuses": ["disabled"],
+    "category_weights": {}
+  },
+  "security": {
+    "max_sources": 3,
+    "require_no_auth": true,
+    "prefer_statuses": ["validated", "limited"],
+    "avoid_statuses": ["disabled", "requires_key"],
+    "category_weights": {
+      "cybersecurity-threat": 4
+    }
+  },
+  "market": {
+    "max_sources": 4,
+    "require_no_auth": true,
+    "prefer_statuses": ["validated", "limited"],
+    "avoid_statuses": ["disabled", "requires_key"],
+    "category_weights": {
+      "finance-markets": 4,
+      "business-patents": 3,
+      "economics-development": 1
+    }
   }
 }
-
