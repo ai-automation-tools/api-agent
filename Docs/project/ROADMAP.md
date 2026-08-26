@@ -25,7 +25,6 @@
 | Action | Outcome |
 |:---|:---|
 | [**B01 - Adapter Expansion Batch 1**](../development/architecture.md) | Rescoped into the per-category anchor batches B08-B10. Each category lands one no-auth anchor adapter, with fixtures and a dry-run smoke pass, before the next batch starts. |
-| [**B03 - Place-to-Weather Plan Execution**](../../src/api_agent/executor.py) | Let `run_research_plan` chain Nominatim coordinates into Open-Meteo forecasts for place-name weather questions. |
 | [**B04 - Catalog Quality Fields**](../../config/api_registry.seed.json) | Add fields for attribution, rate-limit notes, freshness, commercial-use caution, and example parameters. |
 | [**B05 - Research Profile Scoring**](../../config/research_profiles.json) | Wire profile settings into planner scoring instead of keeping them as standalone metadata, including per-category weights so profiles become research modes (a security profile that favors `cybersecurity-threat`, a market profile that favors `finance-markets` and `business-patents`). |
 | [**B06 - MCP Contract Tests**](../../src/api_agent/server.py) | Add tests that verify MCP tool names, parameters, and response shapes stay stable. |
@@ -54,6 +53,7 @@
 | [**A02 - MCP Restart Check**](../development/commands.md) | Confirmed the active Codex session exposes the five intended `api_agent` MCP tools: `search_api_catalog`, `plan_research`, `run_api_operation`, `run_research_plan`, and `summarize_results`. |
 | [**A05 - Live No-Auth Smoke Run**](../../scripts/smoke_test_adapters.py) | Ran the live smoke suite. Open Library, Open-Meteo, World Bank, and Nominatim returned records with no warnings; REST Countries was skipped because `RESTCOUNTRIES_API_KEY` was unset. |
 | [**B02 - World Bank Indicator Data**](../../src/api_agent/adapters/worldbank.py) | Added `get_indicator_values` for country/indicator data with optional date, `mrv`, `mrnev`, and limit handling; updated catalog allowlisting, fixture tests, and live smoke coverage. |
+| [**B03 - Place-to-Weather Plan Execution**](../../src/api_agent/executor.py) | `run_research_plan` now geocodes place-name weather questions through Nominatim and chains the first returned coordinates into an Open-Meteo forecast, with mocked-HTTP regression coverage. |
 | [**D01 - Registry-Driven Scaffold**](../development/architecture.md) | Built the catalog, planner, executor, adapters, CLI, MCP server, validation scripts, and focused tests. |
 | [**D02 - First Five APIs**](../../config/api_registry.seed.json) | Added Open Library, REST Countries, Open-Meteo, World Bank, and Nominatim with explicit status labels. |
 | [**D03 - Result History**](../../src/api_agent/result_store.py) | Stored envelopes by result ID and made `summarize_results` useful from CLI and MCP. |

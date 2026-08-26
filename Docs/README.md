@@ -18,7 +18,7 @@
 
 | Section | What to read there |
 |:---|:---|
-| [**🧭 User Guide**](user-guide/README.md) | Install the project, search the catalog, plan research, run adapters, and summarize saved results. |
+| [**🧭 User Guide**](user-guide/README.md) | Install the project, search the catalog, run chained weather research, call adapters directly, and summarize saved results. |
 | [**🛠️ Development**](development/README.md) | Architecture, command reference, and the repo-local Codex skill for API-agent work. |
 | [**🗺️ Project Notes**](project/README.md) | Roadmap and changelog entries that show what changed and what is queued next. |
 
@@ -26,7 +26,7 @@
 
 | Need | First stop |
 |:---|:---|
-| [**Run a query**](user-guide/README.md#-first-run) | Use the catalog, planner, direct operation, and result-summary commands in order. |
+| [**Run a query**](user-guide/README.md#-first-run) | Use catalog search, planning, chained research execution, direct operations, and result summaries in order. |
 | [**Change agent behavior**](development/architecture.md) | Read the registry, planner, adapter, envelope, and MCP boundaries before editing code. |
 | [**Check commands**](development/commands.md) | Copy the exact CLI, validation, smoke-test, and MCP setup commands. |
 | [**Pick the next task**](project/ROADMAP.md) | Work from the Now table before pulling items forward from Next or Later. |

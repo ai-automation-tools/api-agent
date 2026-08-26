@@ -67,6 +67,7 @@ pytest
 python -m api_agent.cli catalog status
 python -m api_agent.cli catalog search "country population" --limit 5
 python -m api_agent.cli plan "population by country"
+python -m api_agent.cli research "weather forecast in Seattle tomorrow" --max-sources 1
 python -m api_agent.cli run openlibrary search_books --params '{"q":"foundation isaac asimov","limit":3}'
 python -m api_agent.cli results --limit 10
 python scripts\validate_apis.py
@@ -92,7 +93,7 @@ See [**API Agent Commands**](Docs/development/commands.md) for the full command 
 |:---|:---|
 | [**Catalog**](src/api_agent/catalog.py) | Loads `config/api_registry.seed.json` and `config/api_registry.local.json`, then exposes search and status counts. |
 | [**Planner**](src/api_agent/planner.py) | Ranks catalog entries with deterministic query terms, category hints, auth filters, and status weights. |
-| [**Executor**](src/api_agent/executor.py) | Dispatches only operations listed in the catalog entry and registered adapter map, then persists result history. |
+| [**Executor**](src/api_agent/executor.py) | Dispatches only allowlisted operations, persists result history, and chains Nominatim coordinates into Open-Meteo forecasts for place-name weather questions. |
 | [**Adapters**](src/api_agent/adapters/) | Build API-specific requests and return `ResultEnvelope` objects. |
 | [**MCP Server**](src/api_agent/server.py) | Exposes catalog search, planning, operation execution, plan execution, and result summarization through FastMCP. |
 
@@ -101,7 +102,7 @@ See [**API Agent Commands**](Docs/development/commands.md) for the full command 
 | API | Status | Operations |
 |:---|:---|:---|
 | [**Open Library**](https://openlibrary.org/developers/api) | `validated` | `search_books` |
-| [**Open-Meteo**](https://open-meteo.com/en/docs) | `validated` | `forecast` |
+| [**Open-Meteo**](https://open-meteo.com/en/docs) | `validated` | `forecast`; chained from Nominatim during place-name weather research |
 | [**World Bank**](https://datahelpdesk.worldbank.org/knowledgebase/topics/125589-developer-information) | `validated` | `search_indicators`, `get_indicator_values` |
 | [**Nominatim**](https://nominatim.org/release-docs/latest/api/Overview/) | `limited` | `search_places` |
 | [**REST Countries**](https://restcountries.com/docs/countries) | `requires_key` | `search_country` |
@@ -124,7 +125,7 @@ The dry-run smoke test checks adapter registration and default parameters withou
 | Document | Why read it |
 |:---|:---|
 | [**Docs Hub**](Docs/README.md) | Start here when you want the repo map instead of a command snippet. |
-| [**User Guide**](Docs/user-guide/README.md) | Install the project, run catalog searches, plan research, execute adapters, and summarize saved results. |
+| [**User Guide**](Docs/user-guide/README.md) | Install the project, search the catalog, run chained weather research, execute adapters, and summarize saved results. |
 | [**Architecture Note**](Docs/development/architecture.md) | The original design decision: registry first, adapters only, small MCP surface. |
 | [**Command Reference**](Docs/development/commands.md) | Setup, catalog, planning, execution, validation, and refresh commands. |
 | [**Changelog**](Docs/project/CHANGELOG.md) | What changed while the scaffold, adapters, MCP setup, and result history came together. |
