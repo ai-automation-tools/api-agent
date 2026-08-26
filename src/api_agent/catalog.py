@@ -3,11 +3,13 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from api_agent.models import APIEntry, CategoryEntry
+from api_agent.models import APIEntry, CategoryEntry, ResearchProfile
 
 DEFAULT_SEED_PATH = Path("config/api_registry.seed.json")
 DEFAULT_LOCAL_PATH = Path("config/api_registry.local.json")
 DEFAULT_CATEGORIES_PATH = Path("config/api_categories.json")
+DEFAULT_PROFILES_PATH = Path("config/research_profiles.json")
+DEFAULT_PROFILE = "default"
 
 
 class Catalog:
@@ -102,4 +104,34 @@ class CategoryTaxonomy:
             {"api": entry.id, "category": entry.category}
             for entry in catalog.entries
             if entry.category not in self.by_id
+        ]
+
+
+class ProfileRegistry:
+    """Named research modes that drive planner scoring."""
+
+    def __init__(self, profiles: dict[str, ResearchProfile]) -> None:
+        self.profiles = profiles
+
+    @classmethod
+    def load(cls, path: Path | str = DEFAULT_PROFILES_PATH) -> ProfileRegistry:
+        raw = json.loads(Path(path).read_text(encoding="utf-8"))
+        return cls({name: ResearchProfile.model_validate(body) for name, body in raw.items()})
+
+    def get(self, name: str | None) -> ResearchProfile:
+        if name is None:
+            name = DEFAULT_PROFILE
+        try:
+            return self.profiles[name]
+        except KeyError as exc:
+            known = ", ".join(sorted(self.profiles))
+            raise KeyError(f"Unknown research profile: {name}. Known profiles: {known}") from exc
+
+    def unknown_categories(self, taxonomy: CategoryTaxonomy) -> list[dict[str, str]]:
+        """Profile category weights that no taxonomy slug backs."""
+        return [
+            {"profile": name, "category": category}
+            for name, profile in sorted(self.profiles.items())
+            for category in sorted(profile.category_weights)
+            if category not in taxonomy.by_id
         ]

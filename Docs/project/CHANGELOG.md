@@ -14,6 +14,37 @@
 
 ---
 
+## 2026-08-26 (later)
+
+### Added
+
+| Area | Change |
+|:---|:---|
+| [**Catalog quality fields**](../../config/api_registry.seed.json) | Added `attribution`, `rate_limit_notes`, `freshness`, `commercial_use`, and `example_params` to `APIEntry`, and filled them in for all five seed entries. `example_params` must name an allowlisted operation, so runnable examples cannot drift away from `supported_operations`. |
+| [**Research profiles as scoring input**](../../config/research_profiles.json) | Added the `ResearchProfile` model and `ProfileRegistry` loader, and wired both into planner ranking. `prefer_statuses` and `avoid_statuses` replace the hardcoded status weights, and `category_weights` re-rank entries that already scored as relevant. |
+| [**Security and market research modes**](../../config/research_profiles.json) | Added a `security` profile weighted toward `cybersecurity-threat` and a `market` profile weighted toward `finance-markets` and `business-patents`. |
+| [**Profile selection on the tool surface**](../../src/api_agent/cli.py) | Added `--profile` to `plan` and `research`, a `profile` argument to the `plan_research` and `run_research_plan` MCP tools, and a `python -m api_agent.cli profiles` command that prints each mode's settings. |
+| [**Profile and quality tests**](../../tests/test_profiles.py) | Added coverage for profile loading, the default profile reproducing the previous status weights, category weights reordering equally relevant sources without resurrecting irrelevant ones, explicit arguments overriding profile settings, and seed-entry quality metadata. |
+
+### Changed
+
+| Area | Change |
+|:---|:---|
+| [**Registry validation**](../../scripts/validate_apis.py) | Reports `profiles`, `unknown_profile_categories`, and advisory `missing_quality_fields`. A profile weighting a category the taxonomy does not define now fails the check; an unfilled quality field is reported, not failed. |
+| [**Planner arguments**](../../src/api_agent/planner.py) | `max_sources` and `require_no_auth` default to `None` and fall back to the active profile. Passing either explicitly still overrides it. |
+| [**Command reference**](../development/commands.md) | Corrected the documented `--require-no-auth false` example to `--no-require-no-auth`. It was always a flag pair, so the documented form was a parse error. |
+| [**Documentation refresh**](../../README.md) | Updated the root README, user guide, architecture note, and command reference for the quality block and research profiles. |
+| [**Roadmap**](ROADMAP.md) | Moved B04 and B05 from Next to Done. |
+
+### Verified
+
+| Check | Result |
+|:---|:---|
+| [**Pytest**](../../tests/) | `python -m pytest -q` passed: 52 tests. |
+| [**Registry validation**](../../scripts/validate_apis.py) | `python scripts\validate_apis.py` reported 5 entries, no missing adapters, no unknown categories, no unknown profile categories, and no missing quality fields. |
+| [**Adapter dry run**](../../scripts/smoke_test_adapters.py) | `python scripts\smoke_test_adapters.py --dry-run` listed the registered smoke operations without live API calls. |
+| [**Ruff**](../../pyproject.toml) | `python -m ruff check .` passed. |
+
 ## 2026-08-26
 
 ### Added

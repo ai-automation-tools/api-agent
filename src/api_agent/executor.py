@@ -77,11 +77,14 @@ class Executor:
         self,
         query: str,
         *,
-        max_sources: int = 3,
-        require_no_auth: bool = True,
+        profile: str | None = None,
+        max_sources: int | None = None,
+        require_no_auth: bool | None = None,
     ) -> list[ResultEnvelope]:
         planner = Planner(self.catalog)
-        plan = planner.plan(query, max_sources=max_sources, require_no_auth=require_no_auth)
+        plan = planner.plan(
+            query, profile=profile, max_sources=max_sources, require_no_auth=require_no_auth
+        )
         envelopes: list[ResultEnvelope] = []
         seen_api_ids: set[str] = set()
         for api_id in plan.selected_apis:

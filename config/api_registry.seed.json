@@ -8,10 +8,32 @@
     "auth": "none",
     "base_url": "https://openlibrary.org",
     "status": "validated",
-    "research_use_cases": ["book lookup", "author research", "publication history"],
-    "supported_operations": ["search_books"],
-    "risk_notes": ["Community data quality varies by record."],
-    "source_catalogs": ["curated"]
+    "research_use_cases": [
+      "book lookup",
+      "author research",
+      "publication history"
+    ],
+    "supported_operations": [
+      "search_books"
+    ],
+    "risk_notes": [
+      "Community data quality varies by record."
+    ],
+    "source_catalogs": [
+      "curated"
+    ],
+    "attribution": "Data from Open Library (Internet Archive).",
+    "rate_limit_notes": [
+      "No documented hard limit; keep request volume modest and cache results."
+    ],
+    "freshness": "Continuously edited by contributors.",
+    "commercial_use": "allowed",
+    "example_params": {
+      "search_books": {
+        "q": "foundation isaac asimov",
+        "limit": 3
+      }
+    }
   },
   {
     "id": "restcountries",
@@ -22,13 +44,32 @@
     "auth": "bearer",
     "base_url": "https://api.restcountries.com",
     "status": "requires_key",
-    "research_use_cases": ["country lookup", "population by country", "regional comparisons"],
-    "supported_operations": ["search_country"],
+    "research_use_cases": [
+      "country lookup",
+      "population by country",
+      "regional comparisons"
+    ],
+    "supported_operations": [
+      "search_country"
+    ],
     "risk_notes": [
       "Legacy v3.1 endpoint is deprecated.",
       "Hosted v5 API requires RESTCOUNTRIES_API_KEY bearer auth."
     ],
-    "source_catalogs": ["curated"]
+    "source_catalogs": [
+      "curated"
+    ],
+    "attribution": "Data from REST Countries.",
+    "rate_limit_notes": [
+      "Hosted v5 tiers limit requests per key; check the plan before batching."
+    ],
+    "freshness": "Country reference data; updated infrequently.",
+    "commercial_use": "restricted",
+    "example_params": {
+      "search_country": {
+        "name": "Canada"
+      }
+    }
   },
   {
     "id": "openmeteo",
@@ -39,10 +80,32 @@
     "auth": "none",
     "base_url": "https://api.open-meteo.com",
     "status": "validated",
-    "research_use_cases": ["weather forecast", "environmental conditions", "climate context"],
-    "supported_operations": ["forecast"],
-    "risk_notes": ["Requires geocoded coordinates; pair with Nominatim for place-name queries."],
-    "source_catalogs": ["curated"]
+    "research_use_cases": [
+      "weather forecast",
+      "environmental conditions",
+      "climate context"
+    ],
+    "supported_operations": [
+      "forecast"
+    ],
+    "risk_notes": [
+      "Requires geocoded coordinates; pair with Nominatim for place-name queries."
+    ],
+    "source_catalogs": [
+      "curated"
+    ],
+    "attribution": "Weather data by Open-Meteo.com (CC BY 4.0).",
+    "rate_limit_notes": [
+      "Free non-commercial tier allows roughly 10,000 requests per day."
+    ],
+    "freshness": "Forecasts refresh hourly.",
+    "commercial_use": "restricted",
+    "example_params": {
+      "forecast": {
+        "latitude": 45.42,
+        "longitude": -75.7
+      }
+    }
   },
   {
     "id": "worldbank",
@@ -53,10 +116,38 @@
     "auth": "none",
     "base_url": "https://api.worldbank.org",
     "status": "validated",
-    "research_use_cases": ["country indicators", "economic development", "population and GDP"],
-    "supported_operations": ["search_indicators", "get_indicator_values"],
-    "risk_notes": ["Indicator search is broad; follow-up data calls should use selected indicator IDs."],
-    "source_catalogs": ["curated"]
+    "research_use_cases": [
+      "country indicators",
+      "economic development",
+      "population and GDP"
+    ],
+    "supported_operations": [
+      "search_indicators",
+      "get_indicator_values"
+    ],
+    "risk_notes": [
+      "Indicator search is broad; follow-up data calls should use selected indicator IDs."
+    ],
+    "source_catalogs": [
+      "curated"
+    ],
+    "attribution": "Data from the World Bank Open Data API (CC BY 4.0).",
+    "rate_limit_notes": [
+      "No published limit; paginate with per_page instead of large single pulls."
+    ],
+    "freshness": "Indicator series update on the World Bank's own release schedule, often annually.",
+    "commercial_use": "allowed",
+    "example_params": {
+      "search_indicators": {
+        "q": "gdp",
+        "limit": 5
+      },
+      "get_indicator_values": {
+        "country": "CAN",
+        "indicator": "SP.POP.TOTL",
+        "mrv": 5
+      }
+    }
   },
   {
     "id": "nominatim",
@@ -67,9 +158,32 @@
     "auth": "none",
     "base_url": "https://nominatim.openstreetmap.org",
     "status": "limited",
-    "research_use_cases": ["geocoding", "place lookup", "coordinates for weather APIs"],
-    "supported_operations": ["search_places"],
-    "risk_notes": ["Requires a descriptive User-Agent and respectful rate limits."],
-    "source_catalogs": ["curated"]
+    "research_use_cases": [
+      "geocoding",
+      "place lookup",
+      "coordinates for weather APIs"
+    ],
+    "supported_operations": [
+      "search_places"
+    ],
+    "risk_notes": [
+      "Requires a descriptive User-Agent and respectful rate limits."
+    ],
+    "source_catalogs": [
+      "curated"
+    ],
+    "attribution": "Geocoding by Nominatim, data © OpenStreetMap contributors (ODbL).",
+    "rate_limit_notes": [
+      "Public instance allows at most 1 request per second.",
+      "A descriptive User-Agent is mandatory; bulk geocoding is prohibited."
+    ],
+    "freshness": "Tracks OpenStreetMap edits with a short lag.",
+    "commercial_use": "restricted",
+    "example_params": {
+      "search_places": {
+        "q": "Ottawa Canada",
+        "limit": 1
+      }
+    }
   }
 ]

@@ -21,7 +21,7 @@ API Agent helps you answer research questions with public APIs while keeping exe
 | Capability | What it gives you |
 |:---|:---|
 | [**Catalog search**](../development/commands.md#catalog) | Find candidate APIs by topic, category, or auth mode before calling anything. |
-| [**Research planning**](../development/commands.md#planning) | See which sources the planner would use for a question. |
+| [**Research planning**](../development/commands.md#planning) | See which sources the planner would use for a question, under the default profile or a named research mode. |
 | [**Research plan execution**](../development/commands.md#research-plan-execution) | Run a planned flow. Place-name weather questions geocode through Nominatim before Open-Meteo is called. |
 | [**Adapter execution**](../development/commands.md#adapter-execution) | Run a named operation such as `openlibrary.search_books` or `worldbank.get_indicator_values`. |
 | [**Result history**](../development/commands.md#adapter-execution) | List recent result IDs and summarize saved envelopes later. |
@@ -63,7 +63,13 @@ python -m api_agent.cli catalog search "country population" --limit 5
 
 ```powershell
 python -m api_agent.cli plan "population by country"
+python -m api_agent.cli plan "recent cve disclosures" --profile security
 ```
+
+Profiles are research modes: `default` sticks to no-auth, smoke-tested sources, `market`
+favors finance and business sources, `security` favors vulnerability sources, and
+`catalog_expansion` casts a wider net for sourcing work. Run `python -m api_agent.cli
+profiles` to see the settings behind each one.
 
 4. Run a chained research plan when the question needs more than one source.
 
@@ -102,7 +108,7 @@ python -m api_agent.cli summarize worldbank_<result_hash>
 | [**Import error**](../development/commands.md#setup) | Activate `.venv`, install the package, or set `$env:PYTHONPATH='src'`. |
 | [**Missing API key**](../../.env.example) | Set only the documented environment variable. Do not put real keys in the repo. |
 | [**No MCP tools**](../development/commands.md#mcp-setup) | Restart Codex after changing MCP config. The server is loaded at startup. |
-| [**Unexpected source choice**](../development/architecture.md#planner) | Check the catalog entry metadata and planner status/auth weighting. |
+| [**Unexpected source choice**](../development/architecture.md#research-profiles) | Check the catalog entry metadata and the active profile's status and category weights. |
 | [**`detected dubious ownership` from Git**](../development/commands.md#git-environment) | `.git` was created by the Codex sandbox account. Add the repo path to `safe.directory` once. |
 | [**`PermissionError [WinError 5]` in pytest**](../development/commands.md#validation) | Stale sandbox-owned caches, not a failing test. Re-run with `--basetemp`, then clear them from an elevated shell. |
 | [**Whole repo shows as modified**](../development/commands.md#git-environment) | `.gitattributes` is missing or overridden. It pins `eol=lf` against the machine-global `core.autocrlf=true`. |
