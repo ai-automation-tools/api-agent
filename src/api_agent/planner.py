@@ -1,24 +1,38 @@
 from __future__ import annotations
 
-from api_agent.catalog import Catalog, CategoryTaxonomy
-from api_agent.models import APIEntry, ResearchPlan
+from api_agent.catalog import Catalog, CategoryTaxonomy, ProfileRegistry
+from api_agent.models import APIEntry, ResearchPlan, ResearchProfile
 
 STOPWORDS = {"a", "an", "and", "by", "for", "from", "in", "of", "on", "the", "to", "with"}
 
 
 class Planner:
-    def __init__(self, catalog: Catalog, taxonomy: CategoryTaxonomy | None = None) -> None:
+    def __init__(
+        self,
+        catalog: Catalog,
+        taxonomy: CategoryTaxonomy | None = None,
+        profiles: ProfileRegistry | None = None,
+    ) -> None:
         self.catalog = catalog
         self.taxonomy = taxonomy or CategoryTaxonomy.load()
+        self.profiles = profiles or ProfileRegistry.load()
 
     def plan(
         self,
         query: str,
         *,
-        max_sources: int = 3,
-        require_no_auth: bool = True,
+        profile: str | None = None,
+        max_sources: int | None = None,
+        require_no_auth: bool | None = None,
     ) -> ResearchPlan:
-        candidates = self._rank_candidates(query, require_no_auth=require_no_auth)
+        """Rank catalog entries for a query. Explicit arguments override profile settings."""
+        settings = self.profiles.get(profile)
+        if max_sources is None:
+            max_sources = settings.max_sources
+        if require_no_auth is None:
+            require_no_auth = settings.require_no_auth
+
+        candidates = self._rank_candidates(query, settings, require_no_auth=require_no_auth)
         selected = candidates[:max_sources]
         if not selected:
             return ResearchPlan(
@@ -29,10 +43,14 @@ class Planner:
             )
 
         names = ", ".join(entry.name for entry in selected)
+        profile_name = profile or "default"
         return ResearchPlan(
             query=query,
             selected_apis=[entry.id for entry in selected],
-            reason=f"Selected {names} based on catalog text, category hints, auth constraints, and status.",
+            reason=(
+                f"Selected {names} based on catalog text, category hints, auth constraints, "
+                f"and the {profile_name} research profile."
+            ),
             steps=[
                 "Search catalog metadata",
                 "Select candidate APIs with allowlisted operations",
@@ -42,7 +60,9 @@ class Planner:
             ],
         )
 
-    def _rank_candidates(self, query: str, *, require_no_auth: bool) -> list[APIEntry]:
+    def _rank_candidates(
+        self, query: str, settings: ResearchProfile, *, require_no_auth: bool
+    ) -> list[APIEntry]:
         query_terms = {
             term for term in query.lower().replace("/", " ").split() if term and term not in STOPWORDS
         }
@@ -60,13 +80,10 @@ class Planner:
             if relevance_score <= 0:
                 continue
 
+            # Profile weights re-rank relevant entries; they never resurrect irrelevant ones.
             score = relevance_score
-            if entry.status == "validated":
-                score += 3
-            elif entry.status == "limited":
-                score += 1
-            elif entry.status == "requires_key":
-                score -= 3
+            score += settings.status_bonus(entry.status)
+            score += settings.category_bonus(entry.category)
 
             scored.append((score, entry))
 
@@ -76,4 +93,3 @@ class Planner:
     def _category_score(self, entry: APIEntry, query_terms: set[str]) -> int:
         hints = self.taxonomy.hints_for(entry.category)
         return sum(2 for hint in hints if hint in query_terms)
-

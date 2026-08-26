@@ -5,15 +5,25 @@ from typing import Annotated
 
 import typer
 
-from api_agent.catalog import Catalog
+from api_agent.catalog import Catalog, ProfileRegistry
 from api_agent.citations import citation_lines
 from api_agent.executor import Executor, run_sync
 from api_agent.planner import Planner
 from api_agent.result_store import ResultStore
 
+PROFILE_HELP = "Research profile name from config/research_profiles.json."
+
 app = typer.Typer(help="Registry-driven API research agent commands.")
 catalog_app = typer.Typer(help="Search and inspect the API catalog.")
 app.add_typer(catalog_app, name="catalog")
+
+
+def _check_profile(profile: str | None) -> None:
+    """Report an unknown profile name as a parameter error, not a traceback."""
+    try:
+        ProfileRegistry.load().get(profile)
+    except KeyError as exc:
+        raise typer.BadParameter(str(exc.args[0])) from exc
 
 
 @catalog_app.command("search")
@@ -37,13 +47,26 @@ def catalog_status() -> None:
 @app.command("plan")
 def plan_research(
     query: Annotated[str, typer.Argument(help="Research question or topic.")],
-    max_sources: Annotated[int, typer.Option(min=1, max=10)] = 3,
-    require_no_auth: Annotated[bool, typer.Option(help="Exclude keyed APIs.")] = True,
+    profile: Annotated[str | None, typer.Option(help=PROFILE_HELP)] = None,
+    max_sources: Annotated[int | None, typer.Option(min=1, max=10)] = None,
+    require_no_auth: Annotated[bool | None, typer.Option(help="Exclude keyed APIs.")] = None,
 ) -> None:
+    _check_profile(profile)
     plan = Planner(Catalog.load()).plan(
-        query, max_sources=max_sources, require_no_auth=require_no_auth
+        query, profile=profile, max_sources=max_sources, require_no_auth=require_no_auth
     )
     typer.echo(plan.model_dump_json(indent=2))
+
+
+@app.command("profiles")
+def list_profiles() -> None:
+    registry = ProfileRegistry.load()
+    typer.echo(
+        json.dumps(
+            {name: profile.model_dump(mode="json") for name, profile in registry.profiles.items()},
+            indent=2,
+        )
+    )
 
 
 @app.command("run")
@@ -64,11 +87,15 @@ def run_api_operation(
 @app.command("research")
 def run_research_plan(
     query: Annotated[str, typer.Argument(help="Research question or topic.")],
-    max_sources: Annotated[int, typer.Option(min=1, max=10)] = 3,
-    require_no_auth: Annotated[bool, typer.Option(help="Exclude keyed APIs.")] = True,
+    profile: Annotated[str | None, typer.Option(help=PROFILE_HELP)] = None,
+    max_sources: Annotated[int | None, typer.Option(min=1, max=10)] = None,
+    require_no_auth: Annotated[bool | None, typer.Option(help="Exclude keyed APIs.")] = None,
 ) -> None:
+    _check_profile(profile)
     envelopes = run_sync(
-        Executor().run_research_plan(query, max_sources=max_sources, require_no_auth=require_no_auth)
+        Executor().run_research_plan(
+            query, profile=profile, max_sources=max_sources, require_no_auth=require_no_auth
+        )
     )
     payload = {
         "results": [

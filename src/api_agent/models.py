@@ -4,9 +4,10 @@ import re
 from datetime import UTC, datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, HttpUrl, field_validator
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl, field_validator, model_validator
 
 CatalogStatus = Literal["candidate", "validated", "limited", "requires_key", "disabled"]
+CommercialUse = Literal["allowed", "restricted", "unknown"]
 
 
 class APIEntry(BaseModel):
@@ -24,6 +25,31 @@ class APIEntry(BaseModel):
     supported_operations: list[str] = Field(default_factory=list)
     risk_notes: list[str] = Field(default_factory=list)
     source_catalogs: list[str] = Field(default_factory=list)
+
+    attribution: str | None = Field(
+        default=None, description="Credit line the API's terms require on published results."
+    )
+    rate_limit_notes: list[str] = Field(
+        default_factory=list, description="Observed or documented request limits."
+    )
+    freshness: str | None = Field(
+        default=None, description="How often the upstream data is updated, e.g. 'daily'."
+    )
+    commercial_use: CommercialUse = Field(
+        default="unknown", description="Whether the terms permit commercial reuse."
+    )
+    example_params: dict[str, dict[str, Any]] = Field(
+        default_factory=dict, description="One runnable parameter example per supported operation."
+    )
+
+    @model_validator(mode="after")
+    def _example_params_match_operations(self) -> APIEntry:
+        # An example for an operation the entry does not allowlist would never run,
+        # so catch the drift here instead of at execution time.
+        unknown = sorted(set(self.example_params) - set(self.supported_operations))
+        if unknown:
+            raise ValueError(f"example_params reference unsupported operations: {unknown}")
+        return self
 
     @property
     def searchable_text(self) -> str:
@@ -59,6 +85,31 @@ class CategoryEntry(BaseModel):
         if invalid:
             raise ValueError(f"query hints must be single lowercase tokens: {invalid}")
         return hints
+
+
+class ResearchProfile(BaseModel):
+    """A research mode: which sources a plan should reach for, and how hard."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    max_sources: int = Field(default=3, ge=1, le=10)
+    require_no_auth: bool = True
+    prefer_statuses: list[CatalogStatus] = Field(default_factory=list)
+    avoid_statuses: list[CatalogStatus] = Field(default_factory=list)
+    category_weights: dict[str, int] = Field(
+        default_factory=dict, description="Score bonus per category slug, e.g. {'finance-markets': 4}."
+    )
+
+    def status_bonus(self, status: CatalogStatus) -> int:
+        if status in self.avoid_statuses:
+            return -3
+        if status in self.prefer_statuses:
+            # The first preferred status is the profile's strongest signal.
+            return 3 if self.prefer_statuses[0] == status else 1
+        return 0
+
+    def category_bonus(self, category: str) -> int:
+        return self.category_weights.get(category, 0)
 
 
 class ResearchPlan(BaseModel):
