@@ -1,5 +1,76 @@
 [
   {
+    "id": "frankfurter",
+    "name": "Frankfurter",
+    "category": "finance-markets",
+    "description": "Foreign exchange reference rates published by the European Central Bank, latest and historical.",
+    "docs_url": "https://frankfurter.dev/",
+    "auth": "none",
+    "base_url": "https://api.frankfurter.dev",
+    "status": "validated",
+    "research_use_cases": [
+      "exchange rate lookup",
+      "currency conversion",
+      "historical reference rates"
+    ],
+    "supported_operations": [
+      "get_rates"
+    ],
+    "risk_notes": [
+      "ECB reference rates only. Not tradable market prices, and not investment advice.",
+      "Rates are published once per working day; weekend and holiday requests return the previous working day."
+    ],
+    "attribution": "Exchange rates from Frankfurter, sourced from the European Central Bank.",
+    "rate_limit_notes": [
+      "No published limit; the API is open and self-hostable. Cache repeated lookups anyway."
+    ],
+    "freshness": "The ECB publishes reference rates once per working day around 16:00 CET.",
+    "commercial_use": "allowed",
+    "example_params": {
+      "get_rates": {
+        "base": "USD",
+        "symbols": "EUR,GBP,JPY"
+      }
+    }
+  },
+  {
+    "id": "nominatim",
+    "name": "Nominatim",
+    "category": "geo-places",
+    "description": "OpenStreetMap geocoding for place-name search and coordinate lookup.",
+    "docs_url": "https://nominatim.org/release-docs/latest/api/Overview/",
+    "auth": "none",
+    "base_url": "https://nominatim.openstreetmap.org",
+    "status": "limited",
+    "research_use_cases": [
+      "geocoding",
+      "place lookup",
+      "coordinates for weather APIs"
+    ],
+    "supported_operations": [
+      "search_places"
+    ],
+    "risk_notes": [
+      "Requires a descriptive User-Agent and respectful rate limits."
+    ],
+    "source_catalogs": [
+      "curated"
+    ],
+    "attribution": "Geocoding by Nominatim, data © OpenStreetMap contributors (ODbL).",
+    "rate_limit_notes": [
+      "Public instance allows at most 1 request per second.",
+      "A descriptive User-Agent is mandatory; bulk geocoding is prohibited."
+    ],
+    "freshness": "Tracks OpenStreetMap edits with a short lag.",
+    "commercial_use": "restricted",
+    "example_params": {
+      "search_places": {
+        "q": "Ottawa Canada",
+        "limit": 1
+      }
+    }
+  },
+  {
     "id": "openlibrary",
     "name": "Open Library",
     "category": "books-media",
@@ -36,42 +107,6 @@
     }
   },
   {
-    "id": "restcountries",
-    "name": "REST Countries",
-    "category": "economics-development",
-    "description": "Country profile data including names, capitals, regions, population, and borders.",
-    "docs_url": "https://restcountries.com/docs/countries",
-    "auth": "bearer",
-    "base_url": "https://api.restcountries.com",
-    "status": "requires_key",
-    "research_use_cases": [
-      "country lookup",
-      "population by country",
-      "regional comparisons"
-    ],
-    "supported_operations": [
-      "search_country"
-    ],
-    "risk_notes": [
-      "Legacy v3.1 endpoint is deprecated.",
-      "Hosted v5 API requires RESTCOUNTRIES_API_KEY bearer auth."
-    ],
-    "source_catalogs": [
-      "curated"
-    ],
-    "attribution": "Data from REST Countries.",
-    "rate_limit_notes": [
-      "Hosted v5 tiers limit requests per key; check the plan before batching."
-    ],
-    "freshness": "Country reference data; updated infrequently.",
-    "commercial_use": "restricted",
-    "example_params": {
-      "search_country": {
-        "name": "Canada"
-      }
-    }
-  },
-  {
     "id": "openmeteo",
     "name": "Open-Meteo",
     "category": "weather-environment",
@@ -104,6 +139,42 @@
       "forecast": {
         "latitude": 45.42,
         "longitude": -75.7
+      }
+    }
+  },
+  {
+    "id": "restcountries",
+    "name": "REST Countries",
+    "category": "economics-development",
+    "description": "Country profile data including names, capitals, regions, population, and borders.",
+    "docs_url": "https://restcountries.com/docs/countries",
+    "auth": "bearer",
+    "base_url": "https://api.restcountries.com",
+    "status": "requires_key",
+    "research_use_cases": [
+      "country lookup",
+      "population by country",
+      "regional comparisons"
+    ],
+    "supported_operations": [
+      "search_country"
+    ],
+    "risk_notes": [
+      "Legacy v3.1 endpoint is deprecated.",
+      "Hosted v5 API requires RESTCOUNTRIES_API_KEY bearer auth."
+    ],
+    "source_catalogs": [
+      "curated"
+    ],
+    "attribution": "Data from REST Countries.",
+    "rate_limit_notes": [
+      "Hosted v5 tiers limit requests per key; check the plan before batching."
+    ],
+    "freshness": "Country reference data; updated infrequently.",
+    "commercial_use": "restricted",
+    "example_params": {
+      "search_country": {
+        "name": "Canada"
       }
     }
   },
@@ -146,43 +217,6 @@
         "country": "CAN",
         "indicator": "SP.POP.TOTL",
         "mrv": 5
-      }
-    }
-  },
-  {
-    "id": "nominatim",
-    "name": "Nominatim",
-    "category": "geo-places",
-    "description": "OpenStreetMap geocoding for place-name search and coordinate lookup.",
-    "docs_url": "https://nominatim.org/release-docs/latest/api/Overview/",
-    "auth": "none",
-    "base_url": "https://nominatim.openstreetmap.org",
-    "status": "limited",
-    "research_use_cases": [
-      "geocoding",
-      "place lookup",
-      "coordinates for weather APIs"
-    ],
-    "supported_operations": [
-      "search_places"
-    ],
-    "risk_notes": [
-      "Requires a descriptive User-Agent and respectful rate limits."
-    ],
-    "source_catalogs": [
-      "curated"
-    ],
-    "attribution": "Geocoding by Nominatim, data © OpenStreetMap contributors (ODbL).",
-    "rate_limit_notes": [
-      "Public instance allows at most 1 request per second.",
-      "A descriptive User-Agent is mandatory; bulk geocoding is prohibited."
-    ],
-    "freshness": "Tracks OpenStreetMap edits with a short lag.",
-    "commercial_use": "restricted",
-    "example_params": {
-      "search_places": {
-        "q": "Ottawa Canada",
-        "limit": 1
       }
     }
   }
