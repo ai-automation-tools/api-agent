@@ -380,19 +380,29 @@ Rules:
 4. Letting an LLM freely call arbitrary URLs creates reliability and security problems.
 5. Loading 50+ tools directly into an LLM context will hurt tool selection quality.
 
-## Recommended Next Step
+## Where This Stands
 
-Create the `API_Agent` scaffold with:
+The scaffold above is built. Eight catalog entries have adapters behind them, and every
+category the taxonomy defines that has a no-auth anchor candidate now has one:
 
-- `README.md`
-- `AGENTS.md`
-- `pyproject.toml`
-- `src/api_agent/`
-- `scripts/refresh_catalog.py`
-- `config/api_registry.seed.json`
-- first adapters: Open Library, REST Countries, Open-Meteo, World Bank, Nominatim
+| Category | Anchor | Operations |
+|:---|:---|:---|
+| `books-media` | Open Library | `search_books` |
+| `geo-places` | Nominatim | `search_places` |
+| `weather-environment` | Open-Meteo | `forecast` |
+| `economics-development` | World Bank | `search_indicators`, `get_indicator_values` |
+| `finance-markets` | Frankfurter | `get_rates` |
+| `business-patents` | SEC EDGAR | `search_companies` |
+| `cybersecurity-threat` | NVD | `search_cves` |
 
-That gets the architecture working with five real APIs before expanding to 50+.
+REST Countries is the one keyed entry, held at `requires_key` until the missing-key setup
+flow lands.
+
+That covers reach: every research profile now selects a real source instead of returning an
+empty plan. It does not cover depth. Most anchors expose a single operation, and the phase-1
+target of 15 validated adapters is still ahead. The named next actions live in the
+[roadmap](../project/ROADMAP.md).
+
 ---
 
 <p align="center">
