@@ -96,6 +96,8 @@ python -m api_agent.cli summarize worldbank_<result_hash>
 | API | What to use it for |
 |:---|:---|
 | [**Frankfurter**](https://frankfurter.dev/) | European Central Bank reference exchange rates, latest or for a past date, through `get_rates`. |
+| [**SEC EDGAR**](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) | U.S. public company lookup through `search_companies`: a name or ticker in, a CIK identifier out. |
+| [**NVD CVE**](https://nvd.nist.gov/developers/vulnerabilities) | Published vulnerability lookup through `search_cves`, by CVE ID or keyword, with CVSS scores. Passive lookup only. |
 | [**Open Library**](https://openlibrary.org/developers/api) | Book and author searches through `search_books`. |
 | [**Open-Meteo**](https://open-meteo.com/en/docs) | Weather forecasts by latitude and longitude. Research plan execution can feed it coordinates from Nominatim. |
 | [**World Bank**](https://datahelpdesk.worldbank.org/knowledgebase/topics/125589-developer-information) | Indicator discovery and country-level indicator values for economic and development data. |

@@ -44,6 +44,7 @@ class Catalog:
         query: str,
         *,
         category: str | None = None,
+        tag: str | None = None,
         auth: str | None = None,
         limit: int = 10,
     ) -> list[APIEntry]:
@@ -51,6 +52,8 @@ class Catalog:
         scored: list[tuple[int, APIEntry]] = []
         for entry in self.entries:
             if category and category.lower() not in entry.category.lower():
+                continue
+            if tag and tag.lower() not in {existing.lower() for existing in entry.tags}:
                 continue
             if auth and entry.auth.lower() != auth.lower():
                 continue
@@ -104,6 +107,15 @@ class CategoryTaxonomy:
             {"api": entry.id, "category": entry.category}
             for entry in catalog.entries
             if entry.category not in self.by_id
+        ]
+
+    def unknown_tags(self, catalog: Catalog) -> list[dict[str, str]]:
+        """Catalog entry tags that no taxonomy slug backs."""
+        return [
+            {"api": entry.id, "tag": tag}
+            for entry in catalog.entries
+            for tag in entry.tags
+            if tag not in self.by_id
         ]
 
 

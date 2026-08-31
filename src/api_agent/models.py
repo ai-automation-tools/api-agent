@@ -21,6 +21,10 @@ class APIEntry(BaseModel):
     auth: str
     base_url: HttpUrl
     status: CatalogStatus
+    tags: list[str] = Field(
+        default_factory=list,
+        description="Secondary category slugs this entry also answers questions in.",
+    )
     research_use_cases: list[str] = Field(default_factory=list)
     supported_operations: list[str] = Field(default_factory=list)
     risk_notes: list[str] = Field(default_factory=list)
@@ -43,6 +47,16 @@ class APIEntry(BaseModel):
     )
 
     @model_validator(mode="after")
+    def _tags_are_secondary(self) -> APIEntry:
+        # A tag repeating the primary category would double-count in planner scoring.
+        if self.category in self.tags:
+            raise ValueError(f"tags must not repeat the primary category: {self.category}")
+        duplicates = sorted({tag for tag in self.tags if self.tags.count(tag) > 1})
+        if duplicates:
+            raise ValueError(f"duplicate tags: {duplicates}")
+        return self
+
+    @model_validator(mode="after")
     def _example_params_match_operations(self) -> APIEntry:
         # An example for an operation the entry does not allowlist would never run,
         # so catch the drift here instead of at execution time.
@@ -57,6 +71,7 @@ class APIEntry(BaseModel):
             self.id,
             self.name,
             self.category,
+            " ".join(self.tags),
             self.description,
             self.auth,
             " ".join(self.research_use_cases),

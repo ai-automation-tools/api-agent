@@ -113,6 +113,7 @@ Minimum fields:
   "auth": "none",
   "base_url": "https://openlibrary.org",
   "status": "candidate",
+  "tags": [],
   "research_use_cases": ["book lookup", "author research", "publication history"],
   "supported_operations": ["search_books", "get_work", "get_author"],
   "risk_notes": ["Community data quality varies by record."],
@@ -141,10 +142,19 @@ under `missing_quality_fields` so the debt is visible instead of silent:
 [`config/api_categories.json`](../../config/api_categories.json), which carries the display
 name, description, `query_hints`, and `scope_notes` for each research domain.
 
+`tags` carries the same slugs for the cross-cutting case: an entry belongs to exactly one
+primary `category`, but may list the other domains it can answer questions in. Frankfurter is
+`finance-markets` tagged `economics-development`; REST Countries is `economics-development`
+tagged `geo-places`. Tags are a filter dimension only. They are searchable and they narrow
+`catalog.search`, the CLI, and the MCP tool, but they deliberately do not feed planner
+category scoring: scoring a tag's `query_hints` pulled Frankfurter into "population by
+country", because `country` is an `economics-development` hint.
+
 Two rules keep the taxonomy honest:
 
 - `scripts/validate_apis.py` fails if any catalog entry names a category the taxonomy does not
-  define. A misspelled category used to cost an entry its planner boost silently.
+  define, and now also fails on a `tags` entry no slug backs. A misspelled category used to
+  cost an entry its planner boost silently.
 - `query_hints` must be single lowercase tokens. Planner scoring tests each hint against the
   whitespace-split query, so a hint like `"exchange rate"` could never match. `CategoryEntry`
   rejects those at load time rather than letting them sit in the file looking useful.
@@ -300,7 +310,7 @@ Use Python unless there is a strong reason to align with a JS app:
 
 The most useful interface is an MCP server with a small tool surface:
 
-- `search_api_catalog(query, category?, auth?, limit?)`
+- `search_api_catalog(query, category?, tag?, auth?, limit?)`
 - `plan_research(query, profile?, max_sources?, require_no_auth?)`
 - `run_api_operation(api_id, operation, params)`
 - `run_research_plan(query, profile?, max_sources?, require_no_auth?)`, including the Nominatim-to-Open-Meteo chain for place-name weather questions
@@ -370,19 +380,29 @@ Rules:
 4. Letting an LLM freely call arbitrary URLs creates reliability and security problems.
 5. Loading 50+ tools directly into an LLM context will hurt tool selection quality.
 
-## Recommended Next Step
+## Where This Stands
 
-Create the `API_Agent` scaffold with:
+The scaffold above is built. Eight catalog entries have adapters behind them, and every
+category the taxonomy defines that has a no-auth anchor candidate now has one:
 
-- `README.md`
-- `AGENTS.md`
-- `pyproject.toml`
-- `src/api_agent/`
-- `scripts/refresh_catalog.py`
-- `config/api_registry.seed.json`
-- first adapters: Open Library, REST Countries, Open-Meteo, World Bank, Nominatim
+| Category | Anchor | Operations |
+|:---|:---|:---|
+| `books-media` | Open Library | `search_books` |
+| `geo-places` | Nominatim | `search_places` |
+| `weather-environment` | Open-Meteo | `forecast` |
+| `economics-development` | World Bank | `search_indicators`, `get_indicator_values` |
+| `finance-markets` | Frankfurter | `get_rates` |
+| `business-patents` | SEC EDGAR | `search_companies` |
+| `cybersecurity-threat` | NVD | `search_cves` |
 
-That gets the architecture working with five real APIs before expanding to 50+.
+REST Countries is the one keyed entry, held at `requires_key` until the missing-key setup
+flow lands.
+
+That covers reach: every research profile now selects a real source instead of returning an
+empty plan. It does not cover depth. Most anchors expose a single operation, and the phase-1
+target of 15 validated adapters is still ahead. The named next actions live in the
+[roadmap](../project/ROADMAP.md).
+
 ---
 
 <p align="center">
