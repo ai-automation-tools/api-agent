@@ -8,6 +8,7 @@ without touching the live APIs. Live behavior stays in
 from __future__ import annotations
 
 import json
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
@@ -18,9 +19,11 @@ from conftest import MockHTTP, load_fixture
 from api_agent.adapters import ADAPTERS
 from api_agent.adapters.frankfurter import FrankfurterAdapter
 from api_agent.adapters.nominatim import NominatimAdapter
+from api_agent.adapters.nvd import NvdAdapter
 from api_agent.adapters.openlibrary import OpenLibraryAdapter
 from api_agent.adapters.openmeteo import OpenMeteoAdapter
 from api_agent.adapters.restcountries import RestCountriesAdapter
+from api_agent.adapters.secedgar import SecEdgarAdapter
 from api_agent.adapters.worldbank import WorldBankAdapter
 from api_agent.catalog import Catalog
 from api_agent.executor import run_sync
@@ -453,6 +456,199 @@ def test_frankfurter_warns_on_an_empty_rate_set(mock_http: MockHTTP) -> None:
 def test_frankfurter_rejects_unknown_operation() -> None:
     with pytest.raises(ValueError, match="Unsupported Frankfurter operation"):
         run_sync(FrankfurterAdapter().run("convert", {"base": "USD"}))
+
+
+# --- SEC EDGAR --------------------------------------------------------------
+
+
+def test_secedgar_ranks_an_exact_ticker_above_a_title_match(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("secedgar_company_tickers.json"))
+
+    envelope = run_sync(SecEdgarAdapter().run("search_companies", {"q": "aapl"}))
+
+    assert envelope.source_api == "secedgar"
+    assert envelope.source_url == "https://www.sec.gov/files/company_tickers.json"
+    assert envelope.query == {"q": "aapl", "limit": 10}
+    assert envelope.warnings == []
+    assert envelope.records == [
+        {
+            "cik": 320193,
+            "cik_padded": "0000320193",
+            "ticker": "AAPL",
+            "title": "Apple Inc.",
+            "submissions_url": "https://data.sec.gov/submissions/CIK0000320193.json",
+        }
+    ]
+    assert envelope.raw_ref is not None
+
+
+def test_secedgar_prefers_a_title_prefix_over_a_substring(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("secedgar_company_tickers.json"))
+
+    envelope = run_sync(SecEdgarAdapter().run("search_companies", {"q": "Apple"}))
+
+    # Both start with "Apple", so the tie breaks on title; "Alphabet" never matches.
+    assert [record["title"] for record in envelope.records] == [
+        "Apple Hospitality REIT, Inc.",
+        "Apple Inc.",
+    ]
+
+
+def test_secedgar_sends_the_contact_user_agent_sec_requires(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("secedgar_company_tickers.json"))
+
+    run_sync(SecEdgarAdapter().run("search_companies", {"q": "NVDA"}))
+
+    assert "contact" in mock_http.request.headers["user-agent"]
+
+
+def test_secedgar_honors_the_limit(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("secedgar_company_tickers.json"))
+
+    envelope = run_sync(SecEdgarAdapter().run("search_companies", {"q": "in", "limit": 2}))
+
+    assert len(envelope.records) == 2
+    assert envelope.query["limit"] == 2
+
+
+def test_secedgar_warns_when_nothing_matches(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("secedgar_company_tickers.json"))
+
+    envelope = run_sync(SecEdgarAdapter().run("search_companies", {"q": "no-such-issuer"}))
+
+    assert envelope.records == []
+    assert envelope.warnings == ["No SEC-registered company matched 'no-such-issuer'."]
+
+
+def test_secedgar_rejects_unknown_operation() -> None:
+    with pytest.raises(ValueError, match="Unsupported SEC EDGAR operation"):
+        run_sync(SecEdgarAdapter().run("get_filings", {"cik": "0000320193"}))
+
+
+# --- NVD --------------------------------------------------------------------
+
+
+def test_nvd_normalizes_a_cve_record(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("nvd_cves.json"))
+
+    envelope = run_sync(NvdAdapter().run("search_cves", {"q": "xz", "limit": 2}))
+
+    assert envelope.source_api == "nvd"
+    assert envelope.query == {"q": "xz", "limit": 2}
+    assert envelope.records[0] == {
+        "cve_id": "CVE-2024-3094",
+        "published": "2024-03-29T17:15:21.150",
+        "last_modified": "2026-06-10T11:15:47.100",
+        "status": "Modified",
+        "description": "Malicious code was discovered in the upstream tarballs of xz.",
+        "cvss_version": "3.1",
+        "base_score": 10.0,
+        "severity": "CRITICAL",
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+        "weaknesses": ["CWE-506"],
+        "reference_urls": [
+            "https://access.redhat.com/security/cve/CVE-2024-3094",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2272210",
+        ],
+        "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2024-3094",
+    }
+    assert envelope.raw_ref is not None
+
+
+def test_nvd_reads_severity_from_a_cvss_v2_record(mock_http: MockHTTP) -> None:
+    # v2 keeps severity beside cvssData, not inside it, so a naive read loses it.
+    mock_http.serve(load_fixture("nvd_cves.json"))
+
+    envelope = run_sync(NvdAdapter().run("search_cves", {"q": "openssl", "limit": 2}))
+
+    assert envelope.records[1]["severity"] == "MEDIUM"
+    assert envelope.records[1]["cvss_version"] == "2.0"
+    assert envelope.records[1]["base_score"] == 5.0
+
+
+def test_nvd_sends_a_cve_id_as_an_id_lookup_not_a_keyword(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("nvd_cves.json"))
+
+    run_sync(NvdAdapter().run("search_cves", {"q": "cve-2024-3094"}))
+
+    params = query_params(mock_http.request)
+    assert params["cveId"] == ["CVE-2024-3094"]
+    assert "keywordSearch" not in params
+
+
+def test_nvd_sends_a_plain_query_as_a_keyword_search(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("nvd_cves.json"))
+
+    run_sync(NvdAdapter().run("search_cves", {"q": "openssl", "limit": 5}))
+
+    params = query_params(mock_http.request)
+    assert params["keywordSearch"] == ["openssl"]
+    assert params["resultsPerPage"] == ["5"]
+    assert "pubStartDate" not in params
+
+
+def test_nvd_sends_both_ends_of_a_published_window(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("nvd_cves.json"))
+
+    today = datetime.now(UTC).date()
+    envelope = run_sync(
+        NvdAdapter().run(
+            "search_cves", {"q": "openssl", "published_since": (today - timedelta(days=30)).isoformat()}
+        )
+    )
+
+    params = query_params(mock_http.request)
+    # NVD rejects a start date with no end date.
+    assert params["pubStartDate"][0].startswith((today - timedelta(days=30)).isoformat())
+    assert params["pubEndDate"][0].startswith(today.isoformat())
+    assert envelope.query["published_since"] == (today - timedelta(days=30)).isoformat()
+
+
+def test_nvd_clamps_a_window_wider_than_the_api_allows(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("nvd_cves.json"))
+
+    envelope = run_sync(
+        NvdAdapter().run("search_cves", {"q": "openssl", "published_since": "2020-01-01"})
+    )
+
+    start = query_params(mock_http.request)["pubStartDate"][0][:10]
+    assert start == (datetime.now(UTC) - timedelta(days=120)).date().isoformat()
+    assert any("caps a published-date window at 120 days" in warning for warning in envelope.warnings)
+
+
+def test_nvd_warns_that_a_truncated_page_is_id_ordered(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("nvd_cves.json"))
+
+    envelope = run_sync(NvdAdapter().run("search_cves", {"q": "openssl", "limit": 2}))
+
+    assert envelope.warnings == [
+        "Showing 2 of 7 matches. NVD returns CVEs in ID order, not by date."
+        " Narrow with published_since for recent disclosures."
+    ]
+
+
+def test_nvd_does_not_suggest_a_window_the_caller_already_set(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("nvd_cves.json"))
+
+    envelope = run_sync(
+        NvdAdapter().run("search_cves", {"q": "openssl", "limit": 2, "published_since": "2026-08-01"})
+    )
+
+    assert envelope.warnings == ["Showing 2 of 7 matches. NVD returns CVEs in ID order, not by date."]
+
+
+def test_nvd_warns_when_nothing_matches(mock_http: MockHTTP) -> None:
+    mock_http.serve({"totalResults": 0, "vulnerabilities": []})
+
+    envelope = run_sync(NvdAdapter().run("search_cves", {"q": "no-such-product"}))
+
+    assert envelope.records == []
+    assert envelope.warnings == ["No published CVE records matched 'no-such-product'."]
+
+
+def test_nvd_rejects_unknown_operation() -> None:
+    with pytest.raises(ValueError, match="Unsupported NVD operation"):
+        run_sync(NvdAdapter().run("scan_host", {"q": "example.com"}))
 
 
 # --- Registry and adapter agreement ----------------------------------------

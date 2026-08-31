@@ -1,0 +1,70 @@
+{
+  "resultsPerPage": 2,
+  "startIndex": 0,
+  "totalResults": 7,
+  "format": "NVD_CVE",
+  "version": "2.0",
+  "timestamp": "2026-08-31T12:00:00.000",
+  "vulnerabilities": [
+    {
+      "cve": {
+        "id": "CVE-2024-3094",
+        "published": "2024-03-29T17:15:21.150",
+        "lastModified": "2026-06-10T11:15:47.100",
+        "vulnStatus": "Modified",
+        "descriptions": [
+          {"lang": "es", "value": "Codigo malicioso en xz."},
+          {"lang": "en", "value": "Malicious code was discovered in the upstream tarballs of xz."}
+        ],
+        "metrics": {
+          "cvssMetricV31": [
+            {
+              "source": "secalert@redhat.com",
+              "type": "Primary",
+              "cvssData": {
+                "version": "3.1",
+                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+                "baseScore": 10.0,
+                "baseSeverity": "CRITICAL"
+              }
+            }
+          ]
+        },
+        "weaknesses": [
+          {"description": [{"lang": "en", "value": "CWE-506"}]}
+        ],
+        "references": [
+          {"url": "https://access.redhat.com/security/cve/CVE-2024-3094"},
+          {"url": "https://bugzilla.redhat.com/show_bug.cgi?id=2272210"}
+        ]
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-1999-0428",
+        "published": "1999-03-22T05:00:00.000",
+        "lastModified": "2026-06-16T21:48:22.500",
+        "vulnStatus": "Modified",
+        "descriptions": [
+          {"lang": "en", "value": "OpenSSL and SSLeay allow remote attackers to reuse SSL sessions."}
+        ],
+        "metrics": {
+          "cvssMetricV2": [
+            {
+              "source": "nvd@nist.gov",
+              "type": "Primary",
+              "severity": "MEDIUM",
+              "cvssData": {
+                "version": "2.0",
+                "vectorString": "AV:N/AC:L/Au:N/C:P/I:N/A:N",
+                "baseScore": 5.0
+              }
+            }
+          ]
+        },
+        "weaknesses": [],
+        "references": [{"url": "https://www.openssl.org/news/secadv/19990322.txt"}]
+      }
+    }
+  ]
+}

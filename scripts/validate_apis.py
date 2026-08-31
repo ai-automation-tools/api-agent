@@ -34,6 +34,7 @@ def main() -> None:
         if entry.supported_operations and entry.id not in ADAPTERS and entry.status != "disabled"
     ]
     unknown_categories = taxonomy.unknown_categories(catalog)
+    unknown_tags = taxonomy.unknown_tags(catalog)
     unknown_profile_categories = profiles.unknown_categories(taxonomy)
     # Quality fields are advisory: report the gaps, do not fail on them.
     missing_quality_fields = {
@@ -48,12 +49,13 @@ def main() -> None:
         "registered_adapters": sorted(ADAPTERS),
         "missing_adapters": missing_adapters,
         "unknown_categories": unknown_categories,
+        "unknown_tags": unknown_tags,
         "profiles": sorted(profiles.profiles),
         "unknown_profile_categories": unknown_profile_categories,
         "missing_quality_fields": missing_quality_fields,
     }
     print(json.dumps(payload, indent=2))
-    if missing_adapters or unknown_categories or unknown_profile_categories:
+    if missing_adapters or unknown_categories or unknown_tags or unknown_profile_categories:
         raise SystemExit(1)
 
 

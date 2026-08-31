@@ -14,6 +14,108 @@
 
 ---
 
+## 2026-08-31 (cybersecurity anchor)
+
+### Added
+
+| Area | Change |
+|:---|:---|
+| [**NVD adapter**](../../src/api_agent/adapters/nvd.py) | Added the first no-auth `cybersecurity-threat` adapter. `search_cves` takes one `q` that is either a CVE ID or a keyword, plus optional `limit` and `published_since`, and returns CVSS version, base score, severity, vector, CWE mappings, and reference URLs per record. |
+| [**NVD catalog entry**](../../config/api_registry.seed.json) | Registered NVD as `validated` with the quality block filled. `risk_notes` pin the category's hard boundary: this entry is passive lookup of published records and must never carry a scanning, submission, or exploitation operation. It also records that a CVSS score is not an exploitability signal. |
+| [**NVD tests and smoke case**](../../tests/test_adapters.py) | Added mocked-HTTP coverage for record normalization, CVSS v2 severity living beside `cvssData` rather than inside it, CVE-ID versus keyword routing, both ends of a published-date window, the 120-day clamp, both truncation warnings, the no-match warning, and unsupported operations, plus a live smoke case. |
+
+### Changed
+
+| Area | Change |
+|:---|:---|
+| [**Cybersecurity reachability**](../../config/research_profiles.json) | `--profile security` now selects NVD. It was the last profile weighting a category with no catalog entry behind it, so it returned an empty plan. |
+| [**Documentation refresh**](../../README.md) | Added NVD to the API coverage tables, the user guide's API list, and the command reference, including the ID-ordering trap and the window rules. |
+| [**Roadmap**](ROADMAP.md) | Moved B10 to Done and closed B01, whose per-category anchor batches B08-B10 have all landed. Next is empty for the first time. |
+
+### Decided
+
+| Question | Call |
+|:---|:---|
+| [**NVD over CISA KEV or OSV**](../../config/api_categories.json) | NVD. KEV is a static file with no query interface and OSV needs a POST body the shared `_get_json` helper does not send, so NVD is the only candidate offering a real GET search endpoint today. Its aggressive unkeyed rate limit is recorded rather than designed around. |
+| [**Reporting NVD's result ordering**](../../src/api_agent/adapters/nvd.py) | Warn instead of re-sorting. NVD returns keyword matches in CVE ID order, so the first page of "recent" results is the oldest. Sorting the page locally would only reorder the wrong rows, so a truncated response says so and points at `published_since`, and stops pointing at it once the caller has set one. |
+
+### Verified
+
+| Check | Result |
+|:---|:---|
+| [**Pytest**](../../tests/) | `python -m pytest -q` passed: 94 tests, 10 of them new. |
+| [**Registry validation**](../../scripts/validate_apis.py) | `python scriptsalidate_apis.py` reported 8 entries, no missing adapters, no unknown categories, no unknown tags, no unknown profile categories, and no missing quality fields. |
+| [**Live runs**](../../src/api_agent/cli.py) | `run nvd search_cves --params '{"q":"CVE-2024-3094"}'` returned the xz backdoor record at CVSS 10.0 CRITICAL. The keyword form with `published_since` returned two July 2026 OpenSSL CVEs and the ID-order warning. |
+| [**Ruff**](../../pyproject.toml) | `python -m ruff check .` passed. |
+
+## 2026-08-31 (business and patents anchor)
+
+### Added
+
+| Area | Change |
+|:---|:---|
+| [**SEC EDGAR adapter**](../../src/api_agent/adapters/secedgar.py) | Added the first no-auth `business-patents` adapter. `search_companies` takes a company name or ticker and returns the SEC CIK, the zero-padded form the other EDGAR endpoints key on, and the company's submissions URL. |
+| [**SEC EDGAR catalog entry**](../../config/api_registry.seed.json) | Registered SEC EDGAR as `validated` with the quality block filled, tagged `finance-markets`, and the caveats in `risk_notes`: U.S. registrants only, a contact `User-Agent` is mandatory, filings are as-reported and unaudited, and the ticker index is one 800 KB file with no server-side search. |
+| [**SEC EDGAR tests and smoke case**](../../tests/test_adapters.py) | Added mocked-HTTP coverage for exact-ticker ranking, title-prefix over substring, the required contact `User-Agent`, limit handling, the no-match warning, and unsupported operations, plus a live smoke case. |
+
+### Changed
+
+| Area | Change |
+|:---|:---|
+| [**Business-patents reachability**](../../config/research_profiles.json) | `--profile market` now selects SEC EDGAR for company questions. The `business-patents` category had a taxonomy slug and profile weight but no catalog entry behind it. |
+| [**Documentation refresh**](../../README.md) | Added SEC EDGAR to the API coverage tables, the user guide's API list, and the command reference, with the local-matching behavior written down. |
+| [**Roadmap**](ROADMAP.md) | Moved B09 from Next to Done. |
+
+### Decided
+
+| Question | Call |
+|:---|:---|
+| [**Which business-patents anchor**](../../config/api_categories.json) | SEC EDGAR, not a patent source. Every open patent API in the category's scope notes has since moved behind a key or OAuth: PatentsView requires an API key, EPO OPS requires OAuth, and the USPTO Open Data Portal requires a key. EDGAR is the only no-auth anchor the category can actually reach today. |
+| [**One operation, not four**](../../src/api_agent/adapters/secedgar.py) | Landed `search_companies` alone. Filings and company-facts operations need `data.sec.gov` rather than `www.sec.gov`, so they wait until a second host is worth the plumbing. |
+
+### Verified
+
+| Check | Result |
+|:---|:---|
+| [**Pytest**](../../tests/) | `python -m pytest -q` passed: 84 tests, 6 of them new. |
+| [**Registry validation**](../../scripts/validate_apis.py) | `python scriptsalidate_apis.py` reported 7 entries, no missing adapters, no unknown categories, no unknown tags, no unknown profile categories, and no missing quality fields. |
+| [**Live run**](../../src/api_agent/cli.py) | `run secedgar search_companies --params '{"q":"Apple","limit":2}'` returned Apple Hospitality REIT and Apple Inc. with no warnings. |
+| [**Ruff**](../../pyproject.toml) | `python -m ruff check .` passed. |
+
+## 2026-08-31 (category tags)
+
+### Added
+
+| Area | Change |
+|:---|:---|
+| [**Entry tags**](../../src/api_agent/models.py) | Added a `tags` list to `APIEntry` for entries that sit in one primary category but answer questions in another. Tags are taxonomy slugs, may not repeat the primary category, and may not repeat each other. |
+| [**Tag filtering**](../../src/api_agent/catalog.py) | `catalog.search` takes a case-insensitive `tag` filter, exposed as `catalog search --tag` on the CLI and as a `tag` parameter on the MCP `search_api_catalog` tool. Tags also join `searchable_text`. |
+| [**Tag validation**](../../scripts/validate_apis.py) | `validate_apis.py` reports `unknown_tags` and exits non-zero on a tag the taxonomy does not define, matching how it already treats `category`. |
+| [**Tag tests**](../../tests/test_tags.py) | Covered filtering, case-insensitivity, the tag filter not matching a primary category, the two rejection rules, shipped tags resolving against the taxonomy, and tags staying out of planner ranking. |
+
+### Changed
+
+| Area | Change |
+|:---|:---|
+| [**Seed tags**](../../config/api_registry.seed.json) | Tagged the two cross-cutting entries: Frankfurter (`finance-markets`) with `economics-development`, and REST Countries (`economics-development`) with `geo-places`. |
+| [**MCP contract**](../../tests/test_mcp_contract.py) | Pinned the new `tag` parameter in `search_api_catalog`'s signature. |
+| [**Documentation refresh**](../../README.md) | Documented tags as a filter-only dimension in the architecture note, added a `--tag` example to the README and command reference, and listed `tag` in the MCP tool surface. |
+| [**Roadmap**](ROADMAP.md) | Moved B07 from Next to Done. |
+
+### Decided
+
+| Question | Call |
+|:---|:---|
+| [**Tags as a planner signal**](../../src/api_agent/planner.py) | Rejected. Scoring a tag's `query_hints` at half weight made `population by country` select Frankfurter, because `country` is an `economics-development` hint. Tags are a filter dimension; primary category still drives ranking. |
+
+### Verified
+
+| Check | Result |
+|:---|:---|
+| [**Pytest**](../../tests/) | `python -m pytest -q` passed: 78 tests, 8 of them new. |
+| [**Registry validation**](../../scripts/validate_apis.py) | `python scriptsalidate_apis.py` reported 6 entries, no missing adapters, no unknown categories, no unknown tags, and no unknown profile categories. |
+| [**Ruff**](../../pyproject.toml) | `python -m ruff check .` passed. |
+
 ## 2026-08-26 (finance anchor and MCP contract)
 
 ### Added

@@ -45,6 +45,7 @@ python -m api_agent.cli catalog status
 python -m api_agent.cli catalog search "country population" --limit 5
 python -m api_agent.cli catalog search "weather forecast" --auth none
 python -m api_agent.cli catalog search "" --category economics-development
+python -m api_agent.cli catalog search "" --tag geo-places
 ```
 
 ## Planning
@@ -84,9 +85,16 @@ python -m api_agent.cli run openmeteo forecast --params '{"latitude":47.6062,"lo
 python -m api_agent.cli run worldbank search_indicators --params '{"q":"population","limit":3}'
 python -m api_agent.cli run worldbank get_indicator_values --params '{"country":"usa","indicator":"SP.POP.TOTL","mrv":1,"limit":1}'
 python -m api_agent.cli run nominatim search_places --params '{"q":"Seattle, Washington","limit":1}'
+python -m api_agent.cli run secedgar search_companies --params '{"q":"Apple","limit":3}'
+python -m api_agent.cli run nvd search_cves --params '{"q":"CVE-2024-3094"}'
+python -m api_agent.cli run nvd search_cves --params '{"q":"openssl","limit":5,"published_since":"2026-07-01"}'
 ```
 
 Frankfurter `get_rates` requires `base` and accepts optional `symbols` (a comma-separated string or a list) and `date`. Omitting `date` returns the latest published rates; a weekend or holiday date returns the previous working day.
+
+NVD `search_cves` requires `q` and accepts optional `limit` and `published_since`. A `q` shaped like `CVE-2024-3094` becomes an ID lookup; anything else becomes a keyword search. NVD returns keyword matches in CVE ID order rather than by date, so an unfiltered first page is the oldest matches, not the newest: pass `published_since` for recent disclosures. The API needs both ends of a date window and rejects one wider than 120 days, so the adapter supplies the end date and clamps a wider window with a warning. Unkeyed callers get 5 requests per rolling 30 seconds.
+
+SEC EDGAR `search_companies` requires `q` (a company name or ticker) and accepts an optional `limit`. EDGAR publishes its ticker-to-CIK index as one file with no server-side search, so the adapter fetches the whole index and matches locally: an exact ticker ranks above a title that starts with the query, which ranks above any other substring. Each record carries the zero-padded `cik_padded` and the `submissions_url` the other EDGAR endpoints key on.
 
 World Bank `get_indicator_values` accepts `country`, `indicator`, and optional `date`, `mrv`, `mrnev`, and `limit`. Use `search_indicators` first when you do not know the indicator code.
 
