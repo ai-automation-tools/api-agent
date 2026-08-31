@@ -66,6 +66,7 @@ pytest
 ```powershell
 python -m api_agent.cli catalog status
 python -m api_agent.cli catalog search "country population" --limit 5
+python -m api_agent.cli catalog search "" --tag geo-places
 python -m api_agent.cli plan "population by country"
 python -m api_agent.cli plan "recent cve disclosures" --profile security
 python -m api_agent.cli run frankfurter get_rates --params '{"base":"USD","symbols":"EUR,GBP"}'
@@ -93,7 +94,7 @@ See [**API Agent Commands**](Docs/development/commands.md) for the full command 
 
 | Component | Job |
 |:---|:---|
-| [**Catalog**](src/api_agent/catalog.py) | Loads `config/api_registry.seed.json` and `config/api_registry.local.json`, then exposes search and status counts. |
+| [**Catalog**](src/api_agent/catalog.py) | Loads `config/api_registry.seed.json` and `config/api_registry.local.json`, then exposes search, primary-category and secondary-tag filters, and status counts. |
 | [**Planner**](src/api_agent/planner.py) | Ranks catalog entries with deterministic query terms, category hints, auth filters, and the active research profile's status and category weights. |
 | [**Executor**](src/api_agent/executor.py) | Dispatches only allowlisted operations, persists result history, and chains Nominatim coordinates into Open-Meteo forecasts for place-name weather questions. |
 | [**Adapters**](src/api_agent/adapters/) | Build API-specific requests and return `ResultEnvelope` objects. |

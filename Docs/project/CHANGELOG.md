@@ -14,6 +14,40 @@
 
 ---
 
+## 2026-08-31 (category tags)
+
+### Added
+
+| Area | Change |
+|:---|:---|
+| [**Entry tags**](../../src/api_agent/models.py) | Added a `tags` list to `APIEntry` for entries that sit in one primary category but answer questions in another. Tags are taxonomy slugs, may not repeat the primary category, and may not repeat each other. |
+| [**Tag filtering**](../../src/api_agent/catalog.py) | `catalog.search` takes a case-insensitive `tag` filter, exposed as `catalog search --tag` on the CLI and as a `tag` parameter on the MCP `search_api_catalog` tool. Tags also join `searchable_text`. |
+| [**Tag validation**](../../scripts/validate_apis.py) | `validate_apis.py` reports `unknown_tags` and exits non-zero on a tag the taxonomy does not define, matching how it already treats `category`. |
+| [**Tag tests**](../../tests/test_tags.py) | Covered filtering, case-insensitivity, the tag filter not matching a primary category, the two rejection rules, shipped tags resolving against the taxonomy, and tags staying out of planner ranking. |
+
+### Changed
+
+| Area | Change |
+|:---|:---|
+| [**Seed tags**](../../config/api_registry.seed.json) | Tagged the two cross-cutting entries: Frankfurter (`finance-markets`) with `economics-development`, and REST Countries (`economics-development`) with `geo-places`. |
+| [**MCP contract**](../../tests/test_mcp_contract.py) | Pinned the new `tag` parameter in `search_api_catalog`'s signature. |
+| [**Documentation refresh**](../../README.md) | Documented tags as a filter-only dimension in the architecture note, added a `--tag` example to the README and command reference, and listed `tag` in the MCP tool surface. |
+| [**Roadmap**](ROADMAP.md) | Moved B07 from Next to Done. |
+
+### Decided
+
+| Question | Call |
+|:---|:---|
+| [**Tags as a planner signal**](../../src/api_agent/planner.py) | Rejected. Scoring a tag's `query_hints` at half weight made `population by country` select Frankfurter, because `country` is an `economics-development` hint. Tags are a filter dimension; primary category still drives ranking. |
+
+### Verified
+
+| Check | Result |
+|:---|:---|
+| [**Pytest**](../../tests/) | `python -m pytest -q` passed: 78 tests, 8 of them new. |
+| [**Registry validation**](../../scripts/validate_apis.py) | `python scriptsalidate_apis.py` reported 6 entries, no missing adapters, no unknown categories, no unknown tags, and no unknown profile categories. |
+| [**Ruff**](../../pyproject.toml) | `python -m ruff check .` passed. |
+
 ## 2026-08-26 (finance anchor and MCP contract)
 
 ### Added

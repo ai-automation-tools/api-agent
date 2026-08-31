@@ -18,12 +18,16 @@ def create_mcp_server() -> Any:
 
     @mcp.tool
     def search_api_catalog(
-        query: str, category: str | None = None, auth: str | None = None, limit: int = 10
+        query: str,
+        category: str | None = None,
+        tag: str | None = None,
+        auth: str | None = None,
+        limit: int = 10,
     ) -> list[dict[str, Any]]:
         catalog = Catalog.load()
         return [
             entry.model_dump(mode="json")
-            for entry in catalog.search(query, category=category, auth=auth, limit=limit)
+            for entry in catalog.search(query, category=category, tag=tag, auth=auth, limit=limit)
         ]
 
     @mcp.tool
