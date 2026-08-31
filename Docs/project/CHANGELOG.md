@@ -14,6 +14,40 @@
 
 ---
 
+## 2026-08-31 (business and patents anchor)
+
+### Added
+
+| Area | Change |
+|:---|:---|
+| [**SEC EDGAR adapter**](../../src/api_agent/adapters/secedgar.py) | Added the first no-auth `business-patents` adapter. `search_companies` takes a company name or ticker and returns the SEC CIK, the zero-padded form the other EDGAR endpoints key on, and the company's submissions URL. |
+| [**SEC EDGAR catalog entry**](../../config/api_registry.seed.json) | Registered SEC EDGAR as `validated` with the quality block filled, tagged `finance-markets`, and the caveats in `risk_notes`: U.S. registrants only, a contact `User-Agent` is mandatory, filings are as-reported and unaudited, and the ticker index is one 800 KB file with no server-side search. |
+| [**SEC EDGAR tests and smoke case**](../../tests/test_adapters.py) | Added mocked-HTTP coverage for exact-ticker ranking, title-prefix over substring, the required contact `User-Agent`, limit handling, the no-match warning, and unsupported operations, plus a live smoke case. |
+
+### Changed
+
+| Area | Change |
+|:---|:---|
+| [**Business-patents reachability**](../../config/research_profiles.json) | `--profile market` now selects SEC EDGAR for company questions. The `business-patents` category had a taxonomy slug and profile weight but no catalog entry behind it. |
+| [**Documentation refresh**](../../README.md) | Added SEC EDGAR to the API coverage tables, the user guide's API list, and the command reference, with the local-matching behavior written down. |
+| [**Roadmap**](ROADMAP.md) | Moved B09 from Next to Done. |
+
+### Decided
+
+| Question | Call |
+|:---|:---|
+| [**Which business-patents anchor**](../../config/api_categories.json) | SEC EDGAR, not a patent source. Every open patent API in the category's scope notes has since moved behind a key or OAuth: PatentsView requires an API key, EPO OPS requires OAuth, and the USPTO Open Data Portal requires a key. EDGAR is the only no-auth anchor the category can actually reach today. |
+| [**One operation, not four**](../../src/api_agent/adapters/secedgar.py) | Landed `search_companies` alone. Filings and company-facts operations need `data.sec.gov` rather than `www.sec.gov`, so they wait until a second host is worth the plumbing. |
+
+### Verified
+
+| Check | Result |
+|:---|:---|
+| [**Pytest**](../../tests/) | `python -m pytest -q` passed: 84 tests, 6 of them new. |
+| [**Registry validation**](../../scripts/validate_apis.py) | `python scriptsalidate_apis.py` reported 7 entries, no missing adapters, no unknown categories, no unknown tags, no unknown profile categories, and no missing quality fields. |
+| [**Live run**](../../src/api_agent/cli.py) | `run secedgar search_companies --params '{"q":"Apple","limit":2}'` returned Apple Hospitality REIT and Apple Inc. with no warnings. |
+| [**Ruff**](../../pyproject.toml) | `python -m ruff check .` passed. |
+
 ## 2026-08-31 (category tags)
 
 ### Added

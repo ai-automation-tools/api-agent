@@ -185,6 +185,48 @@
     }
   },
   {
+    "id": "secedgar",
+    "name": "SEC EDGAR",
+    "category": "business-patents",
+    "description": "Company records filed with the U.S. Securities and Exchange Commission, including the ticker-to-CIK index.",
+    "docs_url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+    "auth": "none",
+    "base_url": "https://www.sec.gov",
+    "status": "validated",
+    "tags": [
+      "finance-markets"
+    ],
+    "research_use_cases": [
+      "company lookup",
+      "ticker to CIK resolution",
+      "public company identification"
+    ],
+    "supported_operations": [
+      "search_companies"
+    ],
+    "risk_notes": [
+      "U.S. SEC registrants only; a private or non-U.S. company will not appear.",
+      "SEC requires a descriptive User-Agent naming a contact; anonymous callers are blocked.",
+      "The ticker index is one 800 KB file with no server-side search, so matching happens locally and each cached payload is that size.",
+      "Filings are as-reported by the company; EDGAR does not audit them."
+    ],
+    "source_catalogs": [
+      "curated"
+    ],
+    "attribution": "Data from U.S. Securities and Exchange Commission EDGAR.",
+    "rate_limit_notes": [
+      "SEC caps automated access at 10 requests per second across sec.gov and data.sec.gov."
+    ],
+    "freshness": "Ticker-to-CIK index is regenerated regularly; filings appear as they are accepted.",
+    "commercial_use": "allowed",
+    "example_params": {
+      "search_companies": {
+        "q": "Apple",
+        "limit": 3
+      }
+    }
+  },
+  {
     "id": "worldbank",
     "name": "World Bank",
     "category": "economics-development",
