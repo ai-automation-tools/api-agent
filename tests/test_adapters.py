@@ -21,6 +21,7 @@ from api_agent.adapters.nominatim import NominatimAdapter
 from api_agent.adapters.openlibrary import OpenLibraryAdapter
 from api_agent.adapters.openmeteo import OpenMeteoAdapter
 from api_agent.adapters.restcountries import RestCountriesAdapter
+from api_agent.adapters.secedgar import SecEdgarAdapter
 from api_agent.adapters.worldbank import WorldBankAdapter
 from api_agent.catalog import Catalog
 from api_agent.executor import run_sync
@@ -453,6 +454,73 @@ def test_frankfurter_warns_on_an_empty_rate_set(mock_http: MockHTTP) -> None:
 def test_frankfurter_rejects_unknown_operation() -> None:
     with pytest.raises(ValueError, match="Unsupported Frankfurter operation"):
         run_sync(FrankfurterAdapter().run("convert", {"base": "USD"}))
+
+
+# --- SEC EDGAR --------------------------------------------------------------
+
+
+def test_secedgar_ranks_an_exact_ticker_above_a_title_match(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("secedgar_company_tickers.json"))
+
+    envelope = run_sync(SecEdgarAdapter().run("search_companies", {"q": "aapl"}))
+
+    assert envelope.source_api == "secedgar"
+    assert envelope.source_url == "https://www.sec.gov/files/company_tickers.json"
+    assert envelope.query == {"q": "aapl", "limit": 10}
+    assert envelope.warnings == []
+    assert envelope.records == [
+        {
+            "cik": 320193,
+            "cik_padded": "0000320193",
+            "ticker": "AAPL",
+            "title": "Apple Inc.",
+            "submissions_url": "https://data.sec.gov/submissions/CIK0000320193.json",
+        }
+    ]
+    assert envelope.raw_ref is not None
+
+
+def test_secedgar_prefers_a_title_prefix_over_a_substring(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("secedgar_company_tickers.json"))
+
+    envelope = run_sync(SecEdgarAdapter().run("search_companies", {"q": "Apple"}))
+
+    # Both start with "Apple", so the tie breaks on title; "Alphabet" never matches.
+    assert [record["title"] for record in envelope.records] == [
+        "Apple Hospitality REIT, Inc.",
+        "Apple Inc.",
+    ]
+
+
+def test_secedgar_sends_the_contact_user_agent_sec_requires(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("secedgar_company_tickers.json"))
+
+    run_sync(SecEdgarAdapter().run("search_companies", {"q": "NVDA"}))
+
+    assert "contact" in mock_http.request.headers["user-agent"]
+
+
+def test_secedgar_honors_the_limit(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("secedgar_company_tickers.json"))
+
+    envelope = run_sync(SecEdgarAdapter().run("search_companies", {"q": "in", "limit": 2}))
+
+    assert len(envelope.records) == 2
+    assert envelope.query["limit"] == 2
+
+
+def test_secedgar_warns_when_nothing_matches(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("secedgar_company_tickers.json"))
+
+    envelope = run_sync(SecEdgarAdapter().run("search_companies", {"q": "no-such-issuer"}))
+
+    assert envelope.records == []
+    assert envelope.warnings == ["No SEC-registered company matched 'no-such-issuer'."]
+
+
+def test_secedgar_rejects_unknown_operation() -> None:
+    with pytest.raises(ValueError, match="Unsupported SEC EDGAR operation"):
+        run_sync(SecEdgarAdapter().run("get_filings", {"cik": "0000320193"}))
 
 
 # --- Registry and adapter agreement ----------------------------------------
