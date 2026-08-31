@@ -29,6 +29,7 @@ EXPECTED_TOOLS: dict[str, list[tuple[str, object]]] = {
     "search_api_catalog": [
         ("query", inspect.Parameter.empty),
         ("category", None),
+        ("tag", None),
         ("auth", None),
         ("limit", 10),
     ],

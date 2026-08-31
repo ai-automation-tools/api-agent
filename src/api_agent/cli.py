@@ -29,12 +29,13 @@ def _check_profile(profile: str | None) -> None:
 @catalog_app.command("search")
 def search_catalog(
     query: Annotated[str, typer.Argument(help="Catalog search query.")],
-    category: Annotated[str | None, typer.Option(help="Optional category filter.")] = None,
+    category: Annotated[str | None, typer.Option(help="Optional primary category filter.")] = None,
+    tag: Annotated[str | None, typer.Option(help="Optional secondary category slug filter.")] = None,
     auth: Annotated[str | None, typer.Option(help="Optional auth filter, e.g. none.")] = None,
     limit: Annotated[int, typer.Option(min=1, max=50)] = 10,
 ) -> None:
     catalog = Catalog.load()
-    results = catalog.search(query, category=category, auth=auth, limit=limit)
+    results = catalog.search(query, category=category, tag=tag, auth=auth, limit=limit)
     typer.echo(json.dumps([entry.model_dump(mode="json") for entry in results], indent=2))
 
 

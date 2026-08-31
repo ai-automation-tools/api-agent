@@ -45,6 +45,7 @@ python -m api_agent.cli catalog status
 python -m api_agent.cli catalog search "country population" --limit 5
 python -m api_agent.cli catalog search "weather forecast" --auth none
 python -m api_agent.cli catalog search "" --category economics-development
+python -m api_agent.cli catalog search "" --tag geo-places
 ```
 
 ## Planning
