@@ -19,6 +19,7 @@ SMOKE_CASES = [
     ),
     ("nominatim", "search_places", {"q": "Seattle, Washington", "limit": 1}),
     ("secedgar", "search_companies", {"q": "Apple", "limit": 1}),
+    ("nvd", "search_cves", {"q": "CVE-2024-3094"}),
 ]
 
 

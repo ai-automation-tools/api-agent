@@ -24,8 +24,7 @@
 
 | Action | Outcome |
 |:---|:---|
-| [**B01 - Adapter Expansion Batch 1**](../development/architecture.md) | Rescoped into the per-category anchor batches B08-B10. Each category lands one no-auth anchor adapter, with fixtures and a dry-run smoke pass, before the next batch starts. |
-| [**B10 - Cybersecurity Anchor Adapter**](../../config/api_categories.json) | Land the first no-auth `cybersecurity-threat` adapter, scoped to passive lookup of published vulnerability data, with rate limits and use-terms recorded in `risk_notes`. |
+| No active Next items. | Every phase-1 anchor batch has landed. Pull the next item from Later. |
 
 ## Later
 
@@ -50,6 +49,8 @@
 | [**B03 - Place-to-Weather Plan Execution**](../../src/api_agent/executor.py) | `run_research_plan` now geocodes place-name weather questions through Nominatim and chains the first returned coordinates into an Open-Meteo forecast, with mocked-HTTP regression coverage. |
 | [**B06 - MCP Contract Tests**](../../tests/test_mcp_contract.py) | Pinned the five MCP tool names, each tool's parameter names and defaults, and the response shapes of the tools that read local state. A recording stub stands in for `FastMCP` so the contract runs on every `pytest` instead of skipping in the interpreter that cannot import `fastmcp`. |
 | [**B07 - Category Tags**](../../src/api_agent/models.py) | Added a `tags` list of taxonomy slugs to `APIEntry` for cross-cutting entries, wired tag filtering through `catalog.search`, `catalog search --tag`, and the MCP `search_api_catalog` tool, and made `validate_apis.py` fail on a tag no slug backs. Tags stayed out of planner scoring: a tag's `query_hints` pulled Frankfurter into "population by country". |
+| [**B01 - Adapter Expansion Batch 1**](../development/architecture.md) | Closed by the per-category anchor batches B08-B10. Every taxonomy category with a no-auth anchor candidate now has one: Frankfurter for `finance-markets`, SEC EDGAR for `business-patents`, and NVD for `cybersecurity-threat`. |
+| [**B10 - Cybersecurity Anchor Adapter**](../../src/api_agent/adapters/nvd.py) | Landed NVD as the no-auth `cybersecurity-threat` anchor with a `search_cves` operation that takes a CVE ID or a keyword, fixture tests, a live smoke case, and the quality block filled. Passive lookup only, with the ID-ordering trap, the 120-day window cap, and the unkeyed rate limit recorded. |
 | [**B09 - Business and Patents Anchor Adapter**](../../src/api_agent/adapters/secedgar.py) | Landed SEC EDGAR as the no-auth `business-patents` anchor with a `search_companies` operation that resolves a company name or ticker to a CIK, fixture tests, a live smoke case, and the quality block filled. Tagged `finance-markets`, so `--profile market` reaches it too. |
 | [**B08 - Finance Anchor Adapter**](../../src/api_agent/adapters/frankfurter.py) | Landed Frankfurter (ECB reference rates) as the no-auth `finance-markets` anchor with a `get_rates` operation, fixture tests, a live smoke case, and the quality block filled. `--profile market` now selects a real source instead of returning an empty plan. |
 | [**B04 - Catalog Quality Fields**](../../config/api_registry.seed.json) | Added `attribution`, `rate_limit_notes`, `freshness`, `commercial_use`, and `example_params` to `APIEntry`, populated all five seed entries, rejected `example_params` naming an unsupported operation, and made `validate_apis.py` report the gaps as advisory `missing_quality_fields`. |
