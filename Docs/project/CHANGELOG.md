@@ -14,6 +14,40 @@
 
 ---
 
+## 2026-08-31 (cybersecurity anchor)
+
+### Added
+
+| Area | Change |
+|:---|:---|
+| [**NVD adapter**](../../src/api_agent/adapters/nvd.py) | Added the first no-auth `cybersecurity-threat` adapter. `search_cves` takes one `q` that is either a CVE ID or a keyword, plus optional `limit` and `published_since`, and returns CVSS version, base score, severity, vector, CWE mappings, and reference URLs per record. |
+| [**NVD catalog entry**](../../config/api_registry.seed.json) | Registered NVD as `validated` with the quality block filled. `risk_notes` pin the category's hard boundary: this entry is passive lookup of published records and must never carry a scanning, submission, or exploitation operation. It also records that a CVSS score is not an exploitability signal. |
+| [**NVD tests and smoke case**](../../tests/test_adapters.py) | Added mocked-HTTP coverage for record normalization, CVSS v2 severity living beside `cvssData` rather than inside it, CVE-ID versus keyword routing, both ends of a published-date window, the 120-day clamp, both truncation warnings, the no-match warning, and unsupported operations, plus a live smoke case. |
+
+### Changed
+
+| Area | Change |
+|:---|:---|
+| [**Cybersecurity reachability**](../../config/research_profiles.json) | `--profile security` now selects NVD. It was the last profile weighting a category with no catalog entry behind it, so it returned an empty plan. |
+| [**Documentation refresh**](../../README.md) | Added NVD to the API coverage tables, the user guide's API list, and the command reference, including the ID-ordering trap and the window rules. |
+| [**Roadmap**](ROADMAP.md) | Moved B10 to Done and closed B01, whose per-category anchor batches B08-B10 have all landed. Next is empty for the first time. |
+
+### Decided
+
+| Question | Call |
+|:---|:---|
+| [**NVD over CISA KEV or OSV**](../../config/api_categories.json) | NVD. KEV is a static file with no query interface and OSV needs a POST body the shared `_get_json` helper does not send, so NVD is the only candidate offering a real GET search endpoint today. Its aggressive unkeyed rate limit is recorded rather than designed around. |
+| [**Reporting NVD's result ordering**](../../src/api_agent/adapters/nvd.py) | Warn instead of re-sorting. NVD returns keyword matches in CVE ID order, so the first page of "recent" results is the oldest. Sorting the page locally would only reorder the wrong rows, so a truncated response says so and points at `published_since`, and stops pointing at it once the caller has set one. |
+
+### Verified
+
+| Check | Result |
+|:---|:---|
+| [**Pytest**](../../tests/) | `python -m pytest -q` passed: 94 tests, 10 of them new. |
+| [**Registry validation**](../../scripts/validate_apis.py) | `python scriptsalidate_apis.py` reported 8 entries, no missing adapters, no unknown categories, no unknown tags, no unknown profile categories, and no missing quality fields. |
+| [**Live runs**](../../src/api_agent/cli.py) | `run nvd search_cves --params '{"q":"CVE-2024-3094"}'` returned the xz backdoor record at CVSS 10.0 CRITICAL. The keyword form with `published_since` returned two July 2026 OpenSSL CVEs and the ID-order warning. |
+| [**Ruff**](../../pyproject.toml) | `python -m ruff check .` passed. |
+
 ## 2026-08-31 (business and patents anchor)
 
 ### Added

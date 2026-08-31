@@ -74,6 +74,47 @@
     }
   },
   {
+    "id": "nvd",
+    "name": "NVD CVE",
+    "category": "cybersecurity-threat",
+    "description": "Published vulnerability records from the NIST National Vulnerability Database, with CVSS scores and CWE mappings.",
+    "docs_url": "https://nvd.nist.gov/developers/vulnerabilities",
+    "auth": "none",
+    "base_url": "https://services.nvd.nist.gov",
+    "status": "validated",
+    "tags": [],
+    "research_use_cases": [
+      "cve lookup",
+      "vulnerability disclosure research",
+      "cvss severity triage"
+    ],
+    "supported_operations": [
+      "search_cves"
+    ],
+    "risk_notes": [
+      "Passive lookup of published records only. This entry must never carry a scanning, submission, or exploitation operation.",
+      "Keyword results come back in CVE ID order, not by date, so an unfiltered first page is the oldest matches.",
+      "A published-date window may not exceed 120 days; the adapter clamps a wider one and warns.",
+      "CVSS scores are as-published and are frequently revised; a record's vulnStatus says whether analysis is complete.",
+      "Not an exploitability signal. A high base score does not mean a vulnerability is being exploited."
+    ],
+    "source_catalogs": [
+      "curated"
+    ],
+    "attribution": "Data from the NIST National Vulnerability Database.",
+    "rate_limit_notes": [
+      "Unkeyed callers are capped at 5 requests per rolling 30 seconds; a key raises it to 50. Batch queries with a delay.",
+      "Responses are slow under load; the default 20 second adapter timeout is close to the practical floor."
+    ],
+    "freshness": "Records are added and revised continuously as CVEs are published and analyzed.",
+    "commercial_use": "allowed",
+    "example_params": {
+      "search_cves": {
+        "q": "CVE-2024-3094"
+      }
+    }
+  },
+  {
     "id": "openlibrary",
     "name": "Open Library",
     "category": "books-media",

@@ -71,6 +71,7 @@ python -m api_agent.cli plan "population by country"
 python -m api_agent.cli plan "recent cve disclosures" --profile security
 python -m api_agent.cli run frankfurter get_rates --params '{"base":"USD","symbols":"EUR,GBP"}'
 python -m api_agent.cli run secedgar search_companies --params '{"q":"Apple","limit":3}'
+python -m api_agent.cli run nvd search_cves --params '{"q":"CVE-2024-3094"}'
 python -m api_agent.cli research "weather forecast in Seattle tomorrow" --max-sources 1
 python -m api_agent.cli run openlibrary search_books --params '{"q":"foundation isaac asimov","limit":3}'
 python -m api_agent.cli results --limit 10
@@ -87,7 +88,7 @@ See [**API Agent Commands**](Docs/development/commands.md) for the full command 
 | [**📚 Docs**](Docs/README.md) | User guide, development notes, command reference, roadmap, changelog, and repo-local skill rules. |
 | [**⚙️ Config**](config/api_registry.seed.json) | Curated API registry metadata, local overrides, category taxonomy, and research profiles. |
 | [**🐍 Source**](src/api_agent/) | Catalog search, planner logic, adapter execution, normalization, citations, CLI, and MCP server code. |
-| [**🔌 Adapters**](src/api_agent/adapters/) | Allowlisted API clients for Frankfurter, SEC EDGAR, Open Library, REST Countries, Open-Meteo, World Bank, and Nominatim. |
+| [**🔌 Adapters**](src/api_agent/adapters/) | Allowlisted API clients for Frankfurter, SEC EDGAR, NVD, Open Library, REST Countries, Open-Meteo, World Bank, and Nominatim. |
 | [**🧪 Tests**](tests/) | Focused coverage for catalog loading, planner ranking, research profiles, the MCP tool contract, executor dispatch, result history, and mocked-HTTP adapter normalization. |
 | [**🛠️ Scripts**](scripts/) | Catalog refresh, registry validation, adapter smoke tests, and local skill installation helpers. |
 
@@ -107,6 +108,7 @@ See [**API Agent Commands**](Docs/development/commands.md) for the full command 
 |:---|:---|:---|
 | [**Frankfurter**](https://frankfurter.dev/) | `validated` | `get_rates` |
 | [**SEC EDGAR**](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) | `validated` | `search_companies` |
+| [**NVD CVE**](https://nvd.nist.gov/developers/vulnerabilities) | `validated` | `search_cves` |
 | [**Open Library**](https://openlibrary.org/developers/api) | `validated` | `search_books` |
 | [**Open-Meteo**](https://open-meteo.com/en/docs) | `validated` | `forecast`; chained from Nominatim during place-name weather research |
 | [**World Bank**](https://datahelpdesk.worldbank.org/knowledgebase/topics/125589-developer-information) | `validated` | `search_indicators`, `get_indicator_values` |
