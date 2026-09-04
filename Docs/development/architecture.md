@@ -68,6 +68,7 @@ API_Agent/
 │   └── research_profiles.json
 ├── data/
 │   ├── catalog_cache/
+│   ├── query_log/
 │   └── result_cache/
 ├── src/
 │   └── api_agent/
@@ -369,8 +370,12 @@ Add optional `.env` support for APIs with useful free tiers.
 Rules:
 
 - never commit keys
-- `.env.example` only documents variable names
-- disabled adapters should fail with a clear missing-key message
+- `.env.example` documents variable names alongside a setup note: what the key unlocks, whether
+  it is free, and where to request one
+- a keyed adapter reads its credential through `APIAdapter.require_env` (see
+  [`src/api_agent/adapters/base.py`](../../src/api_agent/adapters/base.py)) instead of checking
+  `os.getenv` itself, so a missing key always raises the same `MissingAPIKeyError` shape: which
+  adapter, which variable, and the setup hint for that API
 
 ## Risks
 
@@ -382,26 +387,29 @@ Rules:
 
 ## Where This Stands
 
-The scaffold above is built. Eight catalog entries have adapters behind them, and every
+The scaffold above is built. Ten catalog entries have adapters behind them, and every
 category the taxonomy defines that has a no-auth anchor candidate now has one:
 
-| Category | Anchor | Operations |
-|:---|:---|:---|
-| `books-media` | Open Library | `search_books` |
-| `geo-places` | Nominatim | `search_places` |
-| `weather-environment` | Open-Meteo | `forecast` |
-| `economics-development` | World Bank | `search_indicators`, `get_indicator_values` |
-| `finance-markets` | Frankfurter | `get_rates` |
-| `business-patents` | SEC EDGAR | `search_companies` |
-| `cybersecurity-threat` | NVD | `search_cves` |
+| Category | Anchor | Second adapter | Operations |
+|:---|:---|:---|:---|
+| `books-media` | Open Library | — | `search_books` |
+| `geo-places` | Nominatim | Zippopotam.us | `search_places`; `lookup_postal_code` |
+| `weather-environment` | Open-Meteo | — | `forecast` |
+| `economics-development` | World Bank | — | `search_indicators`, `get_indicator_values` |
+| `finance-markets` | Frankfurter | — | `get_rates` |
+| `business-patents` | SEC EDGAR | — | `search_companies` |
+| `cybersecurity-threat` | NVD | CISA KEV | `search_cves`; `search_known_exploited` |
 
-REST Countries is the one keyed entry, held at `requires_key` until the missing-key setup
-flow lands.
+REST Countries is the one keyed entry. Its adapter, and any keyed adapter added after it,
+reads its credential through the shared `require_env` handling, and `.env.example` documents
+where to get a key for it and for the APIs reserved for a future keyed batch (FRED, NASA,
+AirNow, GeoNames, Adzuna, Shodan).
 
 That covers reach: every research profile now selects a real source instead of returning an
-empty plan. It does not cover depth. Most anchors expose a single operation, and the phase-1
-target of 15 validated adapters is still ahead. The named next actions live in the
-[roadmap](../project/ROADMAP.md).
+empty plan. The first adapter-expansion batch (CISA KEV, Zippopotam.us) started adding depth
+inside categories that already had an anchor. Most anchors still expose a single operation,
+and the phase-1 target of 15 validated adapters is still ahead. The named next actions live in
+the [roadmap](../project/ROADMAP.md).
 
 ---
 

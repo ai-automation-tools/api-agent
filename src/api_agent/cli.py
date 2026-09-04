@@ -1,14 +1,16 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 from typing import Annotated
 
 import typer
 
 from api_agent.catalog import Catalog, ProfileRegistry
-from api_agent.citations import citation_lines
+from api_agent.citations import citation_lines, render_citation_pack_markdown
 from api_agent.executor import Executor, run_sync
 from api_agent.planner import Planner
+from api_agent.query_log import QueryLog
 from api_agent.result_store import ResultStore
 
 PROFILE_HELP = "Research profile name from config/research_profiles.json."
@@ -115,11 +117,46 @@ def list_results(
     typer.echo(json.dumps(ResultStore().list_recent(limit=limit), indent=2, ensure_ascii=False))
 
 
+@app.command("queries")
+def list_queries(
+    limit: Annotated[int, typer.Option(min=1, max=100, help="Maximum queries to list.")] = 20,
+) -> None:
+    typer.echo(json.dumps(QueryLog().list_recent(limit=limit), indent=2, ensure_ascii=False))
+
+
 @app.command("summarize")
 def summarize_results(
     result_ids: Annotated[list[str], typer.Argument(help="Result IDs returned by run/research.")]
 ) -> None:
     typer.echo(json.dumps(ResultStore().summarize(result_ids), indent=2, ensure_ascii=False))
+
+
+@app.command("citations")
+def export_citations(
+    result_ids: Annotated[list[str], typer.Argument(help="Result IDs returned by run/research.")],
+    output_format: Annotated[
+        str, typer.Option("--format", help="'json' or 'markdown'.")
+    ] = "json",
+    output: Annotated[
+        Path | None, typer.Option(help="Write the citation pack to this file instead of stdout.")
+    ] = None,
+) -> None:
+    """Export a citation pack for the given result IDs, ready to drop into a research report."""
+    if output_format not in {"json", "markdown"}:
+        raise typer.BadParameter("--format must be 'json' or 'markdown'")
+
+    pack = ResultStore().citation_pack(result_ids)
+    text = (
+        render_citation_pack_markdown(pack)
+        if output_format == "markdown"
+        else json.dumps(pack, indent=2, ensure_ascii=False)
+    )
+
+    if output is None:
+        typer.echo(text)
+        return
+    output.write_text(text, encoding="utf-8")
+    typer.echo(f"Wrote citation pack to {output}")
 
 
 if __name__ == "__main__":
