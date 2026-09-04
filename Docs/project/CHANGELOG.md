@@ -14,6 +14,38 @@
 
 ---
 
+## 2026-09-04 (catalog review queue, second-adapter batch, citations, keyed setup, query log)
+
+### Added
+
+| Area | Change |
+|:---|:---|
+| [**Catalog refresh review queue**](../../scripts/refresh_catalog.py) | `refresh_catalog.py` now maps each feed's free-text category onto a taxonomy slug via `FEED_CATEGORY_MAP`, flags an unmapped or stale mapping with `needs_category_review`, and writes a reviewable `data/catalog_cache/candidate_review_queue.json` instead of writing the feed's own label straight through. |
+| [**CISA KEV adapter**](../../src/api_agent/adapters/cisakev.py) | Added a second `cybersecurity-threat` adapter. `search_known_exploited` matches a CVE ID, vendor, product, or vulnerability-name keyword against the full KEV catalog (no server-side search) and returns remediation due dates and ransomware-use flags. |
+| [**Zippopotam adapter**](../../src/api_agent/adapters/zippopotam.py) | Added a second `geo-places` adapter. `lookup_postal_code` resolves a country's postal/ZIP code to place name, region, and coordinates, treating an upstream 404 as a normal no-match rather than an error. |
+| [**Citation pack export**](../../src/api_agent/citations.py) | Added `build_citation_pack` / `render_citation_pack_markdown`, a `ResultStore.citation_pack` method enriching sources with catalog attribution and commercial-use terms, and a `citations` CLI command exporting the pack as JSON or Markdown, to stdout or a file. Kept off the MCP tool surface to stay within the five documented tools. |
+| [**Shared missing-key handling**](../../src/api_agent/adapters/base.py) | Added `APIAdapter.require_env` and `MissingAPIKeyError` so every keyed adapter fails the same way: naming the adapter, the missing variable, a setup hint, and pointing at `.env.example`. |
+| [**Persistent query log**](../../src/api_agent/query_log.py) | Added `QueryLog`, writing one row per `run_research_plan` invocation (query, profile, APIs actually executed after any chain expansion, result IDs, timestamp) to `data/query_log/index.json`, separate from `ResultStore`'s envelope history and the raw payload cache. Wired into `Executor` and exposed as a new `queries` CLI command. |
+
+### Changed
+
+| Area | Change |
+|:---|:---|
+| [**REST Countries adapter**](../../src/api_agent/adapters/restcountries.py) | Moved its missing-key check onto the shared `require_env` helper instead of an ad hoc `RuntimeError`. |
+| [**Environment example**](../../.env.example) | Rewrote with a per-variable setup note (what the key unlocks, whether it is free, where to request it) for `RESTCOUNTRIES_API_KEY` plus the FRED, NASA, AirNow, GeoNames, Adzuna, and Shodan keys reserved for the C08 keyed batch. |
+| [**Catalog**](../../config/api_registry.seed.json) | Added CISA KEV and Zippopotam.us entries with the full quality block filled; ten catalog entries now have adapters behind them, up from eight. |
+| [**Documentation refresh**](../../README.md) | Updated the root README, user guide, architecture note, and command reference for the two new adapters, citation export, and the query log; added `data/query_log/` to `.gitignore`. |
+| [**Roadmap**](ROADMAP.md) | Moved C01-C05 from Later to Done. |
+
+### Verified
+
+| Check | Result |
+|:---|:---|
+| [**Pytest**](../../tests/) | `python -m pytest -q` passed: 127 tests. |
+| [**Registry validation**](../../scripts/validate_apis.py) | `python scripts\validate_apis.py` reported 10 entries, no missing adapters, no unknown categories, no unknown tags, no unknown profile categories, and no missing quality fields. |
+| [**Live runs**](../../src/api_agent/cli.py) | `run cisakev search_known_exploited --params '{"q":"CVE-2021-44228"}'` returned the Log4j2 KEV record; `run zippopotam lookup_postal_code --params '{"country":"us","postal_code":"90210"}'` returned Beverly Hills, CA; `citations` exported a working JSON and Markdown pack from a live Frankfurter run; a missing `RESTCOUNTRIES_API_KEY` raised a `MissingAPIKeyError` naming the variable and the setup URL; `research "population by country"` logged `worldbank` and its result ID to `queries`. |
+| [**Ruff**](../../pyproject.toml) | `python -m ruff check .` passed. |
+
 ## 2026-08-31 (cybersecurity anchor)
 
 ### Added

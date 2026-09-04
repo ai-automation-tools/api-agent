@@ -25,6 +25,7 @@ API Agent helps you answer research questions with public APIs while keeping exe
 | [**Research plan execution**](../development/commands.md#research-plan-execution) | Run a planned flow. Place-name weather questions geocode through Nominatim before Open-Meteo is called. |
 | [**Adapter execution**](../development/commands.md#adapter-execution) | Run a named operation such as `openlibrary.search_books` or `worldbank.get_indicator_values`. |
 | [**Result history**](../development/commands.md#adapter-execution) | List recent result IDs and summarize saved envelopes later. |
+| [**Citation export**](../development/commands.md#citation-export) | Export a JSON or Markdown citation pack for saved results, ready to drop into a research report. |
 | [**MCP server**](../development/commands.md#mcp-setup) | Expose the same small tool surface to Codex after the MCP server is configured. |
 
 ## 🚀 Setup
@@ -91,6 +92,12 @@ python -m api_agent.cli results --limit 10
 python -m api_agent.cli summarize worldbank_<result_hash>
 ```
 
+7. Export a citation pack for a research report.
+
+```powershell
+python -m api_agent.cli citations worldbank_<result_hash> --format markdown --output report_sources.md
+```
+
 ## 🔌 Current APIs
 
 | API | What to use it for |
@@ -98,10 +105,12 @@ python -m api_agent.cli summarize worldbank_<result_hash>
 | [**Frankfurter**](https://frankfurter.dev/) | European Central Bank reference exchange rates, latest or for a past date, through `get_rates`. |
 | [**SEC EDGAR**](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) | U.S. public company lookup through `search_companies`: a name or ticker in, a CIK identifier out. |
 | [**NVD CVE**](https://nvd.nist.gov/developers/vulnerabilities) | Published vulnerability lookup through `search_cves`, by CVE ID or keyword, with CVSS scores. Passive lookup only. |
+| [**CISA KEV**](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | Known-exploited-vulnerability lookup through `search_known_exploited`, by CVE ID, vendor, product, or name keyword. Passive lookup only. |
 | [**Open Library**](https://openlibrary.org/developers/api) | Book and author searches through `search_books`. |
 | [**Open-Meteo**](https://open-meteo.com/en/docs) | Weather forecasts by latitude and longitude. Research plan execution can feed it coordinates from Nominatim. |
 | [**World Bank**](https://datahelpdesk.worldbank.org/knowledgebase/topics/125589-developer-information) | Indicator discovery and country-level indicator values for economic and development data. |
 | [**Nominatim**](https://nominatim.org/release-docs/latest/api/Overview/) | Place lookup and geocoding for direct use and weather-plan chaining. Respect its public-use limits. |
+| [**Zippopotam.us**](https://www.zippopotam.us/) | Postal/ZIP code to place name, region, and coordinates through `lookup_postal_code`. |
 | [**REST Countries**](https://restcountries.com/docs/countries) | Country profile lookup when `RESTCOUNTRIES_API_KEY` is set. |
 
 ## 🧯 Common Problems

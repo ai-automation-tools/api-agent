@@ -17,6 +17,8 @@ import pytest
 from conftest import MockHTTP, load_fixture
 
 from api_agent.adapters import ADAPTERS
+from api_agent.adapters.base import MissingAPIKeyError
+from api_agent.adapters.cisakev import CisaKevAdapter
 from api_agent.adapters.frankfurter import FrankfurterAdapter
 from api_agent.adapters.nominatim import NominatimAdapter
 from api_agent.adapters.nvd import NvdAdapter
@@ -25,6 +27,7 @@ from api_agent.adapters.openmeteo import OpenMeteoAdapter
 from api_agent.adapters.restcountries import RestCountriesAdapter
 from api_agent.adapters.secedgar import SecEdgarAdapter
 from api_agent.adapters.worldbank import WorldBankAdapter
+from api_agent.adapters.zippopotam import ZippopotamAdapter
 from api_agent.catalog import Catalog
 from api_agent.executor import run_sync
 
@@ -367,7 +370,7 @@ def test_restcountries_normalizes_country(mock_http: MockHTTP, monkeypatch) -> N
 def test_restcountries_requires_api_key(monkeypatch) -> None:
     monkeypatch.delenv("RESTCOUNTRIES_API_KEY", raising=False)
 
-    with pytest.raises(RuntimeError, match="RESTCOUNTRIES_API_KEY"):
+    with pytest.raises(MissingAPIKeyError, match="restcountries requires RESTCOUNTRIES_API_KEY"):
         run_sync(RestCountriesAdapter().run("search_country", {"name": "Canada"}))
 
 
@@ -649,6 +652,137 @@ def test_nvd_warns_when_nothing_matches(mock_http: MockHTTP) -> None:
 def test_nvd_rejects_unknown_operation() -> None:
     with pytest.raises(ValueError, match="Unsupported NVD operation"):
         run_sync(NvdAdapter().run("scan_host", {"q": "example.com"}))
+
+
+# --- CISA KEV ----------------------------------------------------------------
+
+
+def test_cisakev_normalizes_a_matching_record(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("cisakev_catalog.json"))
+
+    envelope = run_sync(CisaKevAdapter().run("search_known_exploited", {"q": "log4j"}))
+
+    assert envelope.source_api == "cisakev"
+    assert envelope.records == [
+        {
+            "cve_id": "CVE-2021-44228",
+            "vendor_project": "Apache",
+            "product": "Log4j2",
+            "vulnerability_name": "Apache Log4j2 Remote Code Execution Vulnerability",
+            "date_added": "2021-12-10",
+            "due_date": "2021-12-24",
+            "required_action": "Apply mitigations in accordance with vendor instructions.",
+            "known_ransomware_campaign_use": "Known",
+            "notes": "https://nvd.nist.gov/vuln/detail/CVE-2021-44228",
+            "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2021-44228",
+        }
+    ]
+    assert envelope.warnings == []
+
+
+def test_cisakev_matches_a_cve_id_case_insensitively(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("cisakev_catalog.json"))
+
+    envelope = run_sync(CisaKevAdapter().run("search_known_exploited", {"q": "cve-2024-3094"}))
+
+    assert [record["cve_id"] for record in envelope.records] == ["CVE-2024-3094"]
+
+
+def test_cisakev_truncates_to_limit_and_warns(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("cisakev_catalog.json"))
+
+    # Every fixture record's product or vendor contains "e", so this needle matches all three.
+    envelope = run_sync(CisaKevAdapter().run("search_known_exploited", {"q": "e", "limit": 1}))
+
+    assert len(envelope.records) == 1
+    assert envelope.warnings == ["Showing 1 of 3 matches."]
+
+
+def test_cisakev_warns_when_nothing_matches(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("cisakev_catalog.json"))
+
+    envelope = run_sync(CisaKevAdapter().run("search_known_exploited", {"q": "no-such-product"}))
+
+    assert envelope.records == []
+    assert envelope.warnings == ["No known-exploited-vulnerability record matched 'no-such-product'."]
+
+
+def test_cisakev_rejects_unknown_operation() -> None:
+    with pytest.raises(ValueError, match="Unsupported CISA KEV operation"):
+        run_sync(CisaKevAdapter().run("scan_host", {"q": "example.com"}))
+
+
+# --- Zippopotam ----------------------------------------------------------------
+
+
+def test_zippopotam_normalizes_a_postal_code_record(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("zippopotam_postal_code.json"))
+
+    envelope = run_sync(
+        ZippopotamAdapter().run("lookup_postal_code", {"country": "us", "postal_code": "90210"})
+    )
+
+    assert envelope.source_api == "zippopotam"
+    assert envelope.records == [
+        {
+            "place_name": "Beverly Hills",
+            "state": "California",
+            "state_abbreviation": "CA",
+            "latitude": "34.0901",
+            "longitude": "-118.4065",
+            "country": "United States",
+            "country_abbreviation": "US",
+            "post_code": "90210",
+        }
+    ]
+    assert envelope.warnings == []
+
+
+def test_zippopotam_sends_country_and_postal_code_as_path_segments(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("zippopotam_postal_code.json"))
+
+    run_sync(ZippopotamAdapter().run("lookup_postal_code", {"country": "US", "postal_code": "90210"}))
+
+    assert mock_http.request.url.path == "/US/90210"
+
+
+def test_zippopotam_treats_a_404_as_no_match(mock_http: MockHTTP) -> None:
+    mock_http.serve({}, status_code=404)
+
+    envelope = run_sync(
+        ZippopotamAdapter().run("lookup_postal_code", {"country": "us", "postal_code": "00000"})
+    )
+
+    assert envelope.records == []
+    assert envelope.warnings == ["No place found for 'us' postal code '00000'."]
+
+
+def test_zippopotam_rejects_unknown_operation() -> None:
+    with pytest.raises(ValueError, match="Unsupported Zippopotam operation"):
+        run_sync(ZippopotamAdapter().run("reverse_geocode", {"country": "us", "postal_code": "90210"}))
+
+
+# --- Shared missing-key handling (base.require_env) -------------------------
+
+
+def test_require_env_returns_the_value_when_set(monkeypatch) -> None:
+    monkeypatch.setenv("RESTCOUNTRIES_API_KEY", "test-key")
+
+    value = RestCountriesAdapter().require_env("RESTCOUNTRIES_API_KEY", setup_hint="Get one at example.com.")
+
+    assert value == "test-key"
+
+
+def test_require_env_names_the_adapter_variable_and_hint(monkeypatch) -> None:
+    monkeypatch.delenv("SOME_OTHER_KEY", raising=False)
+
+    with pytest.raises(MissingAPIKeyError) as exc_info:
+        RestCountriesAdapter().require_env("SOME_OTHER_KEY", setup_hint="Get one at example.com.")
+
+    message = str(exc_info.value)
+    assert "restcountries requires SOME_OTHER_KEY" in message
+    assert "Get one at example.com." in message
+    assert ".env.example" in message
 
 
 # --- Registry and adapter agreement ----------------------------------------

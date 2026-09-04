@@ -7,7 +7,8 @@ from typing import Any
 
 from pydantic import TypeAdapter
 
-from api_agent.citations import citation_lines
+from api_agent.catalog import Catalog
+from api_agent.citations import build_citation_pack, citation_lines
 from api_agent.models import ResultEnvelope
 
 RESULT_HISTORY_PATH = Path("data/result_history/index.json")
@@ -80,6 +81,10 @@ class ResultStore:
             "results": results,
             "citations": citation_lines(envelopes),
         }
+
+    def citation_pack(self, result_ids: list[str], catalog: Catalog | None = None) -> dict[str, Any]:
+        envelopes, missing = self.get_many(result_ids)
+        return build_citation_pack(envelopes, missing, catalog)
 
     def _get_by_id(self, result_ids: list[str]) -> tuple[dict[str, ResultEnvelope], list[str]]:
         payload = self._load()
