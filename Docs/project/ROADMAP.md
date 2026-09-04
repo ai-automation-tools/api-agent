@@ -30,11 +30,6 @@
 
 | Action | Outcome |
 |:---|:---|
-| [**C01 - Catalog Refresh Review Queue**](../../scripts/refresh_catalog.py) | Turn refreshed public API candidates into a reviewable local file before they enter the seed registry, mapping each feed category onto a taxonomy slug during review. `refresh_catalog.py` still writes the feed's own free-text label, which only stays valid because the cache is never loaded by `Catalog`. |
-| [**C02 - Adapter Expansion Batch 2**](../development/architecture.md) | Add another no-auth adapter batch after fixtures and live-smoke reliability checks are in place. |
-| [**C03 - Citation Pack Export**](../../src/api_agent/citations.py) | Export citation bundles as Markdown and JSON for research reports. |
-| [**C04 - Keyed API Setup Flow**](../../.env.example) | Add clear missing-key handling and setup notes for optional APIs such as FRED, NASA, AirNow, and GeoNames. |
-| [**C05 - Persistent Query Log**](../../src/api_agent/result_store.py) | Store research queries, selected APIs, result IDs, and timestamps as a query history separate from raw payload caches. |
 | [**C06 - Typed Research Summaries**](../../src/api_agent/result_store.py) | Revisit whether summaries should add optional typed fields such as `title`, `metric`, `place`, and `date_range`. |
 | [**C07 - Category Coverage Report**](../../scripts/validate_apis.py) | Report which categories have no validated no-auth adapter, so a category that exists in the taxonomy but is unreachable under the default profile is visible instead of silent. |
 | [**C08 - Keyed Category Tiers**](../../.env.example) | Add the keyed finance and threat-intelligence sources once C04 provides missing-key handling and setup notes. |
@@ -43,6 +38,11 @@
 
 | Action | Outcome |
 |:---|:---|
+| [**C05 - Persistent Query Log**](../../src/api_agent/query_log.py) | Added `QueryLog`, writing one row per `run_research_plan` invocation (query, profile, APIs actually executed, result IDs, timestamp) to `data/query_log/index.json`, separate from `ResultStore`'s envelope history and the raw payload cache. Wired into `Executor` (covering both the `research` CLI command and the MCP tool) and exposed as a new `queries` CLI command. |
+| [**C04 - Keyed API Setup Flow**](../../.env.example) | Added `APIAdapter.require_env` so every keyed adapter fails with the same clear `MissingAPIKeyError` shape (adapter, variable, setup hint), moved REST Countries onto it, and rewrote `.env.example` with a per-variable setup note (what it unlocks, whether it's free, where to request it) for REST Countries plus the FRED, NASA, AirNow, GeoNames, Adzuna, and Shodan keys reserved for C08. |
+| [**C03 - Citation Pack Export**](../../src/api_agent/citations.py) | Added `build_citation_pack`/`render_citation_pack_markdown` to `citations.py`, a `ResultStore.citation_pack` method that enriches sources with catalog attribution and commercial-use terms, and a `citations` CLI command exporting the pack as JSON (default) or Markdown, to stdout or a file. Kept off the MCP tool surface to stay within the five documented tools. |
+| [**C02 - Adapter Expansion Batch 2**](../development/architecture.md) | Added CISA KEV (`search_known_exploited`) as a second `cybersecurity-threat` adapter and Zippopotam.us (`lookup_postal_code`) as a second `geo-places` adapter, each with fixture tests, a live smoke case, and the quality block filled. Ten catalog entries now have adapters behind them, up from eight. |
+| [**C01 - Catalog Refresh Review Queue**](../../scripts/refresh_catalog.py) | `refresh_catalog.py` now writes a reviewable `candidate_review_queue.json`, mapping each feed's free-text category onto a taxonomy slug via `FEED_CATEGORY_MAP` and flagging unmapped or stale mappings with `needs_category_review` instead of writing the feed's free-text label straight through. |
 | [**A02 - MCP Restart Check**](../development/commands.md) | Confirmed the active Codex session exposes the five intended `api_agent` MCP tools: `search_api_catalog`, `plan_research`, `run_api_operation`, `run_research_plan`, and `summarize_results`. |
 | [**A05 - Live No-Auth Smoke Run**](../../scripts/smoke_test_adapters.py) | Ran the live smoke suite. Open Library, Open-Meteo, World Bank, and Nominatim returned records with no warnings; REST Countries was skipped because `RESTCOUNTRIES_API_KEY` was unset. |
 | [**B02 - World Bank Indicator Data**](../../src/api_agent/adapters/worldbank.py) | Added `get_indicator_values` for country/indicator data with optional date, `mrv`, `mrnev`, and limit handling; updated catalog allowlisting, fixture tests, and live smoke coverage. |

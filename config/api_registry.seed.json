@@ -1,5 +1,44 @@
 [
   {
+    "id": "cisakev",
+    "name": "CISA KEV",
+    "category": "cybersecurity-threat",
+    "description": "Catalog of vulnerabilities CISA has confirmed are being actively exploited, with required remediation due dates.",
+    "docs_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+    "auth": "none",
+    "base_url": "https://www.cisa.gov",
+    "status": "validated",
+    "tags": [],
+    "research_use_cases": [
+      "known-exploited vulnerability lookup",
+      "remediation deadline tracking",
+      "ransomware-linked CVE research"
+    ],
+    "supported_operations": [
+      "search_known_exploited"
+    ],
+    "risk_notes": [
+      "Passive lookup of published records only. This entry must never carry a scanning, submission, or exploitation operation.",
+      "The catalog is one file with no server-side search (roughly 1.7 MB as of 2026-09), so matching happens locally against every cached fetch.",
+      "Being listed as known-exploited does not imply severity; cross-reference NVD for CVSS context."
+    ],
+    "source_catalogs": [
+      "curated"
+    ],
+    "attribution": "Data from the CISA Known Exploited Vulnerabilities (KEV) Catalog.",
+    "rate_limit_notes": [
+      "No documented limit; it is a static file refresh, but cache results instead of refetching on every call."
+    ],
+    "freshness": "CISA adds entries as new exploited vulnerabilities are confirmed, typically several times a week.",
+    "commercial_use": "allowed",
+    "example_params": {
+      "search_known_exploited": {
+        "q": "CVE-2021-44228",
+        "limit": 3
+      }
+    }
+  },
+  {
     "id": "frankfurter",
     "name": "Frankfurter",
     "category": "finance-markets",
@@ -306,6 +345,44 @@
         "country": "CAN",
         "indicator": "SP.POP.TOTL",
         "mrv": 5
+      }
+    }
+  },
+  {
+    "id": "zippopotam",
+    "name": "Zippopotam.us",
+    "category": "geo-places",
+    "description": "Postal/ZIP code to place name, state or region, and coordinate lookup for supported countries.",
+    "docs_url": "https://www.zippopotam.us/",
+    "auth": "none",
+    "base_url": "https://api.zippopotam.us",
+    "status": "limited",
+    "tags": [],
+    "research_use_cases": [
+      "postal code to place lookup",
+      "postal code to coordinates",
+      "reverse enrichment for place-name records"
+    ],
+    "supported_operations": [
+      "lookup_postal_code"
+    ],
+    "risk_notes": [
+      "Coverage and postal-code formats vary by country; an unmapped code returns an empty result rather than an error.",
+      "No published terms of service or documented rate limit found; commercial_use is held at 'restricted' until terms are confirmed, and request volume should stay modest and cached."
+    ],
+    "source_catalogs": [
+      "curated"
+    ],
+    "attribution": "Postal code data via Zippopotam.us.",
+    "rate_limit_notes": [
+      "No documented limit found; treat as best-effort and keep request volume modest."
+    ],
+    "freshness": "Static postal-code reference data; updated infrequently.",
+    "commercial_use": "restricted",
+    "example_params": {
+      "lookup_postal_code": {
+        "country": "us",
+        "postal_code": "90210"
       }
     }
   }

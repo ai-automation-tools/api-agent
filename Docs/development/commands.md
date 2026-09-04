@@ -85,9 +85,11 @@ python -m api_agent.cli run openmeteo forecast --params '{"latitude":47.6062,"lo
 python -m api_agent.cli run worldbank search_indicators --params '{"q":"population","limit":3}'
 python -m api_agent.cli run worldbank get_indicator_values --params '{"country":"usa","indicator":"SP.POP.TOTL","mrv":1,"limit":1}'
 python -m api_agent.cli run nominatim search_places --params '{"q":"Seattle, Washington","limit":1}'
+python -m api_agent.cli run zippopotam lookup_postal_code --params '{"country":"us","postal_code":"90210"}'
 python -m api_agent.cli run secedgar search_companies --params '{"q":"Apple","limit":3}'
 python -m api_agent.cli run nvd search_cves --params '{"q":"CVE-2024-3094"}'
 python -m api_agent.cli run nvd search_cves --params '{"q":"openssl","limit":5,"published_since":"2026-07-01"}'
+python -m api_agent.cli run cisakev search_known_exploited --params '{"q":"CVE-2021-44228"}'
 ```
 
 Frankfurter `get_rates` requires `base` and accepts optional `symbols` (a comma-separated string or a list) and `date`. Omitting `date` returns the latest published rates; a weekend or holiday date returns the previous working day.
@@ -104,6 +106,36 @@ Each successful run stores a normalized envelope in `data/result_history/index.j
 python -m api_agent.cli results --limit 10
 python -m api_agent.cli summarize openlibrary_<result_hash>
 ```
+
+## Query Log
+
+`run_research_plan` (the `research` CLI command and the matching MCP tool) logs every
+invocation to `data/query_log/index.json`: the query text, the profile, the APIs actually
+executed (after any weather-chain expansion), the resulting result IDs, and a timestamp. This
+is separate from `data/result_history/index.json` (one row per envelope) and the raw payload
+cache under `data/result_cache/` (one file per fetched response) — it is the only place that
+links a query back to everything it produced. A direct `run` of a single operation is not
+logged here; only planned research is.
+
+```powershell
+python -m api_agent.cli queries --limit 10
+```
+
+## Citation Export
+
+Export a citation pack for one or more result IDs, enriched with each source's catalog
+attribution and commercial-use terms, ready to drop into a research report:
+
+```powershell
+python -m api_agent.cli citations openlibrary_<result_hash>
+python -m api_agent.cli citations openlibrary_<result_hash> nvd_<result_hash> --format markdown
+python -m api_agent.cli citations openlibrary_<result_hash> --format markdown --output report_sources.md
+```
+
+`--format` accepts `json` (default) or `markdown`. Without `--output`, the pack prints to
+stdout; with it, the pack is written to that file instead. A result ID that is not in
+`data/result_history/index.json` is reported in `missing_result_ids` rather than failing
+the whole export.
 
 REST Countries currently requires `RESTCOUNTRIES_API_KEY`:
 
@@ -158,7 +190,7 @@ Remove-Item -Recurse -Force "$env:LOCALAPPDATA\Temp\pytest-of-$env:USERNAME" -Er
 
 ```powershell
 python scripts\refresh_catalog.py
-python scripts\refresh_catalog.py --output data\catalog_cache\public_api_lists.normalized.json
+python scripts\refresh_catalog.py --output data\catalog_cache\candidate_review_queue.json
 ```
 ---
 

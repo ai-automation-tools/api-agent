@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import os
 from typing import Any, ClassVar
 
 from api_agent.adapters.base import APIAdapter
@@ -24,9 +23,10 @@ class RestCountriesAdapter(APIAdapter):
         if operation != "search_country":
             raise ValueError(f"Unsupported REST Countries operation: {operation}")
 
-        api_key = os.getenv("RESTCOUNTRIES_API_KEY")
-        if not api_key:
-            raise RuntimeError("REST Countries v5 requires RESTCOUNTRIES_API_KEY.")
+        api_key = self.require_env(
+            "RESTCOUNTRIES_API_KEY",
+            setup_hint="Sign up for a bearer token at https://restcountries.com.",
+        )
 
         name = str(params["name"])
         query_params = {
