@@ -1,11 +1,16 @@
 from __future__ import annotations
 
+import os
 from abc import ABC, abstractmethod
 from typing import Any, ClassVar
 
 import httpx
 
 from api_agent.models import OperationSpec, ResultEnvelope
+
+
+class MissingAPIKeyError(RuntimeError):
+    """Raised when a keyed adapter's required environment variable is not set."""
 
 
 class APIAdapter(ABC):
@@ -30,6 +35,21 @@ class APIAdapter(ABC):
         if "name" in spec.required_params:
             return {"name": query}
         return {}
+
+    def require_env(self, var_name: str, *, setup_hint: str) -> str:
+        """Read a required credential from the environment with one consistent error shape.
+
+        Every keyed adapter should call this instead of checking os.getenv itself, so a
+        missing key always fails the same way: naming the adapter, the variable, and where
+        to get a value, instead of a bare KeyError or an adapter-specific message.
+        """
+        value = os.getenv(var_name)
+        if value:
+            return value
+        raise MissingAPIKeyError(
+            f"{self.api_id} requires {var_name}, which is not set. {setup_hint} "
+            f"See .env.example for every optional API key this project supports."
+        )
 
     async def _get_json(
         self,

@@ -72,9 +72,13 @@ python -m api_agent.cli plan "recent cve disclosures" --profile security
 python -m api_agent.cli run frankfurter get_rates --params '{"base":"USD","symbols":"EUR,GBP"}'
 python -m api_agent.cli run secedgar search_companies --params '{"q":"Apple","limit":3}'
 python -m api_agent.cli run nvd search_cves --params '{"q":"CVE-2024-3094"}'
+python -m api_agent.cli run cisakev search_known_exploited --params '{"q":"CVE-2021-44228"}'
+python -m api_agent.cli run zippopotam lookup_postal_code --params '{"country":"us","postal_code":"90210"}'
 python -m api_agent.cli research "weather forecast in Seattle tomorrow" --max-sources 1
 python -m api_agent.cli run openlibrary search_books --params '{"q":"foundation isaac asimov","limit":3}'
 python -m api_agent.cli results --limit 10
+python -m api_agent.cli queries --limit 10
+python -m api_agent.cli citations openlibrary_<result_hash> --format markdown
 python scripts\validate_apis.py
 python scripts\smoke_test_adapters.py --dry-run
 ```
@@ -88,7 +92,7 @@ See [**API Agent Commands**](Docs/development/commands.md) for the full command 
 | [**📚 Docs**](Docs/README.md) | User guide, development notes, command reference, roadmap, changelog, and repo-local skill rules. |
 | [**⚙️ Config**](config/api_registry.seed.json) | Curated API registry metadata, local overrides, category taxonomy, and research profiles. |
 | [**🐍 Source**](src/api_agent/) | Catalog search, planner logic, adapter execution, normalization, citations, CLI, and MCP server code. |
-| [**🔌 Adapters**](src/api_agent/adapters/) | Allowlisted API clients for Frankfurter, SEC EDGAR, NVD, Open Library, REST Countries, Open-Meteo, World Bank, and Nominatim. |
+| [**🔌 Adapters**](src/api_agent/adapters/) | Allowlisted API clients for Frankfurter, SEC EDGAR, NVD, CISA KEV, Open Library, REST Countries, Open-Meteo, World Bank, Nominatim, and Zippopotam.us. |
 | [**🧪 Tests**](tests/) | Focused coverage for catalog loading, planner ranking, research profiles, the MCP tool contract, executor dispatch, result history, and mocked-HTTP adapter normalization. |
 | [**🛠️ Scripts**](scripts/) | Catalog refresh, registry validation, adapter smoke tests, and local skill installation helpers. |
 
@@ -98,8 +102,10 @@ See [**API Agent Commands**](Docs/development/commands.md) for the full command 
 |:---|:---|
 | [**Catalog**](src/api_agent/catalog.py) | Loads `config/api_registry.seed.json` and `config/api_registry.local.json`, then exposes search, primary-category and secondary-tag filters, and status counts. |
 | [**Planner**](src/api_agent/planner.py) | Ranks catalog entries with deterministic query terms, category hints, auth filters, and the active research profile's status and category weights. |
-| [**Executor**](src/api_agent/executor.py) | Dispatches only allowlisted operations, persists result history, and chains Nominatim coordinates into Open-Meteo forecasts for place-name weather questions. |
+| [**Executor**](src/api_agent/executor.py) | Dispatches only allowlisted operations, persists result history, logs every research-plan invocation to the query log, and chains Nominatim coordinates into Open-Meteo forecasts for place-name weather questions. |
 | [**Adapters**](src/api_agent/adapters/) | Build API-specific requests and return `ResultEnvelope` objects. |
+| [**Query Log**](src/api_agent/query_log.py) | Records each research query, the APIs actually executed for it, the result IDs produced, and a timestamp, separate from the result history and raw payload cache. |
+| [**Citations**](src/api_agent/citations.py) | Builds a citation pack from result envelopes, enriched with each source's catalog attribution and commercial-use terms, and renders it as JSON or Markdown. |
 | [**MCP Server**](src/api_agent/server.py) | Exposes catalog search, planning, operation execution, plan execution, and result summarization through FastMCP. |
 
 ## Current API coverage
@@ -109,10 +115,12 @@ See [**API Agent Commands**](Docs/development/commands.md) for the full command 
 | [**Frankfurter**](https://frankfurter.dev/) | `validated` | `get_rates` |
 | [**SEC EDGAR**](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) | `validated` | `search_companies` |
 | [**NVD CVE**](https://nvd.nist.gov/developers/vulnerabilities) | `validated` | `search_cves` |
+| [**CISA KEV**](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | `validated` | `search_known_exploited` |
 | [**Open Library**](https://openlibrary.org/developers/api) | `validated` | `search_books` |
 | [**Open-Meteo**](https://open-meteo.com/en/docs) | `validated` | `forecast`; chained from Nominatim during place-name weather research |
 | [**World Bank**](https://datahelpdesk.worldbank.org/knowledgebase/topics/125589-developer-information) | `validated` | `search_indicators`, `get_indicator_values` |
 | [**Nominatim**](https://nominatim.org/release-docs/latest/api/Overview/) | `limited` | `search_places` |
+| [**Zippopotam.us**](https://www.zippopotam.us/) | `limited` | `lookup_postal_code` |
 | [**REST Countries**](https://restcountries.com/docs/countries) | `requires_key` | `search_country` |
 
 REST Countries uses the hosted v5 API and needs `RESTCOUNTRIES_API_KEY`. Keep keys out of the repo; document variable names in `.env.example` only.
@@ -126,7 +134,7 @@ python scripts\smoke_test_adapters.py --dry-run
 python -m ruff check .
 ```
 
-The dry-run smoke test checks adapter registration and default parameters without touching live APIs. Runtime result history is written under `data/result_history/`, while raw payload cache files stay under `data/result_cache/`; both are ignored by Git.
+The dry-run smoke test checks adapter registration and default parameters without touching live APIs. Runtime result history is written under `data/result_history/`, the query log under `data/query_log/`, and raw payload cache files under `data/result_cache/`; all three are ignored by Git.
 
 ## Documentation
 

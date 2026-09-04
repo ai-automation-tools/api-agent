@@ -7,6 +7,7 @@ from api_agent.adapters import ADAPTERS
 from api_agent.catalog import Catalog
 from api_agent.models import ResultEnvelope
 from api_agent.planner import Planner
+from api_agent.query_log import QueryLog
 from api_agent.result_store import ResultStore
 
 WEATHER_COORDINATE_API = "openmeteo"
@@ -51,9 +52,15 @@ WEATHER_STOPWORDS = {
 
 
 class Executor:
-    def __init__(self, catalog: Catalog | None = None, result_store: ResultStore | None = None) -> None:
+    def __init__(
+        self,
+        catalog: Catalog | None = None,
+        result_store: ResultStore | None = None,
+        query_log: QueryLog | None = None,
+    ) -> None:
         self.catalog = catalog or Catalog.load()
         self.result_store = result_store or ResultStore()
+        self.query_log = query_log or QueryLog()
 
     async def run_api_operation(
         self,
@@ -105,6 +112,13 @@ class Executor:
                 continue
             envelopes.append(await self.run_api_operation(api_id, operation, params))
             seen_api_ids.add(api_id)
+
+        self.query_log.record(
+            query=query,
+            profile=profile,
+            selected_apis=[envelope.source_api for envelope in envelopes],
+            result_ids=[self.result_store.result_id(envelope) for envelope in envelopes],
+        )
         return envelopes
 
     async def _run_place_weather_chain(

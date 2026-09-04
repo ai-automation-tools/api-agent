@@ -7,6 +7,7 @@ from conftest import MockHTTP, load_fixture
 
 from api_agent.catalog import Catalog, CategoryTaxonomy, ProfileRegistry
 from api_agent.executor import Executor, run_sync
+from api_agent.query_log import QueryLog
 from api_agent.result_store import ResultStore
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -22,7 +23,11 @@ def make_temp_executor(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Execu
     monkeypatch.setattr("api_agent.planner.CategoryTaxonomy.load", lambda: taxonomy)
     monkeypatch.setattr("api_agent.planner.ProfileRegistry.load", lambda: profiles)
     monkeypatch.chdir(tmp_path)
-    return Executor(catalog=catalog, result_store=ResultStore(tmp_path / "history/index.json"))
+    return Executor(
+        catalog=catalog,
+        result_store=ResultStore(tmp_path / "history/index.json"),
+        query_log=QueryLog(tmp_path / "query_log/index.json"),
+    )
 
 
 def query_params(request: httpx.Request) -> dict[str, list[str]]:
@@ -66,3 +71,9 @@ def test_run_research_plan_chains_place_lookup_into_weather(
     assert envelopes[1].query["longitude"] == -122.3300624
     assert query_params(mock_http.requests[1])["forecast_days"] == ["3"]
     assert executor.result_store.list_recent()["total"] == 2
+
+    logged = executor.query_log.list_recent()["queries"]
+    assert len(logged) == 1
+    assert logged[0]["query"] == "weather forecast in Seattle tomorrow"
+    assert logged[0]["selected_apis"] == ["nominatim", "openmeteo"]
+    assert len(logged[0]["result_ids"]) == 2
