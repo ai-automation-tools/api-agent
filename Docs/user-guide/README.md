@@ -127,6 +127,10 @@ python -m api_agent.cli citations worldbank_<result_hash> --format markdown --ou
 
 <p align="right">(<a href="#user-guide-top">back to top</a>)</p>
 
+For FRED series metadata and passive Shodan IP lookups, see
+[**Keyed API setup**](../development/commands.md#keyed-api-setup). Configure the relevant
+process environment variable before running either adapter.
+
 ---
 
 <p align="center">

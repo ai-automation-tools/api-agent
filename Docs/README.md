@@ -29,7 +29,8 @@
 | [**Run a query**](user-guide/README.md#-first-run) | Use catalog search, planning, chained research execution, direct operations, and result summaries in order. |
 | [**Change agent behavior**](development/architecture.md) | Read the registry, planner, adapter, envelope, and MCP boundaries before editing code. |
 | [**Check commands**](development/commands.md) | Copy the exact CLI, validation, smoke-test, and MCP setup commands. |
-| [**Pick the next task**](project/ROADMAP.md) | Work from the Now table before pulling items forward from Next or Later. |
+| [**Review project status**](project/ROADMAP.md) | C06-C08 are complete; check known follow-up conditions before defining the next task. |
+| [**Configure keyed APIs**](development/commands.md#keyed-api-setup) | Set up FRED and Shodan credentials and run their allowlisted operations. |
 
 ## 🔎 Navigation Audit
 

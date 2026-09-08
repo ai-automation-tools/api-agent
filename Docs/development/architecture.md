@@ -268,6 +268,20 @@ Every adapter should emit a shared result envelope:
 
 This makes it possible for the agent to compare results across APIs and cite where data came from.
 
+### Result Summary Policy
+
+`summarize_results` intentionally returns source-faithful `sample_records` rather than
+inventing a cross-source schema such as `title`, `metric`, `place`, or `date_range`.
+Those labels do not carry stable meanings across the current adapters: a book title, CVE
+description, exchange rate, weather observation, and World Bank indicator are different
+kinds of facts. A generic extractor would therefore make the summary look more comparable
+than the underlying sources are.
+
+Add typed summary fields only with a concrete reporting use case that defines their
+semantics, units, cardinality, and missing-data behavior across the participating adapters.
+Until then, callers should use `sample_records` for inspection and the citation pack for
+source metadata.
+
 ## First 50 API Strategy
 
 Do not pick 50 at random from the public lists. Start with 50 that are:
@@ -387,7 +401,7 @@ Rules:
 
 ## Where This Stands
 
-The scaffold above is built. Ten catalog entries have adapters behind them, and every
+The scaffold above is built. Twelve catalog entries have adapters behind them, and every
 category the taxonomy defines that has a no-auth anchor candidate now has one:
 
 | Category | Anchor | Second adapter | Operations |
@@ -400,10 +414,14 @@ category the taxonomy defines that has a no-auth anchor candidate now has one:
 | `business-patents` | SEC EDGAR | — | `search_companies` |
 | `cybersecurity-threat` | NVD | CISA KEV | `search_cves`; `search_known_exploited` |
 
-REST Countries is the one keyed entry. Its adapter, and any keyed adapter added after it,
-reads its credential through the shared `require_env` handling, and `.env.example` documents
-where to get a key for it and for the APIs reserved for a future keyed batch (FRED, NASA,
-AirNow, GeoNames, Adzuna, Shodan).
+REST Countries, FRED, and Shodan are the keyed entries. Each reads its credential
+through shared `require_env` handling. FRED adds `search_series` in finance-markets;
+Shodan adds passive `lookup_host` in cybersecurity-threat. The default profiles
+still exclude keyed sources. FRED returns series metadata, and Shodan requests
+compact stored host data without banners. Query-string keys are omitted from
+source URLs and displayed HTTP errors by `_get_keyed_json`; redirects are disabled
+for these requests. The app reads process environment variables, not `.env` files.
+NASA, AirNow, GeoNames, and Adzuna variables remain reserved for future adapters.
 
 That covers reach: every research profile now selects a real source instead of returning an
 empty plan. The first adapter-expansion batch (CISA KEV, Zippopotam.us) started adding depth

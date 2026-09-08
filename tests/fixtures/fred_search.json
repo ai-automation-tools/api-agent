@@ -1,0 +1,1 @@
+{"count": 2, "seriess": [{"id": "FEDFUNDS", "title": "Federal Funds Effective Rate", "frequency": "Monthly", "units": "Percent", "seasonal_adjustment": "Not Seasonally Adjusted", "observation_start": "1954-07-01", "observation_end": "2026-08-01", "last_updated": "2026-09-01", "notes": "Synthetic test fixture."}, {"id": "OTHER"}]}

@@ -7,6 +7,8 @@ import os
 from api_agent.executor import Executor, run_sync
 
 SMOKE_CASES = [
+    ("fred", "search_series", {"q": "federal funds rate", "limit": 1}, "FRED_API_KEY"),
+    ("shodan", "lookup_host", {"ip": "8.8.8.8"}, "SHODAN_API_KEY"),
     ("frankfurter", "get_rates", {"base": "USD", "symbols": "EUR,GBP"}),
     ("openlibrary", "search_books", {"q": "foundation isaac asimov", "limit": 1}),
     ("restcountries", "search_country", {"name": "Canada"}, "RESTCOUNTRIES_API_KEY"),
