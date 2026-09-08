@@ -76,6 +76,46 @@
     }
   },
   {
+    "id": "fred",
+    "name": "FRED",
+    "category": "finance-markets",
+    "tags": [
+      "economics-development"
+    ],
+    "description": "Federal Reserve Economic Data series search: interest rates, inflation, employment and economic indicators.",
+    "docs_url": "https://fred.stlouisfed.org/docs/api/fred/series_search.html",
+    "auth": "apiKey",
+    "base_url": "https://api.stlouisfed.org",
+    "status": "requires_key",
+    "research_use_cases": [
+      "find economic data series",
+      "interest rate series discovery",
+      "inflation indicators"
+    ],
+    "supported_operations": [
+      "search_series"
+    ],
+    "risk_notes": [
+      "Requires FRED_API_KEY; search returns series metadata, not observations.",
+      "Underlying series may carry third-party copyright restrictions; check series notes before reuse."
+    ],
+    "source_catalogs": [
+      "curated"
+    ],
+    "attribution": "Series metadata from FRED, Federal Reserve Bank of St. Louis; credit the underlying data provider.",
+    "rate_limit_notes": [
+      "Respect HTTP 429 responses; one page per call, at most 1000 series."
+    ],
+    "freshness": "Varies by series; last_updated and observation dates are returned.",
+    "commercial_use": "restricted",
+    "example_params": {
+      "search_series": {
+        "q": "federal funds rate",
+        "limit": 3
+      }
+    }
+  },
+  {
     "id": "nominatim",
     "name": "Nominatim",
     "category": "geo-places",
@@ -98,7 +138,7 @@
     "source_catalogs": [
       "curated"
     ],
-    "attribution": "Geocoding by Nominatim, data © OpenStreetMap contributors (ODbL).",
+    "attribution": "Geocoding by Nominatim, data \u00c2\u00a9 OpenStreetMap contributors (ODbL).",
     "rate_limit_notes": [
       "Public instance allows at most 1 request per second.",
       "A descriptive User-Agent is mandatory; bulk geocoding is prohibited."
@@ -303,6 +343,43 @@
       "search_companies": {
         "q": "Apple",
         "limit": 3
+      }
+    }
+  },
+  {
+    "id": "shodan",
+    "name": "Shodan",
+    "category": "cybersecurity-threat",
+    "tags": [],
+    "description": "Passive host IP lookup of existing Shodan observations, ports and host metadata.",
+    "docs_url": "https://developer.shodan.io/api",
+    "auth": "apiKey",
+    "base_url": "https://api.shodan.io",
+    "status": "requires_key",
+    "research_use_cases": [
+      "passive IP context",
+      "host exposure metadata"
+    ],
+    "supported_operations": [
+      "lookup_host"
+    ],
+    "risk_notes": [
+      "Requires SHODAN_API_KEY and an account with host-lookup access.",
+      "Queries existing observations only; no scanning or submission operations.",
+      "Observations may be stale and do not prove current exposure. Reuse depends on account terms."
+    ],
+    "source_catalogs": [
+      "curated"
+    ],
+    "attribution": "Host observations via Shodan.",
+    "rate_limit_notes": [
+      "Account access and limits depend on the subscription; respect HTTP 429 and do not retry automatically."
+    ],
+    "freshness": "Latest stored host observation; last_update is returned.",
+    "commercial_use": "restricted",
+    "example_params": {
+      "lookup_host": {
+        "ip": "8.8.8.8"
       }
     }
   },

@@ -34,7 +34,7 @@
     "query_hints": ["stock", "ticker", "exchange", "currency", "forex", "filing", "earnings", "market"],
     "scope_notes": [
       "No-auth anchor candidates: Frankfurter (ECB reference rates), SEC EDGAR (requires a descriptive User-Agent).",
-      "Keyed follow-ons such as FRED and Alpha Vantage stay out until the keyed setup flow lands.",
+      "FRED series search is available with FRED_API_KEY; Alpha Vantage remains a future candidate.",
       "Not investment advice; entries returning prices need a commercial-use caution in risk_notes."
     ]
   },

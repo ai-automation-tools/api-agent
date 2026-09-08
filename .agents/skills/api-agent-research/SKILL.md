@@ -26,14 +26,18 @@ Use this skill to preserve the project architecture: a searchable API registry, 
 - Keep request construction inside adapter methods.
 - Do not expose arbitrary URL fetch as a default operation.
 - Include API-specific rate-limit, attribution, key, or reliability concerns in `risk_notes`.
+- Fill the catalog quality block on every new entry: `attribution`, `rate_limit_notes`, `freshness`, `commercial_use`, and one `example_params` set per allowlisted operation. `scripts/validate_apis.py` reports what is still missing.
 - Cache raw payloads through `make_envelope(..., raw_payload=payload)` unless the payload is sensitive.
 
 ## Planning Rules
 
 - Keep planner behavior deterministic and inspectable.
 - Prefer no-auth validated sources first.
+- Express research modes as profiles in `config/research_profiles.json`, not as new planner branches. A profile carries `max_sources`, `require_no_auth`, `prefer_statuses`, `avoid_statuses`, and `category_weights`.
+- Category weights only re-rank entries that already scored as relevant. Do not use them to force an off-topic source into a plan.
 - Treat keyed APIs as phase-4 work unless the user provides explicit setup instructions.
 - Return a plan before execution when the user asks for research.
+- For place-name weather execution, chain only through the allowlisted Nominatim `search_places` operation and Open-Meteo `forecast`; do not invent coordinates or call a generic geocoder.
 
 ## Validation Commands
 
@@ -46,4 +50,3 @@ python scripts\validate_apis.py
 python scripts\smoke_test_adapters.py --dry-run
 python -m api_agent.cli plan "population by country"
 ```
-
