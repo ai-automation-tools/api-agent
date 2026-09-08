@@ -53,10 +53,44 @@ def main() -> None:
         "profiles": sorted(profiles.profiles),
         "unknown_profile_categories": unknown_profile_categories,
         "missing_quality_fields": missing_quality_fields,
+        "category_coverage": category_coverage(catalog, taxonomy),
     }
     print(json.dumps(payload, indent=2))
     if missing_adapters or unknown_categories or unknown_tags or unknown_profile_categories:
         raise SystemExit(1)
+
+
+def category_coverage(catalog: Catalog, taxonomy: CategoryTaxonomy) -> dict:
+    """Advisory primary-category coverage, based on executable no-auth anchors.
+
+    Tags do not establish coverage: planner category hints use the primary category.
+    This is catalog coverage, not a guarantee of live availability or query relevance.
+    """
+    coverage = {}
+    for category_id in sorted(taxonomy.by_id):
+        entries = [entry for entry in catalog.entries if entry.category == category_id]
+        anchors = []
+        for entry in entries:
+            adapter = ADAPTERS.get(entry.id)
+            if (
+                entry.status == "validated"
+                and entry.auth == "none"
+                and adapter is not None
+                and set(entry.supported_operations).intersection(adapter.operations)
+            ):
+                anchors.append(entry.id)
+        coverage[category_id] = {
+            "catalog_apis": sorted(entry.id for entry in entries),
+            "validated_no_auth_adapters": sorted(anchors),
+        }
+    return {
+        "by_category": coverage,
+        "uncovered_categories": [
+            category_id
+            for category_id, details in coverage.items()
+            if not details["validated_no_auth_adapters"]
+        ],
+    }
 
 
 if __name__ == "__main__":

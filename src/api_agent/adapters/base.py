@@ -13,6 +13,15 @@ class MissingAPIKeyError(RuntimeError):
     """Raised when a keyed adapter's required environment variable is not set."""
 
 
+class KeyedAPIError(RuntimeError):
+    """Upstream failure without credential-bearing request or response details."""
+
+    def __init__(self, api_id: str, status_code: int | None = None) -> None:
+        self.status_code = status_code
+        detail = f"HTTP {status_code}" if status_code is not None else "request failed"
+        super().__init__(f"{api_id}: {detail}. Check API access and service availability.")
+
+
 class APIAdapter(ABC):
     api_id: ClassVar[str]
     base_url: ClassVar[str]
@@ -62,9 +71,26 @@ class APIAdapter(ABC):
         async with httpx.AsyncClient(timeout=self.timeout, follow_redirects=True) as client:
             response = await client.get(url, params=params, headers=headers)
             response.raise_for_status()
-            return response.json(), str(response.url)
+        return response.json(), str(response.url)
+
+    async def _get_keyed_json(
+        self, path: str, *, params: dict[str, Any], key_param: str, key: str
+    ) -> tuple[Any, str]:
+        """Keep query-string credentials out of envelopes and displayed exceptions."""
+        url = f"{self.base_url.rstrip('/')}/{path.lstrip('/')}"
+        public_url = str(httpx.URL(url, params=params))
+        try:
+            # Keyed endpoints must not forward credentials through redirects.
+            async with httpx.AsyncClient(timeout=self.timeout, follow_redirects=False) as client:
+                response = await client.get(url, params={**params, key_param: key})
+                response.raise_for_status()
+                payload = response.json()
+        except httpx.HTTPStatusError as exc:
+            raise KeyedAPIError(self.api_id, exc.response.status_code) from None
+        except (httpx.RequestError, ValueError):
+            raise KeyedAPIError(self.api_id) from None
+        return payload, public_url
 
     @abstractmethod
     async def run(self, operation: str, params: dict[str, Any]) -> ResultEnvelope:
         raise NotImplementedError
-

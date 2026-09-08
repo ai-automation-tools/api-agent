@@ -24,7 +24,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/status-MVP_Prototype-F59E0B?style=for-the-badge" alt="Status: MVP Prototype">
-  <img src="https://img.shields.io/badge/catalog-5_APIs-2ea44f?style=for-the-badge" alt="Catalog has 5 APIs">
+  <img src="https://img.shields.io/badge/catalog-12_APIs-2ea44f?style=for-the-badge" alt="Catalog has 12 APIs">
   <img src="https://img.shields.io/badge/tool_surface-5_MCP_tools-8B5CF6?style=for-the-badge" alt="Five MCP tools">
 </p>
 
@@ -92,7 +92,7 @@ See [**API Agent Commands**](Docs/development/commands.md) for the full command 
 | [**📚 Docs**](Docs/README.md) | User guide, development notes, command reference, roadmap, changelog, and repo-local skill rules. |
 | [**⚙️ Config**](config/api_registry.seed.json) | Curated API registry metadata, local overrides, category taxonomy, and research profiles. |
 | [**🐍 Source**](src/api_agent/) | Catalog search, planner logic, adapter execution, normalization, citations, CLI, and MCP server code. |
-| [**🔌 Adapters**](src/api_agent/adapters/) | Allowlisted API clients for Frankfurter, SEC EDGAR, NVD, CISA KEV, Open Library, REST Countries, Open-Meteo, World Bank, Nominatim, and Zippopotam.us. |
+| [**🔌 Adapters**](src/api_agent/adapters/) | Allowlisted API clients for Frankfurter, FRED, Shodan, SEC EDGAR, NVD, CISA KEV, Open Library, REST Countries, Open-Meteo, World Bank, Nominatim, and Zippopotam.us. |
 | [**🧪 Tests**](tests/) | Focused coverage for catalog loading, planner ranking, research profiles, the MCP tool contract, executor dispatch, result history, and mocked-HTTP adapter normalization. |
 | [**🛠️ Scripts**](scripts/) | Catalog refresh, registry validation, adapter smoke tests, and local skill installation helpers. |
 
@@ -122,8 +122,12 @@ See [**API Agent Commands**](Docs/development/commands.md) for the full command 
 | [**Nominatim**](https://nominatim.org/release-docs/latest/api/Overview/) | `limited` | `search_places` |
 | [**Zippopotam.us**](https://www.zippopotam.us/) | `limited` | `lookup_postal_code` |
 | [**REST Countries**](https://restcountries.com/docs/countries) | `requires_key` | `search_country` |
+| [**FRED**](https://fred.stlouisfed.org/docs/api/fred/series_search.html) | `requires_key` | `search_series` (metadata) |
+| [**Shodan**](https://developer.shodan.io/api) | `requires_key` | `lookup_host` (stored IP metadata) |
 
-REST Countries uses the hosted v5 API and needs `RESTCOUNTRIES_API_KEY`. Keep keys out of the repo; document variable names in `.env.example` only.
+REST Countries, FRED, and Shodan read `RESTCOUNTRIES_API_KEY`, `FRED_API_KEY`, and
+`SHODAN_API_KEY` from the process environment. See [**Keyed API setup**](Docs/development/commands.md#keyed-api-setup) for commands and account links. `.env` is not loaded automatically.
+The default, market, and security profiles remain no-auth; keyed sources require an explicit opt-in.
 
 ## Validation
 
@@ -134,7 +138,9 @@ python scripts\smoke_test_adapters.py --dry-run
 python -m ruff check .
 ```
 
-The dry-run smoke test checks adapter registration and default parameters without touching live APIs. Runtime result history is written under `data/result_history/`, the query log under `data/query_log/`, and raw payload cache files under `data/result_cache/`; all three are ignored by Git.
+The dry-run smoke test lists configured cases without touching live APIs. Registry
+validation checks adapter registration and reports categories without a validated
+no-auth adapter. Runtime result history is written under `data/result_history/`, the query log under `data/query_log/`, and raw payload cache files under `data/result_cache/`; all three are ignored by Git.
 
 ## Documentation
 
