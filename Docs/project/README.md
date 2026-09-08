@@ -23,7 +23,8 @@
 
 ## 🧭 How to Use This Section
 
-Use the roadmap to choose the next task. Use the changelog to understand why the repo looks the way it does before moving files, changing commands, or adding adapters.
+The named backlog through C08 is complete. The roadmap records the remaining
+verification conditions and broader adapter target. Use the changelog to understand why the repo looks the way it does before moving files, changing commands, or adding adapters.
 
 <p align="right">(<a href="#project-top">back to top</a>)</p>
 

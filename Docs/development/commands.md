@@ -158,6 +158,38 @@ cwd = "D:/AI_Agents/Projects/Mikes_AI_Lab/Agents/Specialized/API_Agent"
 
 Restart Codex after changing MCP config so the new tool server is loaded.
 
+## Keyed API setup
+
+Set `FRED_API_KEY` or `SHODAN_API_KEY` in the process environment before starting
+the CLI or MCP server. The app does not load `.env` automatically. Variable names
+and account links are in [**Environment example**](../../.env.example); a missing
+key raises `MissingAPIKeyError` with the setup link.
+
+| Source | Access | Operation |
+|:---|:---|:---|
+| [**FRED setup**](https://fred.stlouisfed.org/docs/api/api_key.html) | Register for a key and set `FRED_API_KEY`. | `search_series` returns metadata, not observation values. |
+| [**Shodan account**](https://account.shodan.io/) | Set `SHODAN_API_KEY`; your account must allow host lookups. | `lookup_host` queries stored IP metadata with `minify=true`. |
+
+With the relevant variable configured:
+
+```powershell
+python -m api_agent.cli run fred search_series --params '{"q":"federal funds rate","limit":3}'
+python -m api_agent.cli run shodan lookup_host --params '{"ip":"8.8.8.8"}'
+python -m api_agent.cli plan "fred interest rates" --profile market --no-require-no-auth
+```
+
+The default, market, and security profiles exclude keyed sources. Use
+`--no-require-no-auth` (MCP: `require_no_auth=false`) to include them in planning.
+Shodan host lookup needs an explicit IP; use `run` for it. General security prose
+does not supply a host target and plan execution skips that lookup.
+
+FRED accepts `q` and a `limit` from 1 to 1000, returning one page with a warning
+when more matches exist. Shodan returns an empty result on HTTP 404. Authentication,
+rate-limit, and server errors remain failures; neither adapter retries automatically.
+Keyed request URLs omit credentials from saved source links, and HTTP errors omit
+credential-bearing request details. Both sources remain `requires_key`; fixture tests
+do not establish live account access. Smoke tests skip them when their variables are unset.
+
 ## Validation
 
 ```powershell
@@ -166,6 +198,14 @@ python scripts\validate_apis.py
 python scripts\smoke_test_adapters.py --dry-run
 python scripts\smoke_test_adapters.py
 ```
+
+`validate_apis.py` includes an advisory `category_coverage` report. `by_category`
+lists each primary category's catalog APIs and `validated_no_auth_adapters`;
+`uncovered_categories` lists categories without such an anchor. An anchor must
+have a registered adapter and at least one implemented, allowlisted operation.
+Secondary tags do not count because planner category hints use primary categories.
+Coverage gaps do not fail validation and do not measure live API availability.
+A limited source can still be usable even when its category lacks a validated anchor.
 
 Run the first three before handing off any change. The fourth makes live calls, so
 save it for adapter work when network access and keys are available.

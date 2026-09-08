@@ -14,6 +14,66 @@
 
 ---
 
+## 2026-09-08 (keyed category tiers)
+
+### Added
+
+| Area | Change |
+|:---|:---|
+| [**FRED adapter**](../../src/api_agent/adapters/fred.py) | `search_series` returns a bounded page of series metadata using `FRED_API_KEY`. Includes normalization, empty-result and truncation warnings, and raw-payload caching. |
+| [**Shodan adapter**](../../src/api_agent/adapters/shodan.py) | `lookup_host` fetches compact existing IP observations using `SHODAN_API_KEY`. HTTP 404 returns an empty result. The adapter exposes no scan or submission operation. |
+| [**Keyed HTTP handling**](../../src/api_agent/adapters/base.py) | Query-string credentials are excluded from source URLs and displayed upstream errors. Redirects are disabled for keyed requests. |
+| [**Regression coverage**](../../tests/test_keyed_adapters.py) | Added fixtures and 26 tests for request shape, saved results, missing credentials, input validation, upstream failures, and planner opt-in. |
+
+### Changed
+
+| Area | Change |
+|:---|:---|
+| [**Catalog**](../../config/api_registry.seed.json) | Twelve entries now have adapters. FRED and Shodan carry quality metadata and remain `requires_key`; existing no-auth profiles still exclude them. |
+| [**Setup and commands**](../development/commands.md#keyed-api-setup) | Documented process environment setup, direct calls, planner opt-in, and conditional smoke cases. `.env` is not loaded automatically. |
+| [**Roadmap and docs**](ROADMAP.md) | Completed C08, reconciled the docs hub and project index, and recorded live-key verification, limited geography coverage, and the broader validated-adapter target as follow-up conditions. No named roadmap items remain. |
+
+### Verified
+
+`python -m pytest -q`: 164 passed. Ruff, registry validation, and smoke dry-run passed.
+`FRED_API_KEY` and `SHODAN_API_KEY` were unset in this session, so live keyed calls
+were not run. Catalog status remains `requires_key` until credentials are configured.
+
+---
+
+## 2026-09-08 (category coverage report)
+
+### Added
+
+| Area | Change |
+|:---|:---|
+| [**Category coverage**](../../scripts/validate_apis.py) | Registry validation now reports `category_coverage.by_category` with catalog APIs and validated no-auth adapters, plus `uncovered_categories`. Coverage requires a registered adapter with an implemented allowlisted operation. Uses primary categories, matching planner hints; gaps are advisory and do not change the exit status. Both geography adapters are marked limited, so `geo-places` appears as uncovered. |
+| [**Regression tests**](../../tests/test_category_coverage.py) | Covers empty categories, secondary tags, non-validated statuses, keyed sources, absent adapters, missing or mismatched operations, and advisory command output. |
+
+### Changed
+
+| Area | Change |
+|:---|:---|
+| [**Roadmap**](ROADMAP.md) | Completed C07; C08 is the next item. |
+
+---
+
+## 2026-09-07 (typed-summary review)
+
+### Decided
+
+| Question | Call |
+|:---|:---|
+| [**C06 - Typed research summaries**](../development/architecture.md#result-summary-policy) | Keep `ResultStore.summarize` source-faithful and retain `sample_records` as its only record-level summary shape. `title`, `metric`, `place`, and `date_range` do not have consistent semantics across the current book, CVE, market-rate, weather, geography, and indicator adapters. Add typed fields only when a reporting use case specifies their meaning, units, cardinality, and missing-data behavior for the participating sources. |
+
+### Changed
+
+| Area | Change |
+|:---|:---|
+| [**Roadmap**](ROADMAP.md) | Moved C06 from Later to Done; C07 is now the next actionable item. |
+
+---
+
 ## 2026-09-04 (catalog review queue, second-adapter batch, citations, keyed setup, query log)
 
 ### Added

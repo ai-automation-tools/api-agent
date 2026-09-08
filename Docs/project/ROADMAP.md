@@ -8,7 +8,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/status-active-F59E0B?style=for-the-badge" alt="Active roadmap">
-  <img src="https://img.shields.io/badge/phase-next_work-8B5CF6?style=for-the-badge" alt="Next work">
+  <img src="https://img.shields.io/badge/phase-backlog_complete-8B5CF6?style=for-the-badge" alt="Named backlog complete">
   <a href="../README.md"><img src="https://img.shields.io/badge/↩-docs_hub-6B7280?style=for-the-badge" alt="Docs hub"></a>
 </p>
 
@@ -18,26 +18,35 @@
 
 | Action | Outcome |
 |:---|:---|
-| No active Now items. | Continue with the first applicable item in Next. |
+| No active Now items. | C06-C08 are complete; no implementation task is in progress. |
 
 ## Next
 
 | Action | Outcome |
 |:---|:---|
-| No active Next items. | Every phase-1 anchor batch has landed. Pull the next item from Later. |
+| No active Next items. | The named backlog is complete. New expansion work needs a defined scope. |
 
 ## Later
 
 | Action | Outcome |
 |:---|:---|
-| [**C06 - Typed Research Summaries**](../../src/api_agent/result_store.py) | Revisit whether summaries should add optional typed fields such as `title`, `metric`, `place`, and `date_range`. |
-| [**C07 - Category Coverage Report**](../../scripts/validate_apis.py) | Report which categories have no validated no-auth adapter, so a category that exists in the taxonomy but is unreachable under the default profile is visible instead of silent. |
-| [**C08 - Keyed Category Tiers**](../../.env.example) | Add the keyed finance and threat-intelligence sources once C04 provides missing-key handling and setup notes. |
+| No active Later items. | All named roadmap items are complete; choose the next expansion when needed. |
+
+## Known follow-up conditions
+
+FRED and Shodan still need live verification with configured credentials. Both
+remain `requires_key`. The coverage report flags `geo-places` because Nominatim
+and Zippopotam.us are `limited`; a usable adapter does not necessarily qualify
+as a validated category anchor. The broader target of 15 validated adapters
+remains ahead of the current seven.
 
 ## Done
 
 | Action | Outcome |
 |:---|:---|
+| [**C08 - Keyed Category Tiers**](../development/commands.md#keyed-api-setup) | Added FRED series metadata search and passive Shodan host lookup with catalog quality fields, shared missing-key handling, credential-free source URLs and errors, fixture tests, and conditional smoke cases. Both remain requires_key; live verification needs configured credentials. |
+| [**C07 - Category Coverage Report**](../../scripts/validate_apis.py) | Added advisory per-category catalog and validated no-auth adapter lists, plus uncovered categories. Requires an implemented allowlisted operation; secondary tags do not mask primary-category gaps. The current `geo-places` adapters are both limited, so that category is reported. |
+| [**C06 - Typed Research Summaries**](../development/architecture.md#result-summary-policy) | Reviewed the current normalized shapes and kept summaries source-faithful: `sample_records` remains the contract. The same typed fields would mean different things across books, CVEs, rates, forecasts, and indicators, so they will be added only for a defined cross-source reporting use case with explicit semantics and missing-data rules. |
 | [**C05 - Persistent Query Log**](../../src/api_agent/query_log.py) | Added `QueryLog`, writing one row per `run_research_plan` invocation (query, profile, APIs actually executed, result IDs, timestamp) to `data/query_log/index.json`, separate from `ResultStore`'s envelope history and the raw payload cache. Wired into `Executor` (covering both the `research` CLI command and the MCP tool) and exposed as a new `queries` CLI command. |
 | [**C04 - Keyed API Setup Flow**](../../.env.example) | Added `APIAdapter.require_env` so every keyed adapter fails with the same clear `MissingAPIKeyError` shape (adapter, variable, setup hint), moved REST Countries onto it, and rewrote `.env.example` with a per-variable setup note (what it unlocks, whether it's free, where to request it) for REST Countries plus the FRED, NASA, AirNow, GeoNames, Adzuna, and Shodan keys reserved for C08. |
 | [**C03 - Citation Pack Export**](../../src/api_agent/citations.py) | Added `build_citation_pack`/`render_citation_pack_markdown` to `citations.py`, a `ResultStore.citation_pack` method that enriches sources with catalog attribution and commercial-use terms, and a `citations` CLI command exporting the pack as JSON (default) or Markdown, to stdout or a file. Kept off the MCP tool surface to stay within the five documented tools. |
