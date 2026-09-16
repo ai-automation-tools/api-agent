@@ -117,16 +117,76 @@ def test_place_weather_chain_does_not_re_geocode_through_a_sibling_source(
         "/v1/forecast",
     ]
 
+def test_place_lookup_sources_get_the_place_name_not_the_whole_question(
+    mock_http: MockHTTP, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Every place-lookup source is stripped, not just the one the chain uses.
+
+    These adapters match an exact place name, so the raw question finds nothing. Before
+    this, only the weather chain stripped, so a direct geocoding question returned empty.
+    """
+    geocoding_payload = load_fixture("openmeteogeo_search_places.json")
+    nominatim_payload = load_fixture("nominatim_search.json")
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        path = urlparse(str(request.url)).path
+        if path == "/v1/search":
+            return httpx.Response(200, json=geocoding_payload)
+        if path == "/search":
+            return httpx.Response(200, json=nominatim_payload)
+        return httpx.Response(404, json={"error": f"unexpected path: {path}"})
+
+    mock_http.serve_with(handler)
+    executor = make_temp_executor(tmp_path, monkeypatch)
+    run_sync(executor.run_research_plan("geocode Seattle"))
+
+    assert len(mock_http.requests) >= 2, "precondition: the plan selects both geocoders"
+    for request in mock_http.requests:
+        params = query_params(request)
+        assert params.get("name", params.get("q")) == ["Seattle"]
+
+
+def test_non_place_sources_still_receive_the_full_query(
+    mock_http: MockHTTP, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Stripping is scoped to place lookup; a search API wants the whole question."""
+    mock_http.serve_with(
+        lambda request: httpx.Response(200, json=load_fixture("openlibrary_search.json"))
+    )
+
+    executor = make_temp_executor(tmp_path, monkeypatch)
+    run_sync(executor.run_research_plan("books by isaac asimov"))
+
+    assert query_params(mock_http.requests[0])["q"] == ["books by isaac asimov"]
+
+
+def test_a_place_query_that_is_entirely_filler_falls_back_to_the_raw_query(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Stripping must never hand an adapter an empty search term."""
+    executor = make_temp_executor(tmp_path, monkeypatch)
+
+    assert executor._as_place_query({"q": "weather forecast"}, "weather forecast") == {
+        "q": "weather forecast"
+    }
+
+
+def test_stripping_leaves_multi_word_place_names_intact(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Conjunctions that sit inside real place names are deliberately not stopwords."""
+    executor = make_temp_executor(tmp_path, monkeypatch)
+
+    assert executor._as_place_query({"q": "x"}, "where is Isle of Man") == {"q": "Isle of Man"}
+    assert executor._as_place_query({"q": "x"}, "coordinates for Sao Tome and Principe") == {
+        "q": "Sao Tome and Principe"
+    }
+
 
 def test_non_weather_queries_still_reach_place_lookup_sources(
     mock_http: MockHTTP, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Suppression is scoped to the chain: a plain geocoding question still runs normally.
-
-    This pins the suppression boundary, not good geocoding. Only the weather path strips
-    filler words, so a direct question reaches the gazetteer as the raw string and finds
-    nothing. That gap predates the chain rework and is tracked on the roadmap.
-    """
+    """Suppression is scoped to the chain: a plain geocoding question still runs normally."""
     geocoding_payload = load_fixture("openmeteogeo_search_places.json")
     nominatim_payload = load_fixture("nominatim_search.json")
 
@@ -150,5 +210,4 @@ def test_non_weather_queries_still_reach_place_lookup_sources(
     geocoding_request = next(
         request for request in mock_http.requests if urlparse(str(request.url)).path == "/v1/search"
     )
-    # Current behavior, and a known wart: live, this raw string matches no place.
-    assert query_params(geocoding_request)["name"] == ["coordinates for Seattle"]
+    assert query_params(geocoding_request)["name"] == ["Seattle"]

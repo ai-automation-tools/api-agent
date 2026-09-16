@@ -14,6 +14,39 @@
 
 ---
 
+## 2026-09-16 (place-name extraction)
+
+### Fixed
+
+| Area | Change |
+|:---|:---|
+| [**Direct geocoding questions**](../../src/api_agent/executor.py) | `coordinates for Seattle` reached the gazetteer as that raw string and returned nothing, because only the weather chain stripped filler words. Place-lookup sources now receive the extracted place name wherever they are called from, so a direct question resolves through both geocoders. |
+
+### Changed
+
+| Area | Change |
+|:---|:---|
+| [**Stopword set**](../../src/api_agent/executor.py) | `WEATHER_STOPWORDS` is now `PLACE_QUERY_STOPWORDS`, extended with geocoding filler. Generalizing the chain's existing helper rather than adding a second stripping mechanism, so both callers share one path. Conjunctions that commonly sit inside place names are deliberately absent, so `Isle of Man` and `Sao Tome and Principe` survive stripping. The ceiling is recorded in the source: this is a stopword list, not parsing, and `The Hague` still strips to `Hague`. |
+| [**CI triggers and actions**](../../.github/workflows/ci.yml) | Dropped `mike_desktop` from the `push` trigger, since work reaches `main` through a pull request and each commit was running the workflow twice for the same result. Bumped `actions/checkout` to v5 and `actions/setup-python` to v6, clearing the Node 20 deprecation warning. |
+
+### Known
+
+Planner ranking uses substring matching: `_rank_candidates` scores `text.count(term)`.
+For `where is Isle of Man` the only scoring term is `is`, which matches 11 of 13 catalog
+entries (`c-is-akev`), while `where` and `man` match nothing, so the query's content does
+not affect the result. `is` is also missing from the planner's `STOPWORDS`. Found while
+testing this change, unchanged by it, and tracked on the roadmap: a fix shifts every
+ranking in the repo.
+
+### Verified
+
+`python -m pytest -q`: 177 passed. `ruff check .`: clean. Live, `coordinates for Seattle`
+now returns records from both geocoders where it previously returned none; `weather in
+Seattle` still makes exactly two calls; `books by isaac asimov` still reaches Open Library
+with the full query untouched.
+
+---
+
 ## 2026-09-16 (place-to-weather chain)
 
 ### Fixed
