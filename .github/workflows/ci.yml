@@ -1,8 +1,10 @@
 name: CI
 
 on:
+  # Work reaches main through a pull request, so listing the work branch here too
+  # would run every commit twice for the same result.
   push:
-    branches: [main, mike_desktop]
+    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -17,9 +19,9 @@ jobs:
         python-version: ["3.11", "3.13"]
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip

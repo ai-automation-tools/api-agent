@@ -73,7 +73,7 @@ python -m api_agent.cli research "weather forecast in Seattle tomorrow" --max-so
 python -m api_agent.cli research "gdp growth by country" --profile market
 ```
 
-For place-name weather questions, plan execution geocodes the place through Open-Meteo Geocoding and then uses the first returned coordinates for the Open-Meteo forecast call. Other place-lookup sources in the same plan are skipped for that query: they would be handed the whole question as a place name.
+For place-name weather questions, plan execution geocodes the place through Open-Meteo Geocoding and then uses the first returned coordinates for the Open-Meteo forecast call. Other place-lookup sources in the same plan are skipped for that query, since the chain has already resolved the place. Outside the chain, place-lookup sources receive the place name extracted from the question rather than the whole question, because they match an exact name instead of searching free text.
 
 ## Adapter Execution
 

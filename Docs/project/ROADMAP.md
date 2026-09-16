@@ -18,14 +18,14 @@
 
 | Action | Outcome |
 |:---|:---|
-| No active Now items. | C09-C11 are complete; no implementation task is in progress. |
+| No active Now items. | C09-C13 are complete; no implementation task is in progress. |
 
 ## Next
 
 | Action | Outcome |
 |:---|:---|
 | **Live-verify the keyed adapters** | FRED and Shodan have never run against real credentials. A free FRED key closes half of it; Shodan needs an account whose plan allows host lookups. Blocked on credentials, not code. |
-| **Extract place names outside the weather path** | A direct question like "coordinates for Seattle" reaches the gazetteer as that raw string and finds nothing. Only the weather chain strips filler words, via a stopword list built for weather. Any adapter whose required parameter is an exact name, not a search term, has this problem. |
+| **Match planner terms on word boundaries** | `_rank_candidates` scores `text.count(term)`, which is substring matching. For "where is Isle of Man" the only term that scores is `is`, which hits 11 of 13 entries (`c-is-akev`), while `where` and `man` score zero: the query's actual content does not affect ranking. `is` is also absent from the planner's `STOPWORDS`. Fixing it shifts every ranking in the repo, so it needs its own change and a pass over the planner tests. |
 
 ## Later
 
@@ -50,6 +50,8 @@ than in a pull request.
 
 | Action | Outcome |
 |:---|:---|
+| [**C12 - Place Names Outside the Weather Path**](../../src/api_agent/executor.py) | Generalized the chain's existing stopword stripping instead of adding a second mechanism: `WEATHER_STOPWORDS` became `PLACE_QUERY_STOPWORDS` with geocoding filler added, and every place-lookup source now receives the extracted place name rather than the whole question. `coordinates for Seattle` returned nothing before and now resolves through both geocoders. Conjunctions that sit inside real place names are deliberately excluded, so `Isle of Man` survives; the empty-result fallback is kept and tested. |
+| [**C13 - CI Trigger and Action Versions**](../../.github/workflows/ci.yml) | Dropped `mike_desktop` from the `push` trigger, since work reaches `main` through a pull request and every commit was running twice for the same result, and bumped `actions/checkout` to v5 and `actions/setup-python` to v6 to clear the Node 20 deprecation warning. |
 | [**C11 - Chain Through the Geo Anchor**](../../src/api_agent/executor.py) | Pointed `PLACE_LOOKUP_API` at Open-Meteo Geocoding and moved the coordinate field names beside it, since Nominatim returns `lat`/`lon` and the anchor returns `latitude`/`longitude`. Fixed the regression C09 introduced: a plan wide enough to select a second geocoder handed it the whole question as a place name, spending a call to return nothing. Sibling place-lookup sources are now suppressed up front when the chain runs, which is order-independent. The original chain test passed `max_sources=1`, which hid it; two regression tests now cover the wide plan and the suppression boundary. |
 | [**C10 - Continuous Integration**](../../.github/workflows/ci.yml) | Added a GitHub Actions workflow running lint, tests, registry validation, and smoke-case discovery on Python 3.11 and 3.13 for pushes to `main` and `mike_desktop` and for pull requests into `main`. Network-free by design: the live smoke suite stays manual so CI never depends on a third-party API being up. Verified the four steps in a clean checkout with a fresh venv, and confirmed the validation step exits non-zero on a broken catalog rather than passing silently. Fixed three pre-existing `ruff` findings (one `ISC004`, two `C408`) that newer rule defaults surface and that would have failed the first run. |
 | [**C09 - Geography Anchor Adapter**](../../src/api_agent/adapters/openmeteogeo.py) | Landed Open-Meteo Geocoding as the no-auth `geo-places` anchor with a `search_places` operation, fixture tests, a live smoke case, and the quality block filled. Closes the last uncovered category. The catalog description deliberately omits the returned `country` and `population` fields: the planner scores raw substring hits over `searchable_text`, and enumerating them ranked a gazetteer into "population by country". |
