@@ -1,9 +1,24 @@
 from __future__ import annotations
 
+import re
+from collections import Counter
+
 from api_agent.catalog import Catalog, CategoryTaxonomy, ProfileRegistry
 from api_agent.models import APIEntry, ResearchPlan, ResearchProfile
 
 STOPWORDS = {"a", "an", "and", "by", "for", "from", "in", "of", "on", "the", "to", "with"}
+
+_WORD = re.compile(r"[a-z0-9]+")
+
+
+def tokenize(text: str) -> list[str]:
+    """Split text into lowercase word tokens for whole-word scoring.
+
+    Splitting on every non-alphanumeric run is what keeps recall: it breaks the
+    catalog's own compounds apart, so `geo-places` and `search_places` both yield
+    `places` and a query for that word still reaches them.
+    """
+    return _WORD.findall(text.lower())
 
 
 class Planner:
@@ -63,9 +78,7 @@ class Planner:
     def _rank_candidates(
         self, query: str, settings: ResearchProfile, *, require_no_auth: bool
     ) -> list[APIEntry]:
-        query_terms = {
-            term for term in query.lower().replace("/", " ").split() if term and term not in STOPWORDS
-        }
+        query_terms = {term for term in tokenize(query) if term not in STOPWORDS}
         scored: list[tuple[int, APIEntry]] = []
 
         for entry in self.catalog.entries:
@@ -74,8 +87,11 @@ class Planner:
             if require_no_auth and entry.auth != "none":
                 continue
 
-            text = entry.searchable_text
-            relevance_score = sum(text.count(term) for term in query_terms)
+            # Whole-word counts, not substring counts. `text.count("is")` matched 11 of
+            # 13 entries through "cisakev" and the like, so a question containing "is"
+            # scored everything and its real terms decided nothing.
+            word_counts = Counter(tokenize(entry.searchable_text))
+            relevance_score = sum(word_counts[term] for term in query_terms)
             relevance_score += self._category_score(entry, query_terms)
             if relevance_score <= 0:
                 continue

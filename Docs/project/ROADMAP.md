@@ -18,14 +18,14 @@
 
 | Action | Outcome |
 |:---|:---|
-| No active Now items. | C09-C13 are complete; no implementation task is in progress. |
+| No active Now items. | C09-C15 are complete; no implementation task is in progress. |
 
 ## Next
 
 | Action | Outcome |
 |:---|:---|
 | **Live-verify the keyed adapters** | FRED and Shodan have never run against real credentials. A free FRED key closes half of it; Shodan needs an account whose plan allows host lookups. Blocked on credentials, not code. |
-| **Match planner terms on word boundaries** | `_rank_candidates` scores `text.count(term)`, which is substring matching. For "where is Isle of Man" the only term that scores is `is`, which hits 11 of 13 entries (`c-is-akev`), while `where` and `man` score zero: the query's actual content does not affect ranking. `is` is also absent from the planner's `STOPWORDS`. Fixing it shifts every ranking in the repo, so it needs its own change and a pass over the planner tests. |
+| **Improve catalog text for common verbs** | Whole-word scoring left a smaller version of the same problem: `lookup` appears in nine of thirteen entries, so "company cik lookup" still trails two unrelated sources behind the right one. This is catalog wording, not scoring: the fix is tightening `description` and `research_use_cases`, the way C09 did for `country` and `population`. |
 
 ## Later
 
@@ -50,6 +50,8 @@ than in a pull request.
 
 | Action | Outcome |
 |:---|:---|
+| [**C14 - Whole-Word Planner Scoring**](../../src/api_agent/planner.py) | `_rank_candidates` scored `text.count(term)`, so `is` matched 11 of 13 entries through `c-is-akev` and a question's real terms decided nothing. Scoring now counts whole-word tokens; `is` and `what` match zero entries. Tokenizing on every non-alphanumeric run preserves recall, so `geo-places` and `search_places` still answer to "places" and `CVE-2024-3094` splits into searchable tokens instead of matching nothing. Measured across 32 queries before and after: 8 rankings changed, all of them improvements, including "what is the population of canada" moving from a vulnerability database to World Bank. The planned `STOPWORDS` expansion turned out to be unnecessary and was not added. |
+| [**C15 - Spoken-Question Filler**](../../src/api_agent/executor.py) | Extended `PLACE_QUERY_STOPWORDS` with auxiliaries and pronouns after "is it going to rain in Seattle" stripped to "it going to Seattle" and matched no place. Words that commonly sit inside real place names stay out, so `Isle of Man` and `Sao Tome and Principe` are unaffected. |
 | [**C12 - Place Names Outside the Weather Path**](../../src/api_agent/executor.py) | Generalized the chain's existing stopword stripping instead of adding a second mechanism: `WEATHER_STOPWORDS` became `PLACE_QUERY_STOPWORDS` with geocoding filler added, and every place-lookup source now receives the extracted place name rather than the whole question. `coordinates for Seattle` returned nothing before and now resolves through both geocoders. Conjunctions that sit inside real place names are deliberately excluded, so `Isle of Man` survives; the empty-result fallback is kept and tested. |
 | [**C13 - CI Trigger and Action Versions**](../../.github/workflows/ci.yml) | Dropped `mike_desktop` from the `push` trigger, since work reaches `main` through a pull request and every commit was running twice for the same result, and bumped `actions/checkout` to v5 and `actions/setup-python` to v6 to clear the Node 20 deprecation warning. |
 | [**C11 - Chain Through the Geo Anchor**](../../src/api_agent/executor.py) | Pointed `PLACE_LOOKUP_API` at Open-Meteo Geocoding and moved the coordinate field names beside it, since Nominatim returns `lat`/`lon` and the anchor returns `latitude`/`longitude`. Fixed the regression C09 introduced: a plan wide enough to select a second geocoder handed it the whole question as a place name, spending a call to return nothing. Sibling place-lookup sources are now suppressed up front when the chain runs, which is order-independent. The original chain test passed `max_sources=1`, which hid it; two regression tests now cover the wide plan and the suppression boundary. |
