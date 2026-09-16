@@ -22,7 +22,7 @@ API Agent helps you answer research questions with public APIs while keeping exe
 |:---|:---|
 | [**Catalog search**](../development/commands.md#catalog) | Find candidate APIs by topic, category, or auth mode before calling anything. |
 | [**Research planning**](../development/commands.md#planning) | See which sources the planner would use for a question, under the default profile or a named research mode. |
-| [**Research plan execution**](../development/commands.md#research-plan-execution) | Run a planned flow. Place-name weather questions geocode through Nominatim before Open-Meteo is called. |
+| [**Research plan execution**](../development/commands.md#research-plan-execution) | Run a planned flow. Place-name weather questions geocode through Open-Meteo Geocoding before Open-Meteo is called. |
 | [**Adapter execution**](../development/commands.md#adapter-execution) | Run a named operation such as `openlibrary.search_books` or `worldbank.get_indicator_values`. |
 | [**Result history**](../development/commands.md#adapter-execution) | List recent result IDs and summarize saved envelopes later. |
 | [**Citation export**](../development/commands.md#citation-export) | Export a JSON or Markdown citation pack for saved results, ready to drop into a research report. |
@@ -107,9 +107,10 @@ python -m api_agent.cli citations worldbank_<result_hash> --format markdown --ou
 | [**NVD CVE**](https://nvd.nist.gov/developers/vulnerabilities) | Published vulnerability lookup through `search_cves`, by CVE ID or keyword, with CVSS scores. Passive lookup only. |
 | [**CISA KEV**](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | Known-exploited-vulnerability lookup through `search_known_exploited`, by CVE ID, vendor, product, or name keyword. Passive lookup only. |
 | [**Open Library**](https://openlibrary.org/developers/api) | Book and author searches through `search_books`. |
-| [**Open-Meteo**](https://open-meteo.com/en/docs) | Weather forecasts by latitude and longitude. Research plan execution can feed it coordinates from Nominatim. |
+| [**Open-Meteo**](https://open-meteo.com/en/docs) | Weather forecasts by latitude and longitude. Research plan execution feeds it coordinates from Open-Meteo Geocoding, so a place-name weather question works without supplying coordinates. |
+| [**Open-Meteo Geocoding**](https://open-meteo.com/en/docs/geocoding-api) | Place name to coordinates, region, and timezone through `search_places`. The default source for place lookup and weather-plan chaining. |
 | [**World Bank**](https://datahelpdesk.worldbank.org/knowledgebase/topics/125589-developer-information) | Indicator discovery and country-level indicator values for economic and development data. |
-| [**Nominatim**](https://nominatim.org/release-docs/latest/api/Overview/) | Place lookup and geocoding for direct use and weather-plan chaining. Respect its public-use limits. |
+| [**Nominatim**](https://nominatim.org/release-docs/latest/api/Overview/) | OpenStreetMap place lookup, including street-level detail the gazetteer does not carry. Respect its public-use limits: one request per second and a descriptive User-Agent. |
 | [**Zippopotam.us**](https://www.zippopotam.us/) | Postal/ZIP code to place name, region, and coordinates through `lookup_postal_code`. |
 | [**REST Countries**](https://restcountries.com/docs/countries) | Country profile lookup when `RESTCOUNTRIES_API_KEY` is set. |
 
