@@ -14,6 +14,56 @@
 
 ---
 
+## 2026-09-16 (planner scoring)
+
+### Fixed
+
+| Area | Change |
+|:---|:---|
+| [**Query content reaching the ranking**](../../src/api_agent/planner.py) | `_rank_candidates` scored `text.count(term)`, which is substring matching. For `where is Isle of Man` the only term that scored was `is`, matching 11 of 13 entries through `cisakev` and the like, while `where` and `man` matched nothing. Scoring now counts whole-word tokens, and `is` and `what` match zero entries. |
+| [**Spoken-question filler**](../../src/api_agent/executor.py) | `is it going to rain in Seattle` stripped to `it going to Seattle` and matched no place, because `PLACE_QUERY_STOPWORDS` held prepositions but not auxiliaries or pronouns. Added them. Words that commonly sit inside real place names stay out, so `Isle of Man` and `Sao Tome and Principe` are unchanged. |
+
+### Changed
+
+| Area | Change |
+|:---|:---|
+| [**Tokenization**](../../src/api_agent/planner.py) | Both the query and each entry's searchable text split on every non-alphanumeric run. This is what keeps recall under whole-word scoring: `geo-places` and `search_places` still answer to "places", and `CVE-2024-3094` splits into tokens instead of being one term that matched nothing. |
+
+### Measured
+
+Rankings were captured for 32 representative queries before and after the scoring
+change. Eight changed, all of them improvements:
+
+| Query | Before | After |
+|:---|:---|:---|
+| `what is the population of canada` | `cisakev, frankfurter, nvd` | `worldbank` |
+| `is it going to rain` | `cisakev, nvd, openmeteo` | `openmeteo` |
+| `CVE-2024-3094` | none | `nvd, cisakev` |
+| `apple sec filings` | `secedgar, cisakev, nvd` | `secedgar` |
+| `where is Isle of Man` | `cisakev, frankfurter, nvd` | none |
+
+The empty plan for the last one is the honest answer: no catalog entry describes the
+Isle of Man, and an empty plan beats ranking the catalog by an accident of spelling.
+A `STOPWORDS` expansion was planned alongside this and turned out to be unnecessary
+once scoring counted words, so it was not added.
+
+### Known
+
+Whole-word scoring leaves a smaller version of the same problem, in catalog wording
+rather than in scoring: `lookup` appears in nine of thirteen entries, so
+`company cik lookup` still trails two unrelated sources behind the right one. Tracked
+on the roadmap as catalog text to tighten.
+
+### Verified
+
+`python -m pytest -q`: 183 passed, including five new planner tests pinning the
+substring trap, content-word ranking, the empty plan for filler-only queries, compound
+recall, and identifier splitting. `ruff check .`: clean. Live, `what is the population
+of canada` returns World Bank records and `is it going to rain in Seattle` geocodes and
+forecasts in two calls; both previously returned nothing useful.
+
+---
+
 ## 2026-09-16 (place-name extraction)
 
 ### Fixed
