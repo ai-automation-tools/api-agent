@@ -92,7 +92,7 @@ See [**API Agent Commands**](Docs/development/commands.md) for the full command 
 | [**📚 Docs**](Docs/README.md) | User guide, development notes, command reference, roadmap, changelog, and repo-local skill rules. |
 | [**⚙️ Config**](config/api_registry.seed.json) | Curated API registry metadata, local overrides, category taxonomy, and research profiles. |
 | [**🐍 Source**](src/api_agent/) | Catalog search, planner logic, adapter execution, normalization, citations, CLI, and MCP server code. |
-| [**🔌 Adapters**](src/api_agent/adapters/) | Allowlisted API clients for Frankfurter, FRED, Shodan, SEC EDGAR, NVD, CISA KEV, Open Library, REST Countries, Open-Meteo, World Bank, Nominatim, and Zippopotam.us. |
+| [**🔌 Adapters**](src/api_agent/adapters/) | Allowlisted API clients for Frankfurter, FRED, Shodan, SEC EDGAR, NVD, CISA KEV, Open Library, REST Countries, Open-Meteo, Open-Meteo Geocoding, World Bank, Nominatim, and Zippopotam.us. |
 | [**🧪 Tests**](tests/) | Focused coverage for catalog loading, planner ranking, research profiles, the MCP tool contract, executor dispatch, result history, and mocked-HTTP adapter normalization. |
 | [**🛠️ Scripts**](scripts/) | Catalog refresh, registry validation, adapter smoke tests, and local skill installation helpers. |
 
@@ -118,6 +118,7 @@ See [**API Agent Commands**](Docs/development/commands.md) for the full command 
 | [**CISA KEV**](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | `validated` | `search_known_exploited` |
 | [**Open Library**](https://openlibrary.org/developers/api) | `validated` | `search_books` |
 | [**Open-Meteo**](https://open-meteo.com/en/docs) | `validated` | `forecast`; chained from Nominatim during place-name weather research |
+| [**Open-Meteo Geocoding**](https://open-meteo.com/en/docs/geocoding-api) | `validated` | `search_places` |
 | [**World Bank**](https://datahelpdesk.worldbank.org/knowledgebase/topics/125589-developer-information) | `validated` | `search_indicators`, `get_indicator_values` |
 | [**Nominatim**](https://nominatim.org/release-docs/latest/api/Overview/) | `limited` | `search_places` |
 | [**Zippopotam.us**](https://www.zippopotam.us/) | `limited` | `lookup_postal_code` |

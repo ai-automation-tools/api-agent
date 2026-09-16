@@ -266,6 +266,45 @@
     }
   },
   {
+    "id": "openmeteogeo",
+    "name": "Open-Meteo Geocoding",
+    "category": "geo-places",
+    "description": "Place-name search returning coordinates, administrative regions, and timezone for geocoding lookups.",
+    "docs_url": "https://open-meteo.com/en/docs/geocoding-api",
+    "auth": "none",
+    "base_url": "https://geocoding-api.open-meteo.com",
+    "status": "validated",
+    "tags": [],
+    "research_use_cases": [
+      "place name to coordinates",
+      "geocoding for weather lookups",
+      "disambiguating similar city names"
+    ],
+    "supported_operations": [
+      "search_places"
+    ],
+    "risk_notes": [
+      "Gazetteer coverage is populated places and administrative areas; street addresses and points of interest are out of scope.",
+      "A name with no match returns HTTP 200 with the 'results' key absent, so an empty result is normal rather than an error."
+    ],
+    "source_catalogs": [
+      "curated"
+    ],
+    "attribution": "Geocoding data from the GeoNames gazetteer (CC BY 4.0), served by Open-Meteo.",
+    "rate_limit_notes": [
+      "Free non-commercial tier is capped at roughly 10,000 requests per day; no API key or User-Agent is required.",
+      "Commercial use requires an Open-Meteo API subscription."
+    ],
+    "freshness": "Tracks GeoNames gazetteer releases; place data changes slowly.",
+    "commercial_use": "restricted",
+    "example_params": {
+      "search_places": {
+        "q": "Seattle",
+        "limit": 2
+      }
+    }
+  },
+  {
     "id": "restcountries",
     "name": "REST Countries",
     "category": "economics-development",

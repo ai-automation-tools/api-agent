@@ -14,11 +14,15 @@ validate_apis = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(validate_apis)
 
 
-def test_current_catalog_reports_limited_geo_coverage():
+def test_current_catalog_covers_every_category():
     report = validate_apis.category_coverage(Catalog.load(), CategoryTaxonomy.load())
-    assert report["uncovered_categories"] == ["geo-places"]
+    assert report["uncovered_categories"] == []
     assert report["by_category"]["books-media"]["validated_no_auth_adapters"] == [
         "openlibrary"
+    ]
+    # Nominatim and Zippopotam stay "limited"; Open-Meteo geocoding is the geo anchor.
+    assert report["by_category"]["geo-places"]["validated_no_auth_adapters"] == [
+        "openmeteogeo"
     ]
 
 
@@ -62,5 +66,5 @@ def test_validation_prints_coverage_and_gaps_are_advisory(monkeypatch, capsys):
     monkeypatch.setattr(validate_apis.CategoryTaxonomy, "load", lambda: taxonomy)
     validate_apis.main()
     payload = json.loads(capsys.readouterr().out)
-    assert payload["category_coverage"]["uncovered_categories"] == ["empty-domain", "geo-places"]
+    assert payload["category_coverage"]["uncovered_categories"] == ["empty-domain"]
     assert payload["missing_adapters"] == []
