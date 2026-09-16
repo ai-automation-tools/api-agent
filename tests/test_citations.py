@@ -11,31 +11,31 @@ from api_agent.models import APIEntry, ResultEnvelope
 
 
 def make_entry(**overrides) -> APIEntry:
-    defaults = dict(
-        id="example",
-        name="Example API",
-        category="books-media",
-        description="Example entry.",
-        docs_url="https://example.com/docs",
-        auth="none",
-        base_url="https://example.com",
-        status="validated",
-        attribution="Data from Example API.",
-        commercial_use="allowed",
-    )
+    defaults = {
+        "id": "example",
+        "name": "Example API",
+        "category": "books-media",
+        "description": "Example entry.",
+        "docs_url": "https://example.com/docs",
+        "auth": "none",
+        "base_url": "https://example.com",
+        "status": "validated",
+        "attribution": "Data from Example API.",
+        "commercial_use": "allowed",
+    }
     defaults.update(overrides)
     return APIEntry(**defaults)
 
 
 def make_envelope(**overrides) -> ResultEnvelope:
-    defaults = dict(
-        source_api="example",
-        source_url="https://example.com/data",
-        retrieved_at=datetime(2026, 8, 18, tzinfo=UTC),
-        query={"q": "population"},
-        records=[{"name": "record 1"}, {"name": "record 2"}],
-        warnings=[],
-    )
+    defaults = {
+        "source_api": "example",
+        "source_url": "https://example.com/data",
+        "retrieved_at": datetime(2026, 8, 18, tzinfo=UTC),
+        "query": {"q": "population"},
+        "records": [{"name": "record 1"}, {"name": "record 2"}],
+        "warnings": [],
+    }
     defaults.update(overrides)
     return ResultEnvelope(**defaults)
 

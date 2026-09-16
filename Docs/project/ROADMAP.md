@@ -8,7 +8,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/status-active-F59E0B?style=for-the-badge" alt="Active roadmap">
-  <img src="https://img.shields.io/badge/phase-backlog_complete-8B5CF6?style=for-the-badge" alt="Named backlog complete">
+  <img src="https://img.shields.io/badge/phase-verification-8B5CF6?style=for-the-badge" alt="Verification phase">
   <a href="../README.md"><img src="https://img.shields.io/badge/↩-docs_hub-6B7280?style=for-the-badge" alt="Docs hub"></a>
 </p>
 
@@ -18,32 +18,40 @@
 
 | Action | Outcome |
 |:---|:---|
-| No active Now items. | C06-C08 are complete; no implementation task is in progress. |
+| No active Now items. | C09-C10 are complete; no implementation task is in progress. |
 
 ## Next
 
 | Action | Outcome |
 |:---|:---|
-| No active Next items. | The named backlog is complete. New expansion work needs a defined scope. |
+| **Live-verify the keyed adapters** | FRED and Shodan have never run against real credentials. A free FRED key closes half of it; Shodan needs an account whose plan allows host lookups. Blocked on credentials, not code. |
+| **Point the place-to-weather chain at the geo anchor** | `PLACE_LOOKUP_API` in `executor.py` still names Nominatim, which is `limited` with a mandatory User-Agent and a 1 req/s cap. Open-Meteo Geocoding is the validated anchor, but its record shape differs, so the chain and its regression test both change. |
 
 ## Later
 
 | Action | Outcome |
 |:---|:---|
-| No active Later items. | All named roadmap items are complete; choose the next expansion when needed. |
+| **Reach 15 validated adapters** | Eight validated no-auth adapters exist against a phase-1 target of 15. Depth inside existing categories, not new categories, is what is missing. |
+| **Measure test coverage** | 171 tests pass but cover an unknown share of the package. `pytest-cov` is not installed, so there is no number to act on. |
+| **Exercise the MCP server against a real client** | `test_mcp_contract.py` records against a stub FastMCP. Nothing proves a real client can start `api_agent.server` and call the five tools; only the manual A02 check has. |
 
 ## Known follow-up conditions
 
 FRED and Shodan still need live verification with configured credentials. Both
-remain `requires_key`. The coverage report flags `geo-places` because Nominatim
-and Zippopotam.us are `limited`; a usable adapter does not necessarily qualify
-as a validated category anchor. The broader target of 15 validated adapters
-remains ahead of the current seven.
+remain `requires_key`. The coverage report no longer flags any category: Open-Meteo
+Geocoding is the `geo-places` anchor, while Nominatim and Zippopotam.us stay
+`limited` because a usable adapter does not necessarily qualify as a validated
+anchor. The broader target of 15 validated adapters remains ahead of the current
+eight. CI runs the offline ladder only; the live smoke suite is still manual, so
+an upstream API breaking its response shape surfaces on the next manual run rather
+than in a pull request.
 
 ## Done
 
 | Action | Outcome |
 |:---|:---|
+| [**C10 - Continuous Integration**](../../.github/workflows/ci.yml) | Added a GitHub Actions workflow running lint, tests, registry validation, and smoke-case discovery on Python 3.11 and 3.13 for pushes to `main` and `mike_desktop` and for pull requests into `main`. Network-free by design: the live smoke suite stays manual so CI never depends on a third-party API being up. Verified the four steps in a clean checkout with a fresh venv, and confirmed the validation step exits non-zero on a broken catalog rather than passing silently. Fixed three pre-existing `ruff` findings (one `ISC004`, two `C408`) that newer rule defaults surface and that would have failed the first run. |
+| [**C09 - Geography Anchor Adapter**](../../src/api_agent/adapters/openmeteogeo.py) | Landed Open-Meteo Geocoding as the no-auth `geo-places` anchor with a `search_places` operation, fixture tests, a live smoke case, and the quality block filled. Closes the last uncovered category. The catalog description deliberately omits the returned `country` and `population` fields: the planner scores raw substring hits over `searchable_text`, and enumerating them ranked a gazetteer into "population by country". |
 | [**C08 - Keyed Category Tiers**](../development/commands.md#keyed-api-setup) | Added FRED series metadata search and passive Shodan host lookup with catalog quality fields, shared missing-key handling, credential-free source URLs and errors, fixture tests, and conditional smoke cases. Both remain requires_key; live verification needs configured credentials. |
 | [**C07 - Category Coverage Report**](../../scripts/validate_apis.py) | Added advisory per-category catalog and validated no-auth adapter lists, plus uncovered categories. Requires an implemented allowlisted operation; secondary tags do not mask primary-category gaps. The current `geo-places` adapters are both limited, so that category is reported. |
 | [**C06 - Typed Research Summaries**](../development/architecture.md#result-summary-policy) | Reviewed the current normalized shapes and kept summaries source-faithful: `sample_records` remains the contract. The same typed fields would mean different things across books, CVEs, rates, forecasts, and indicators, so they will be added only for a defined cross-source reporting use case with explicit semantics and missing-data rules. |
