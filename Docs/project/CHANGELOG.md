@@ -14,6 +14,36 @@
 
 ---
 
+## 2026-09-16 (place-to-weather chain)
+
+### Fixed
+
+| Area | Change |
+|:---|:---|
+| [**Duplicate geocoding call**](../../src/api_agent/executor.py) | A plan wide enough to select a second place-lookup source handed it the raw question as a place name. `run_research_plan("weather in Seattle")` spent a third call geocoding the literal string `"weather in Seattle"` and returned an empty envelope with a warning. Regression from the geocoding anchor landing earlier the same day. Sibling place-lookup sources are now suppressed before the loop starts when the chain will run, so the fix does not depend on the order the planner returns. |
+
+### Changed
+
+| Area | Change |
+|:---|:---|
+| [**Chain source**](../../src/api_agent/executor.py) | `PLACE_LOOKUP_API` is Open-Meteo Geocoding rather than Nominatim, so the chain runs through the validated anchor instead of a `limited` source with a mandatory User-Agent and a 1 req/s cap. Coordinate field names moved next to the constant: Nominatim returns `lat`/`lon`, the anchor returns `latitude`/`longitude`, and the two swap together. |
+| [**Chain tests**](../../tests/test_executor.py) | The existing chain test passed `max_sources=1`, which is why it never caught the duplicate call. Retargeted it at the anchor and added two tests: one for a wide plan that must not re-geocode through a sibling, one pinning the suppression boundary so ordinary geocoding questions still reach those sources. |
+
+### Known
+
+A direct geocoding question such as `coordinates for Seattle` still reaches the
+gazetteer as that raw string and finds nothing. Only the weather path strips filler
+words, using a stopword list written for weather. Tracked on the roadmap; unchanged
+by this work.
+
+### Verified
+
+`python -m pytest -q`: 173 passed. `ruff check .`: clean. Live, `weather in Seattle`
+and `weather forecast in Paris tomorrow` each now make exactly two calls, geocode then
+forecast, with no warnings.
+
+---
+
 ## 2026-09-16 (CI and the geography anchor)
 
 ### Added

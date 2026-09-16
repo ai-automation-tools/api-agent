@@ -102,7 +102,7 @@ See [**API Agent Commands**](Docs/development/commands.md) for the full command 
 |:---|:---|
 | [**Catalog**](src/api_agent/catalog.py) | Loads `config/api_registry.seed.json` and `config/api_registry.local.json`, then exposes search, primary-category and secondary-tag filters, and status counts. |
 | [**Planner**](src/api_agent/planner.py) | Ranks catalog entries with deterministic query terms, category hints, auth filters, and the active research profile's status and category weights. |
-| [**Executor**](src/api_agent/executor.py) | Dispatches only allowlisted operations, persists result history, logs every research-plan invocation to the query log, and chains Nominatim coordinates into Open-Meteo forecasts for place-name weather questions. |
+| [**Executor**](src/api_agent/executor.py) | Dispatches only allowlisted operations, persists result history, logs every research-plan invocation to the query log, and chains Open-Meteo Geocoding coordinates into Open-Meteo forecasts for place-name weather questions. |
 | [**Adapters**](src/api_agent/adapters/) | Build API-specific requests and return `ResultEnvelope` objects. |
 | [**Query Log**](src/api_agent/query_log.py) | Records each research query, the APIs actually executed for it, the result IDs produced, and a timestamp, separate from the result history and raw payload cache. |
 | [**Citations**](src/api_agent/citations.py) | Builds a citation pack from result envelopes, enriched with each source's catalog attribution and commercial-use terms, and renders it as JSON or Markdown. |
@@ -117,7 +117,7 @@ See [**API Agent Commands**](Docs/development/commands.md) for the full command 
 | [**NVD CVE**](https://nvd.nist.gov/developers/vulnerabilities) | `validated` | `search_cves` |
 | [**CISA KEV**](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | `validated` | `search_known_exploited` |
 | [**Open Library**](https://openlibrary.org/developers/api) | `validated` | `search_books` |
-| [**Open-Meteo**](https://open-meteo.com/en/docs) | `validated` | `forecast`; chained from Nominatim during place-name weather research |
+| [**Open-Meteo**](https://open-meteo.com/en/docs) | `validated` | `forecast`; chained from Open-Meteo Geocoding during place-name weather research |
 | [**Open-Meteo Geocoding**](https://open-meteo.com/en/docs/geocoding-api) | `validated` | `search_places` |
 | [**World Bank**](https://datahelpdesk.worldbank.org/knowledgebase/topics/125589-developer-information) | `validated` | `search_indicators`, `get_indicator_values` |
 | [**Nominatim**](https://nominatim.org/release-docs/latest/api/Overview/) | `limited` | `search_places` |

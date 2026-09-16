@@ -18,14 +18,14 @@
 
 | Action | Outcome |
 |:---|:---|
-| No active Now items. | C09-C10 are complete; no implementation task is in progress. |
+| No active Now items. | C09-C11 are complete; no implementation task is in progress. |
 
 ## Next
 
 | Action | Outcome |
 |:---|:---|
 | **Live-verify the keyed adapters** | FRED and Shodan have never run against real credentials. A free FRED key closes half of it; Shodan needs an account whose plan allows host lookups. Blocked on credentials, not code. |
-| **Point the place-to-weather chain at the geo anchor** | `PLACE_LOOKUP_API` in `executor.py` still names Nominatim, which is `limited` with a mandatory User-Agent and a 1 req/s cap. Open-Meteo Geocoding is the validated anchor, but its record shape differs, so the chain and its regression test both change. |
+| **Extract place names outside the weather path** | A direct question like "coordinates for Seattle" reaches the gazetteer as that raw string and finds nothing. Only the weather chain strips filler words, via a stopword list built for weather. Any adapter whose required parameter is an exact name, not a search term, has this problem. |
 
 ## Later
 
@@ -50,6 +50,7 @@ than in a pull request.
 
 | Action | Outcome |
 |:---|:---|
+| [**C11 - Chain Through the Geo Anchor**](../../src/api_agent/executor.py) | Pointed `PLACE_LOOKUP_API` at Open-Meteo Geocoding and moved the coordinate field names beside it, since Nominatim returns `lat`/`lon` and the anchor returns `latitude`/`longitude`. Fixed the regression C09 introduced: a plan wide enough to select a second geocoder handed it the whole question as a place name, spending a call to return nothing. Sibling place-lookup sources are now suppressed up front when the chain runs, which is order-independent. The original chain test passed `max_sources=1`, which hid it; two regression tests now cover the wide plan and the suppression boundary. |
 | [**C10 - Continuous Integration**](../../.github/workflows/ci.yml) | Added a GitHub Actions workflow running lint, tests, registry validation, and smoke-case discovery on Python 3.11 and 3.13 for pushes to `main` and `mike_desktop` and for pull requests into `main`. Network-free by design: the live smoke suite stays manual so CI never depends on a third-party API being up. Verified the four steps in a clean checkout with a fresh venv, and confirmed the validation step exits non-zero on a broken catalog rather than passing silently. Fixed three pre-existing `ruff` findings (one `ISC004`, two `C408`) that newer rule defaults surface and that would have failed the first run. |
 | [**C09 - Geography Anchor Adapter**](../../src/api_agent/adapters/openmeteogeo.py) | Landed Open-Meteo Geocoding as the no-auth `geo-places` anchor with a `search_places` operation, fixture tests, a live smoke case, and the quality block filled. Closes the last uncovered category. The catalog description deliberately omits the returned `country` and `population` fields: the planner scores raw substring hits over `searchable_text`, and enumerating them ranked a gazetteer into "population by country". |
 | [**C08 - Keyed Category Tiers**](../development/commands.md#keyed-api-setup) | Added FRED series metadata search and passive Shodan host lookup with catalog quality fields, shared missing-key handling, credential-free source URLs and errors, fixture tests, and conditional smoke cases. Both remain requires_key; live verification needs configured credentials. |
