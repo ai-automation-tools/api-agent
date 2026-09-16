@@ -14,6 +14,36 @@
 
 ---
 
+## 2026-09-16 (CI and the geography anchor)
+
+### Added
+
+| Area | Change |
+|:---|:---|
+| [**CI workflow**](../../.github/workflows/ci.yml) | GitHub Actions runs `ruff check`, `pytest`, `validate_apis.py`, and `smoke_test_adapters.py --dry-run` on Python 3.11 and 3.13, for pushes to `main` and `mike_desktop` and pull requests into `main`. Every step is network-free; the live smoke suite stays manual so a third-party outage cannot fail a pull request. |
+| [**Open-Meteo Geocoding adapter**](../../src/api_agent/adapters/openmeteogeo.py) | `search_places` resolves a place name to coordinates, administrative regions, and timezone. A no-match response is HTTP 200 with the `results` key absent, so it returns an empty result with a warning rather than raising. The bulky `postcodes` list is dropped from records and kept in the cached raw payload. Separate from `OpenMeteoAdapter` because geocoding lives on its own host and `base_url` is per-adapter. |
+| [**Regression coverage**](../../tests/test_adapters.py) | Added a recorded fixture and seven tests covering normalization, the dropped `postcodes` list, outgoing request parameters, country-code upper-casing, limit handling, the no-match path, and unknown-operation rejection. |
+
+### Changed
+
+| Area | Change |
+|:---|:---|
+| [**Catalog**](../../config/api_registry.seed.json) | Thirteen entries now have adapters. Open-Meteo Geocoding is `validated` with the full quality block filled, and is the `geo-places` anchor; Nominatim and Zippopotam.us stay `limited`. |
+| [**Coverage tests**](../../tests/test_category_coverage.py) | `uncovered_categories` is now empty for the shipped catalog, so the two tests asserting a `geo-places` gap were updated to assert the anchor instead. |
+| [**Lint**](../../tests/) | Fixed three pre-existing `ruff` findings (one `ISC004` in `test_adapters.py`, two `C408` in `test_citations.py`) that newer rule defaults surface. They were red on `HEAD` and would have failed CI's first run. |
+
+### Verified
+
+`python -m pytest -q`: 171 passed. `ruff check .`: clean. `validate_apis.py`:
+`uncovered_categories` is empty, `missing_adapters` is empty. The live smoke suite
+returned records with no warnings for all eleven no-auth operations, including the
+new `openmeteogeo search_places`; FRED, Shodan, and REST Countries were skipped for
+unset keys. The four CI steps were run in a clean checkout with a fresh virtualenv
+on pytest 9.1.1 and ruff 0.16.7, and `validate_apis.py` was confirmed to exit 1 on a
+deliberately broken catalog category.
+
+---
+
 ## 2026-09-08 (keyed category tiers)
 
 ### Added

@@ -6,6 +6,7 @@ from api_agent.adapters.nominatim import NominatimAdapter
 from api_agent.adapters.nvd import NvdAdapter
 from api_agent.adapters.openlibrary import OpenLibraryAdapter
 from api_agent.adapters.openmeteo import OpenMeteoAdapter
+from api_agent.adapters.openmeteogeo import OpenMeteoGeocodingAdapter
 from api_agent.adapters.restcountries import RestCountriesAdapter
 from api_agent.adapters.secedgar import SecEdgarAdapter
 from api_agent.adapters.shodan import ShodanAdapter
@@ -20,6 +21,7 @@ ADAPTERS: dict[str, type[APIAdapter]] = {
     "nvd": NvdAdapter,
     "openlibrary": OpenLibraryAdapter,
     "openmeteo": OpenMeteoAdapter,
+    "openmeteogeo": OpenMeteoGeocodingAdapter,
     "restcountries": RestCountriesAdapter,
     "secedgar": SecEdgarAdapter,
     "shodan": ShodanAdapter,

@@ -24,6 +24,7 @@ from api_agent.adapters.nominatim import NominatimAdapter
 from api_agent.adapters.nvd import NvdAdapter
 from api_agent.adapters.openlibrary import OpenLibraryAdapter
 from api_agent.adapters.openmeteo import OpenMeteoAdapter
+from api_agent.adapters.openmeteogeo import OpenMeteoGeocodingAdapter
 from api_agent.adapters.restcountries import RestCountriesAdapter
 from api_agent.adapters.secedgar import SecEdgarAdapter
 from api_agent.adapters.worldbank import WorldBankAdapter
@@ -625,8 +626,10 @@ def test_nvd_warns_that_a_truncated_page_is_id_ordered(mock_http: MockHTTP) -> N
     envelope = run_sync(NvdAdapter().run("search_cves", {"q": "openssl", "limit": 2}))
 
     assert envelope.warnings == [
-        "Showing 2 of 7 matches. NVD returns CVEs in ID order, not by date."
-        " Narrow with published_since for recent disclosures."
+        (
+            "Showing 2 of 7 matches. NVD returns CVEs in ID order, not by date."
+            " Narrow with published_since for recent disclosures."
+        )
     ]
 
 
@@ -760,6 +763,86 @@ def test_zippopotam_treats_a_404_as_no_match(mock_http: MockHTTP) -> None:
 def test_zippopotam_rejects_unknown_operation() -> None:
     with pytest.raises(ValueError, match="Unsupported Zippopotam operation"):
         run_sync(ZippopotamAdapter().run("reverse_geocode", {"country": "us", "postal_code": "90210"}))
+
+
+# --- Open-Meteo Geocoding -------------------------------------------------------
+
+
+def test_openmeteogeo_normalizes_a_place_record(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("openmeteogeo_search_places.json"))
+
+    envelope = run_sync(OpenMeteoGeocodingAdapter().run("search_places", {"q": "Seattle", "limit": 2}))
+
+    assert envelope.source_api == "openmeteogeo"
+    assert envelope.warnings == []
+    assert envelope.records[0] == {
+        "name": "Seattle",
+        "latitude": 47.60621,
+        "longitude": -122.33207,
+        "country": "United States",
+        "country_code": "US",
+        "admin1": "Washington",
+        "admin2": "King",
+        "timezone": "America/Los_Angeles",
+        "population": 780995,
+        "elevation": 56.0,
+        "feature_code": "PPLA2",
+    }
+
+
+def test_openmeteogeo_drops_the_postcodes_list_from_records(mock_http: MockHTTP) -> None:
+    # One city can carry 50+ postcodes; they belong in the raw payload, not the summary.
+    mock_http.serve(load_fixture("openmeteogeo_search_places.json"))
+
+    envelope = run_sync(OpenMeteoGeocodingAdapter().run("search_places", {"q": "Seattle"}))
+
+    assert all("postcodes" not in record for record in envelope.records)
+
+
+def test_openmeteogeo_sends_name_count_and_language(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("openmeteogeo_search_places.json"))
+
+    run_sync(OpenMeteoGeocodingAdapter().run("search_places", {"q": "Seattle", "limit": 2}))
+
+    query = parse_qs(urlparse(str(mock_http.request.url)).query)
+    assert query["name"] == ["Seattle"]
+    assert query["count"] == ["2"]
+    assert query["language"] == ["en"]
+    assert "countryCode" not in query
+
+
+def test_openmeteogeo_sends_an_uppercase_country_code_when_given(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("openmeteogeo_search_places.json"))
+
+    run_sync(
+        OpenMeteoGeocodingAdapter().run("search_places", {"q": "Seattle", "country_code": "mx"})
+    )
+
+    query = parse_qs(urlparse(str(mock_http.request.url)).query)
+    assert query["countryCode"] == ["MX"]
+
+
+def test_openmeteogeo_honors_the_limit(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("openmeteogeo_search_places.json"))
+
+    envelope = run_sync(OpenMeteoGeocodingAdapter().run("search_places", {"q": "Seattle", "limit": 1}))
+
+    assert len(envelope.records) == 1
+
+
+def test_openmeteogeo_treats_a_missing_results_key_as_no_match(mock_http: MockHTTP) -> None:
+    # A name with no match is a 200 with "results" absent entirely, not an error.
+    mock_http.serve({"generationtime_ms": 0.55})
+
+    envelope = run_sync(OpenMeteoGeocodingAdapter().run("search_places", {"q": "zzzzqqqnotaplace"}))
+
+    assert envelope.records == []
+    assert envelope.warnings == ["No place found for 'zzzzqqqnotaplace'."]
+
+
+def test_openmeteogeo_rejects_unknown_operation() -> None:
+    with pytest.raises(ValueError, match="Unsupported Open-Meteo geocoding operation"):
+        run_sync(OpenMeteoGeocodingAdapter().run("reverse_geocode", {"q": "Seattle"}))
 
 
 # --- Shared missing-key handling (base.require_env) -------------------------
