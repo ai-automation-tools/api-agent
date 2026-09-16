@@ -401,13 +401,13 @@ Rules:
 
 ## Where This Stands
 
-The scaffold above is built. Twelve catalog entries have adapters behind them, and every
-category the taxonomy defines that has a no-auth anchor candidate now has one:
+The scaffold above is built. Thirteen catalog entries have adapters behind them, and every
+category the taxonomy defines now has a validated no-auth anchor:
 
 | Category | Anchor | Second adapter | Operations |
 |:---|:---|:---|:---|
 | `books-media` | Open Library | — | `search_books` |
-| `geo-places` | Nominatim | Zippopotam.us | `search_places`; `lookup_postal_code` |
+| `geo-places` | Open-Meteo Geocoding | Nominatim, Zippopotam.us | `search_places`; `search_places`, `lookup_postal_code` |
 | `weather-environment` | Open-Meteo | — | `forecast` |
 | `economics-development` | World Bank | — | `search_indicators`, `get_indicator_values` |
 | `finance-markets` | Frankfurter | — | `get_rates` |
@@ -424,10 +424,15 @@ for these requests. The app reads process environment variables, not `.env` file
 NASA, AirNow, GeoNames, and Adzuna variables remain reserved for future adapters.
 
 That covers reach: every research profile now selects a real source instead of returning an
-empty plan. The first adapter-expansion batch (CISA KEV, Zippopotam.us) started adding depth
-inside categories that already had an anchor. Most anchors still expose a single operation,
-and the phase-1 target of 15 validated adapters is still ahead. The named next actions live in
-the [roadmap](../project/ROADMAP.md).
+empty plan, and `validate_apis.py` reports no uncovered categories. The first adapter-expansion
+batch (CISA KEV, Zippopotam.us) started adding depth inside categories that already had an
+anchor. Open-Meteo Geocoding closed the last gap: Nominatim and Zippopotam.us both stay
+`limited` because of a mandatory User-Agent and a 1-request-per-second cap on one and undocumented
+terms on the other, so neither qualified as an anchor. `PLACE_LOOKUP_API` in the executor still
+points the place-to-weather chain at Nominatim; switching it to the anchor is a separate change,
+since the two adapters return different record shapes. Most anchors still expose a single
+operation, and the phase-1 target of 15 validated adapters is still ahead. The named next actions
+live in the [roadmap](../project/ROADMAP.md).
 
 ---
 
