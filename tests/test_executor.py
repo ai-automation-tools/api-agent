@@ -171,6 +171,18 @@ def test_a_place_query_that_is_entirely_filler_falls_back_to_the_raw_query(
     }
 
 
+def test_spoken_question_filler_is_stripped(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Questions people actually ask carry auxiliaries and pronouns, not just prepositions."""
+    executor = make_temp_executor(tmp_path, monkeypatch)
+
+    assert executor._as_place_query({"q": "x"}, "is it going to rain in Seattle") == {"q": "Seattle"}
+    assert executor._as_place_query({"q": "x"}, "how much rain will there be in Tokyo") == {
+        "q": "Tokyo"
+    }
+
+
 def test_stripping_leaves_multi_word_place_names_intact(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

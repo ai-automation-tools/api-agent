@@ -23,3 +23,47 @@ def test_planner_does_not_select_irrelevant_validated_apis() -> None:
 def test_planner_ignores_stopwords_when_ranking_sources() -> None:
     plan = Planner(Catalog.load()).plan("population by country", require_no_auth=True)
     assert plan.selected_apis == ["worldbank"]
+
+def test_a_word_inside_another_word_does_not_score() -> None:
+    """The bug this scoring replaced: `text.count("is")` hit 11 of 13 entries.
+
+    "is" lives inside "cisakev" and friends, so any question containing it scored the
+    whole catalog and the query's real terms decided nothing.
+    """
+    catalog = Catalog.load()
+    substring_hits = sum("is" in entry.searchable_text for entry in catalog.entries)
+    assert substring_hits >= 10, "precondition: 'is' is still a substring of most entries"
+
+    plan = Planner(catalog).plan("is it going to rain", require_no_auth=True)
+
+    assert plan.selected_apis == ["openmeteo"]
+
+
+def test_a_question_ranks_on_its_content_words() -> None:
+    plan = Planner(Catalog.load()).plan(
+        "what is the population of canada", require_no_auth=True
+    )
+    assert plan.selected_apis == ["worldbank"]
+
+
+def test_a_query_of_only_filler_returns_an_empty_plan() -> None:
+    """An honest empty plan beats ranking the catalog by an accident of spelling."""
+    plan = Planner(Catalog.load()).plan("what is it", require_no_auth=True)
+    assert plan.selected_apis == []
+    assert "No catalog entries matched" in plan.reason
+
+
+def test_compound_catalog_terms_stay_reachable() -> None:
+    """Tokenizing on every non-alphanumeric run is what keeps whole-word scoring honest.
+
+    `geo-places` and `search_places` must still answer to "places", or the fix would
+    trade one recall bug for another.
+    """
+    plan = Planner(Catalog.load()).plan("places search", require_no_auth=True)
+    assert "openmeteogeo" in plan.selected_apis or "nominatim" in plan.selected_apis
+
+
+def test_an_identifier_is_split_into_searchable_tokens() -> None:
+    # "CVE-2024-3094" was one unsplittable term before, so it matched nothing at all.
+    plan = Planner(Catalog.load()).plan("CVE-2024-3094", require_no_auth=True)
+    assert plan.selected_apis[0] == "nvd"
