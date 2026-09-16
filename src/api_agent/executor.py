@@ -11,8 +11,13 @@ from api_agent.query_log import QueryLog
 from api_agent.result_store import ResultStore
 
 WEATHER_COORDINATE_API = "openmeteo"
-PLACE_LOOKUP_API = "nominatim"
+PLACE_LOOKUP_API = "openmeteogeo"
 PLACE_LOOKUP_OPERATION = "search_places"
+# Coordinate field names are part of choosing the place-lookup adapter, not a
+# property of geocoders in general: Nominatim returns lat/lon, Open-Meteo
+# geocoding returns latitude/longitude. Swap both together.
+PLACE_LOOKUP_COORDINATE_FIELDS = ("latitude", "longitude")
+PLACE_LOOKUP_CATEGORY = "geo-places"
 WEATHER_STOPWORDS = {
     "a",
     "an",
@@ -94,6 +99,14 @@ class Executor:
         )
         envelopes: list[ResultEnvelope] = []
         seen_api_ids: set[str] = set()
+        if self._plan_triggers_place_weather_chain(query, plan.selected_apis):
+            # The chain geocodes the place name extracted from the query. Every other
+            # place-lookup source in the same plan would be handed the raw question
+            # instead ("weather in Seattle" is not a place), so it would spend a call
+            # to return nothing. Suppress them up front rather than per adapter: this
+            # is order-independent, and a second geocode of an already-resolved place
+            # adds nothing either way.
+            seen_api_ids.update(self._place_lookup_api_ids() - {PLACE_LOOKUP_API})
         for api_id in plan.selected_apis:
             if api_id in seen_api_ids:
                 continue
@@ -121,6 +134,24 @@ class Executor:
         )
         return envelopes
 
+    def _place_lookup_api_ids(self) -> set[str]:
+        return {
+            entry.id
+            for entry in self.catalog.entries
+            if entry.category == PLACE_LOOKUP_CATEGORY
+        }
+
+    def _plan_triggers_place_weather_chain(self, query: str, selected_apis: list[str]) -> bool:
+        """Mirror the loop's chain condition without running anything."""
+        if WEATHER_COORDINATE_API not in selected_apis:
+            return False
+        adapter_cls = ADAPTERS.get(WEATHER_COORDINATE_API)
+        if adapter_cls is None:
+            return False
+        adapter = adapter_cls()
+        operation = adapter.default_operation()
+        return not adapter.default_params_for_query(query, operation)
+
     async def _run_place_weather_chain(
         self, query: str, existing_envelopes: list[ResultEnvelope]
     ) -> list[ResultEnvelope]:
@@ -144,8 +175,8 @@ class Executor:
             WEATHER_COORDINATE_API,
             "forecast",
             {
-                "latitude": place_record["lat"],
-                "longitude": place_record["lon"],
+                "latitude": place_record[PLACE_LOOKUP_COORDINATE_FIELDS[0]],
+                "longitude": place_record[PLACE_LOOKUP_COORDINATE_FIELDS[1]],
             },
         )
         chained.append(weather_envelope)
@@ -156,7 +187,7 @@ class Executor:
             if envelope.source_api != PLACE_LOOKUP_API:
                 continue
             for record in envelope.records:
-                if record.get("lat") is not None and record.get("lon") is not None:
+                if all(record.get(field) is not None for field in PLACE_LOOKUP_COORDINATE_FIELDS):
                     return record
         return None
 

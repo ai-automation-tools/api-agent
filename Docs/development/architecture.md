@@ -248,7 +248,7 @@ Avoid:
 http_get(url="<whatever the model invented>")
 ```
 
-Keep a generic HTTP fallback only for local development and keep it disabled by default. For place-name weather questions, `run_research_plan` geocodes the place with Nominatim and passes the first returned coordinates into Open-Meteo instead of inventing coordinates.
+Keep a generic HTTP fallback only for local development and keep it disabled by default. For place-name weather questions, `run_research_plan` geocodes the place with Open-Meteo Geocoding and passes the first returned coordinates into Open-Meteo instead of inventing coordinates.
 
 ### Normalizer
 
@@ -328,7 +328,7 @@ The most useful interface is an MCP server with a small tool surface:
 - `search_api_catalog(query, category?, tag?, auth?, limit?)`
 - `plan_research(query, profile?, max_sources?, require_no_auth?)`
 - `run_api_operation(api_id, operation, params)`
-- `run_research_plan(query, profile?, max_sources?, require_no_auth?)`, including the Nominatim-to-Open-Meteo chain for place-name weather questions
+- `run_research_plan(query, profile?, max_sources?, require_no_auth?)`, including the geocoding-to-forecast chain for place-name weather questions
 - `summarize_results(result_ids)`
 
 This exposes five reliable tools instead of 50+ noisy ones.
@@ -428,10 +428,8 @@ empty plan, and `validate_apis.py` reports no uncovered categories. The first ad
 batch (CISA KEV, Zippopotam.us) started adding depth inside categories that already had an
 anchor. Open-Meteo Geocoding closed the last gap: Nominatim and Zippopotam.us both stay
 `limited` because of a mandatory User-Agent and a 1-request-per-second cap on one and undocumented
-terms on the other, so neither qualified as an anchor. `PLACE_LOOKUP_API` in the executor still
-points the place-to-weather chain at Nominatim; switching it to the anchor is a separate change,
-since the two adapters return different record shapes. Most anchors still expose a single
-operation, and the phase-1 target of 15 validated adapters is still ahead. The named next actions
+terms on the other, so neither qualified as an anchor. The place-to-weather chain now runs through that anchor
+rather than Nominatim. Most anchors still expose a single operation, and the phase-1 target of 15 validated adapters is still ahead. The named next actions
 live in the [roadmap](../project/ROADMAP.md).
 
 ---
