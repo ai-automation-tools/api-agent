@@ -32,6 +32,7 @@ Use this skill to preserve the project architecture: a searchable API registry, 
 ## Planning Rules
 
 - Keep planner behavior deterministic and inspectable.
+- Catalog text is the planner's ranking signal. Write `description` and `research_use_cases` to say what a source is *for*, never to enumerate the fields it returns: naming `country` and `population` among a geocoder's returned fields ranked it into "population by country". Planner scoring counts whole-word tokens, not substrings.
 - Prefer no-auth validated sources first.
 - Express research modes as profiles in `config/research_profiles.json`, not as new planner branches. A profile carries `max_sources`, `require_no_auth`, `prefer_statuses`, `avoid_statuses`, and `category_weights`.
 - Category weights only re-rank entries that already scored as relevant. Do not use them to force an off-topic source into a plan.

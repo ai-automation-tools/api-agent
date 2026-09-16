@@ -157,7 +157,7 @@ Two rules keep the taxonomy honest:
   define, and now also fails on a `tags` entry no slug backs. A misspelled category used to
   cost an entry its planner boost silently.
 - `query_hints` must be single lowercase tokens. Planner scoring tests each hint against the
-  whitespace-split query, so a hint like `"exchange rate"` could never match. `CategoryEntry`
+  query's word tokens, so a hint like `"exchange rate"` could never match. `CategoryEntry`
   rejects those at load time rather than letting them sit in the file looking useful.
 
 Status values should be explicit:
@@ -197,6 +197,30 @@ The planner should return a plan before execution:
   ]
 }
 ```
+
+#### How ranking actually works
+
+`_rank_candidates` scores an entry by counting how often the query's word tokens appear in
+its `searchable_text`, adds `+2` per matching category `query_hint`, drops anything that
+scored zero, and only then applies profile status and category weights. Weights re-rank what
+is already relevant; they never resurrect an entry the query did not match.
+
+Two properties of that are worth knowing before changing catalog text or scoring:
+
+- **Matching is whole-word, not substring.** It counts tokens, not characters. It used to use
+  `text.count(term)`, which meant `is` matched eleven of thirteen entries through `cisakev`
+  and the like, and a question's real terms decided nothing. Both the query and the entry text
+  split on every non-alphanumeric run, which is what keeps `geo-places` and `search_places`
+  reachable by the word `places`.
+- **Catalog text is the ranking signal, so it describes the job rather than the payload.**
+  Listing a returned field in a `description` makes the entry rank for that word. Naming
+  `country` and `population` among the geocoder's returned fields ranked a gazetteer into
+  "population by country"; the same trap pulled Frankfurter in through a tag's `query_hints`.
+  Write what a source is *for*.
+
+A residue of the second point is still open: `lookup` appears in nine of thirteen entries, so
+`company cik lookup` trails two unrelated sources behind the right one. That is catalog wording
+to tighten, not a scoring change.
 
 ### Research Profiles
 
