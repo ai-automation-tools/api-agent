@@ -6,6 +6,25 @@ Build this repository as a registry-driven API research agent. Keep the tool sur
 
 Do not model this repo as an agent with dozens of unrelated raw API tools. The registry and adapters are the boundary.
 
+## Branch workflow
+
+**Work on `mike_desktop`. Never commit to `main`.**
+
+| Step | What |
+|:---|:---|
+| 1 | Check the branch before the first commit — `git branch --show-current` must say `mike_desktop` |
+| 2 | Commit there, then `git push origin mike_desktop` |
+| 3 | `gh pr create --base main --head mike_desktop` |
+| 4 | **Stop.** Mike merges the PR. |
+
+Never merge into `main` locally and push the result, and never force-push. If
+`mike_desktop` has fallen behind, merge `origin/main` into it and push that — a PR is how
+work reaches `main`, every time, including for a one-line fix.
+
+`main` is the deploy branch and the reviewed state. `mike_desktop` is where work happens.
+The two only meet on GitHub. CI runs on push, so a red `mike_desktop` is visible before the
+PR is opened, not after.
+
 ## Architecture Rules
 
 - Add new public APIs to `config/api_registry.seed.json` or `config/api_registry.local.json` before wiring execution.
@@ -77,10 +96,17 @@ python -m ruff check .
 
 For live adapter work, run `python scripts\smoke_test_adapters.py` when network access and required keys are available.
 
-## Codex Skills
+## Skills
 
-Use `$api-agent-research` for API catalog, planner, adapter, executor, normalization, citation, smoke-test, and MCP-tool-surface work in this repository.
+One repo-local skill, at [`.claude/skills/api-agent-research/SKILL.md`](.claude/skills/api-agent-research/SKILL.md).
+Use it for catalog, planner, adapter, executor, normalization, citation, smoke-test, and
+MCP-tool-surface work here.
 
-Use `$repo-builder-mfs` when updating the root README, docs hub, documentation tree, or project navigation. Keep links relative so GitHub and Obsidian both render the docs cleanly.
+> [!NOTE]
+> That file is the only copy. It used to exist in three places — `skills/`,
+> `.agents/skills/`, and a mirrored doc under `Docs/development/` — with a manual
+> sync step written into this file, and the copies had already drifted apart by one
+> planner-ranking rule. The duplicates were removed on 2026-09-17.
 
-The intended repo-local `$api-agent-research` skill content is mirrored in `skills/api-agent-research/SKILL.md` and `Docs/development/api-agent-research-skill.md`. If `.agents/skills/api-agent-research/SKILL.md` is writable, synchronize it from that source skill before relying on it.
+For README and documentation-tree work, use the user-scoped `repo-docs-builder` skill.
+Keep links relative so GitHub and Obsidian both render the docs.
