@@ -1,6 +1,6 @@
 <a id="readme-top"></a>
 
-<h1 align="center">API Agent</h1>
+<h1 align="center">🔎 API Agent</h1>
 
 <p align="center">
   <em>A small tool surface for finding public APIs, planning research, and running only allowlisted adapter operations.<br>Built for source-backed results instead of a pile of raw HTTP tools.</em>
@@ -20,12 +20,14 @@
   <a href="Docs/project/ROADMAP.md">Roadmap</a>
   ·
   <a href="config/api_registry.seed.json">API Registry</a>
+  ·
+  <a href="../README.md">Specialized agents</a>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/status-MVP_Prototype-F59E0B?style=for-the-badge" alt="Status: MVP Prototype">
-  <img src="https://img.shields.io/badge/catalog-12_APIs-2ea44f?style=for-the-badge" alt="Catalog has 12 APIs">
-  <img src="https://img.shields.io/badge/tool_surface-5_MCP_tools-8B5CF6?style=for-the-badge" alt="Five MCP tools">
+  <img src="https://img.shields.io/badge/catalog-13_APIs-2ea44f?style=for-the-badge" alt="Catalog has 13 APIs">
+  <img src="https://img.shields.io/badge/org-ai--automation--tools-0078D4?style=for-the-badge&logo=github&logoColor=white" alt="Org: ai-automation-tools">
 </p>
 
 <p align="center">
@@ -39,6 +41,10 @@
 ---
 
 ## What this is
+
+One of the five specialized agent workspaces in the
+[`ai-automation-tools`](https://github.com/ai-automation-tools) organization. This one is the
+**public-API research surface** the other four call when they need sourced external data.
 
 API Agent is a registry-driven research scaffold. It searches a curated API catalog, builds a deterministic source plan, runs selected operations through adapters, stores normalized result envelopes, and returns source URLs, timestamps, records, warnings, cache references, and result IDs.
 
@@ -94,7 +100,8 @@ See [**API Agent Commands**](Docs/development/commands.md) for the full command 
 | [**🐍 Source**](src/api_agent/) | Catalog search, planner logic, adapter execution, normalization, citations, CLI, and MCP server code. |
 | [**🔌 Adapters**](src/api_agent/adapters/) | Allowlisted API clients for Frankfurter, FRED, Shodan, SEC EDGAR, NVD, CISA KEV, Open Library, REST Countries, Open-Meteo, Open-Meteo Geocoding, World Bank, Nominatim, and Zippopotam.us. |
 | [**🧪 Tests**](tests/) | Focused coverage for catalog loading, planner ranking, research profiles, the MCP tool contract, executor dispatch, result history, and mocked-HTTP adapter normalization. |
-| [**🛠️ Scripts**](scripts/) | Catalog refresh, registry validation, adapter smoke tests, and local skill installation helpers. |
+| [**🛠️ Scripts**](scripts/) | Catalog refresh, registry validation, and adapter smoke tests. |
+| [**⚙️ .claude/**](.claude/settings.json) | Agent config: the `api-agent-research` skill, the date hook, and scoped permissions. |
 
 ## Architecture shape
 
@@ -153,12 +160,15 @@ no-auth adapter. Runtime result history is written under `data/result_history/`,
 | [**Command Reference**](Docs/development/commands.md) | Setup, catalog, planning, execution, validation, and refresh commands. |
 | [**Changelog**](Docs/project/CHANGELOG.md) | What changed while the scaffold, adapters, MCP setup, and result history came together. |
 | [**Roadmap**](Docs/project/ROADMAP.md) | Named next actions for API expansion, planner behavior, result history, and MCP hardening. |
-| [**Research Skill Spec**](Docs/development/api-agent-research-skill.md) | The repo-local Codex skill content used for API-agent work. |
+| [**Research skill**](.claude/skills/api-agent-research/SKILL.md) | The repo-local skill that keeps catalog and adapter changes inside the registry-and-adapters boundary. |
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 
 <p align="center">
-  Built with <a href="https://www.python.org/">Python</a> · <a href="Docs/README.md">Docs</a>
+  <a href="../README.md">← Specialized agents</a> ·
+  <a href="Docs/README.md">📚 Docs</a> ·
+  <a href="AGENTS.md">Agent doctrine</a> ·
+  <a href="#readme-top">back to top ↑</a>
 </p>

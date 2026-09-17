@@ -2,17 +2,10 @@
 
 Date: 2026-08-17
 
-Target project:
-
-```text
-D:/AI_Agents/Projects/Mikes_AI_Lab/Agents/Specialized/API_Agent
-```
-
-Input resource:
-
-```text
-D:/AI_Agents/Projects/Mikes_AI_Lab/Agents/Specialized/API_Agent/Resources/github-repos.md
-```
+Recorded when the project was scoped, from a survey of the public-API index
+repositories ([public-apis](https://github.com/public-apis/public-apis) and
+[public-api-lists](https://github.com/public-api-lists/public-api-lists)). The decision
+below is the one the codebase still follows.
 
 ## Summary
 

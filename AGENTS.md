@@ -77,10 +77,17 @@ python -m ruff check .
 
 For live adapter work, run `python scripts\smoke_test_adapters.py` when network access and required keys are available.
 
-## Codex Skills
+## Skills
 
-Use `$api-agent-research` for API catalog, planner, adapter, executor, normalization, citation, smoke-test, and MCP-tool-surface work in this repository.
+One repo-local skill, at [`.claude/skills/api-agent-research/SKILL.md`](.claude/skills/api-agent-research/SKILL.md).
+Use it for catalog, planner, adapter, executor, normalization, citation, smoke-test, and
+MCP-tool-surface work here.
 
-Use `$repo-builder-mfs` when updating the root README, docs hub, documentation tree, or project navigation. Keep links relative so GitHub and Obsidian both render the docs cleanly.
+> [!NOTE]
+> That file is the only copy. It used to exist in three places — `skills/`,
+> `.agents/skills/`, and a mirrored doc under `Docs/development/` — with a manual
+> sync step written into this file, and the copies had already drifted apart by one
+> planner-ranking rule. The duplicates were removed on 2026-09-17.
 
-The intended repo-local `$api-agent-research` skill content is mirrored in `skills/api-agent-research/SKILL.md` and `Docs/development/api-agent-research-skill.md`. If `.agents/skills/api-agent-research/SKILL.md` is writable, synchronize it from that source skill before relying on it.
+For README and documentation-tree work, use the user-scoped `repo-docs-builder` skill.
+Keep links relative so GitHub and Obsidian both render the docs.
