@@ -21,7 +21,7 @@
   ·
   <a href="config/api_registry.seed.json">API Registry</a>
   ·
-  <a href="../README.md">Specialized agents</a>
+  <a href="https://github.com/ai-automation-tools">The other agent workspaces</a>
 </p>
 
 <p align="center">
@@ -167,7 +167,7 @@ no-auth adapter. Runtime result history is written under `data/result_history/`,
 ---
 
 <p align="center">
-  <a href="../README.md">← Specialized agents</a> ·
+  <a href="https://github.com/ai-automation-tools">← The other agent workspaces</a> ·
   <a href="Docs/README.md">📚 Docs</a> ·
   <a href="AGENTS.md">Agent doctrine</a> ·
   <a href="#readme-top">back to top ↑</a>
