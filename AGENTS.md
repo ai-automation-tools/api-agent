@@ -6,6 +6,25 @@ Build this repository as a registry-driven API research agent. Keep the tool sur
 
 Do not model this repo as an agent with dozens of unrelated raw API tools. The registry and adapters are the boundary.
 
+## Branch workflow
+
+**Work on `mike_desktop`. Never commit to `main`.**
+
+| Step | What |
+|:---|:---|
+| 1 | Check the branch before the first commit — `git branch --show-current` must say `mike_desktop` |
+| 2 | Commit there, then `git push origin mike_desktop` |
+| 3 | `gh pr create --base main --head mike_desktop` |
+| 4 | **Stop.** Mike merges the PR. |
+
+Never merge into `main` locally and push the result, and never force-push. If
+`mike_desktop` has fallen behind, merge `origin/main` into it and push that — a PR is how
+work reaches `main`, every time, including for a one-line fix.
+
+`main` is the deploy branch and the reviewed state. `mike_desktop` is where work happens.
+The two only meet on GitHub. CI runs on push, so a red `mike_desktop` is visible before the
+PR is opened, not after.
+
 ## Architecture Rules
 
 - Add new public APIs to `config/api_registry.seed.json` or `config/api_registry.local.json` before wiring execution.
