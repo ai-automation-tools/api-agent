@@ -14,6 +14,15 @@
 
 ---
 
+## 2026-09-19 (capability reference)
+
+### Added
+
+| Area | Change |
+|:---|:---|
+| [**Capability reference**](../CAPABILITIES.md) | One page answering "what can I ask this for": every API and allowlisted operation with a copy-paste command line, the 10 CLI commands, and the 5 MCP tools. The answer was previously spread across the registry, `commands.md` and `server.py`, and no page listed the MCP tools at all. |
+| [**`scripts/gen_capabilities.py`**](../../scripts/gen_capabilities.py) | Builds that page from `config/api_registry.seed.json` plus an `ast` parse of `cli.py` and `server.py` -- no import, so it runs in CI where the `mcp` extra is not installed. A command or tool with no blurb, a keyed source with no named environment variable, or an unrecognized `auth` value each fail the script rather than producing a page that silently omits them. CI runs `--check`. |
+
 ## 2026-09-16 (planner scoring)
 
 ### Fixed
@@ -279,7 +288,7 @@ were not run. Catalog status remains `requires_key` until credentials are config
 | Check | Result |
 |:---|:---|
 | [**Pytest**](../../tests/) | `python -m pytest -q` passed: 94 tests, 10 of them new. |
-| [**Registry validation**](../../scripts/validate_apis.py) | `python scriptsalidate_apis.py` reported 8 entries, no missing adapters, no unknown categories, no unknown tags, no unknown profile categories, and no missing quality fields. |
+| [**Registry validation**](../../scripts/validate_apis.py) | `python scripts\validate_apis.py` reported 8 entries, no missing adapters, no unknown categories, no unknown tags, no unknown profile categories, and no missing quality fields. |
 | [**Live runs**](../../src/api_agent/cli.py) | `run nvd search_cves --params '{"q":"CVE-2024-3094"}'` returned the xz backdoor record at CVSS 10.0 CRITICAL. The keyword form with `published_since` returned two July 2026 OpenSSL CVEs and the ID-order warning. |
 | [**Ruff**](../../pyproject.toml) | `python -m ruff check .` passed. |
 
@@ -313,7 +322,7 @@ were not run. Catalog status remains `requires_key` until credentials are config
 | Check | Result |
 |:---|:---|
 | [**Pytest**](../../tests/) | `python -m pytest -q` passed: 84 tests, 6 of them new. |
-| [**Registry validation**](../../scripts/validate_apis.py) | `python scriptsalidate_apis.py` reported 7 entries, no missing adapters, no unknown categories, no unknown tags, no unknown profile categories, and no missing quality fields. |
+| [**Registry validation**](../../scripts/validate_apis.py) | `python scripts\validate_apis.py` reported 7 entries, no missing adapters, no unknown categories, no unknown tags, no unknown profile categories, and no missing quality fields. |
 | [**Live run**](../../src/api_agent/cli.py) | `run secedgar search_companies --params '{"q":"Apple","limit":2}'` returned Apple Hospitality REIT and Apple Inc. with no warnings. |
 | [**Ruff**](../../pyproject.toml) | `python -m ruff check .` passed. |
 
@@ -348,7 +357,7 @@ were not run. Catalog status remains `requires_key` until credentials are config
 | Check | Result |
 |:---|:---|
 | [**Pytest**](../../tests/) | `python -m pytest -q` passed: 78 tests, 8 of them new. |
-| [**Registry validation**](../../scripts/validate_apis.py) | `python scriptsalidate_apis.py` reported 6 entries, no missing adapters, no unknown categories, no unknown tags, and no unknown profile categories. |
+| [**Registry validation**](../../scripts/validate_apis.py) | `python scripts\validate_apis.py` reported 6 entries, no missing adapters, no unknown categories, no unknown tags, and no unknown profile categories. |
 | [**Ruff**](../../pyproject.toml) | `python -m ruff check .` passed. |
 
 ## 2026-08-26 (finance anchor and MCP contract)
