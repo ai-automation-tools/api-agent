@@ -41,5 +41,11 @@ jobs:
       - name: Validate catalog
         run: python scripts/validate_apis.py
 
+      # The capability page is built from the registry and from the CLI/MCP source,
+      # so a new adapter that never regenerated it fails here rather than shipping
+      # a page that quietly omits it.
+      - name: Capability reference is current
+        run: python scripts/gen_capabilities.py --check
+
       - name: Smoke case discovery
         run: python scripts/smoke_test_adapters.py --dry-run
