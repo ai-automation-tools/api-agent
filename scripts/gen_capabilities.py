@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Generate Docs/CAPABILITIES.md -- every action this agent can take, in one page.
 
 A user's first question is "what can I actually ask this thing for", and the
