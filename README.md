@@ -67,6 +67,32 @@ pytest
 > [!TIP]
 > If editable install is blocked by the local Python script-entry state, run commands from source with `$env:PYTHONPATH='src'` before the command.
 
+## What you can do
+
+> [!TIP]
+> **[📋 `Docs/CAPABILITIES.md`](Docs/CAPABILITIES.md) is the full reference** — all 13 APIs and
+> every allowlisted operation with a copy-paste command line, plus the 10 CLI commands and the 5
+> MCP tools. It's generated from the registry and from the CLI/MCP source, so it can't drift from
+> what's actually installed.
+
+**If you don't know which API you need, don't pick one.** Ask the question and let the planner
+rank the sources:
+
+```powershell
+python -m api_agent.cli research "weather forecast in Seattle tomorrow" --max-sources 1
+python -m api_agent.cli plan "recent cve disclosures" --profile security
+python -m api_agent.cli catalog search "country population" --limit 5
+```
+
+| If you want to… | Run |
+|:---|:---|
+| See what the catalog covers | `catalog status`, `catalog search "<topic>"` |
+| See which sources a question would use, calling nothing | `plan "<question>"` |
+| Actually run that plan and store the results | `research "<question>"` |
+| Call one operation directly | `run <api> <operation> --params '{...}'` |
+| Find what you already fetched | `results`, `queries` |
+| Turn results into report-ready sources | `citations <result_id> --format markdown` |
+
 ## Common commands
 
 ```powershell
