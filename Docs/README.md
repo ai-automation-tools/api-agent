@@ -22,6 +22,7 @@
 | [**🧭 User Guide**](user-guide/README.md) | Install the project, search the catalog, run chained weather research, call adapters directly, and summarize saved results. |
 | [**🛠️ Development**](development/README.md) | Architecture and the full command reference. |
 | [**🗺️ Project Notes**](project/README.md) | Roadmap and changelog entries that show what changed and what is queued next. |
+| [**🧩 Portable Skills**](../skills/README.md) | Five vendor-neutral API-engineering skills that install into any agent CLI, distinct from the repo-specific `api-agent-research` skill. |
 
 ## 🧩 Fast Paths
 

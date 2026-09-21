@@ -14,6 +14,15 @@
 
 ---
 
+## 2026-09-21 (portable skills)
+
+### Added
+
+| Area | Change |
+|:---|:---|
+| [**`skills/`**](../../skills/README.md) | A root-level, vendor-neutral set of five API-engineering skills — `public-api-evaluation`, `api-client-resilience`, `api-response-normalization`, `rate-limit-and-quota-management`, `api-integration-testing` — as plain `SKILL.md` files that install into any agent CLI. They are the general craft of building against someone else's API, deliberately separate from the repo-specific `api-agent-research` skill in `.claude/`, which is wired to this repo's registry and adapters. Catalogued in `skills/README.md` and linked from the repo README and docs hub. |
+| **Weekly maintenance task** | A Windows scheduled task now reviews and refreshes the portable skills across all five specialized workspaces on a weekly cadence — see the automations inventory. |
+
 ## 2026-09-19 (capability reference)
 
 ### Added
