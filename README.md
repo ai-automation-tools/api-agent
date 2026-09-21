@@ -127,6 +127,7 @@ See [**API Agent Commands**](Docs/development/commands.md) for the full command 
 | [**🔌 Adapters**](src/api_agent/adapters/) | Allowlisted API clients for Frankfurter, FRED, Shodan, SEC EDGAR, NVD, CISA KEV, Open Library, REST Countries, Open-Meteo, Open-Meteo Geocoding, World Bank, Nominatim, and Zippopotam.us. |
 | [**🧪 Tests**](tests/) | Focused coverage for catalog loading, planner ranking, research profiles, the MCP tool contract, executor dispatch, result history, and mocked-HTTP adapter normalization. |
 | [**🛠️ Scripts**](scripts/) | Catalog refresh, registry validation, and adapter smoke tests. |
+| [**🧩 skills/**](skills/README.md) | Portable, vendor-neutral API-engineering skills that install into any agent CLI — separate from the repo-specific `api-agent-research` skill in `.claude/`. |
 | [**⚙️ .claude/**](.claude/settings.json) | Agent config: the `api-agent-research` skill, the date hook, and scoped permissions. |
 
 ## Architecture shape
