@@ -24,7 +24,7 @@ Git refuses to touch a repository whose `.git` belongs to another account, so th
 path needs a one-time exception:
 
 ```powershell
-git config --global --add safe.directory D:/AI_Agents/Projects/Mikes_AI_Lab/Agents/Specialized/API_Agent
+git config --global --add safe.directory D:/AI_Agents/Projects/Mikes_AI_Lab/Repos/AI-Automation-Tools/Org_Agents/API_Agent
 ```
 
 Without it, every Git command in this repo fails with `detected dubious ownership`.
@@ -150,9 +150,9 @@ Codex is configured to expose the API Agent FastMCP server with this entry in `C
 
 ```toml
 [mcp_servers.api_agent]
-command = "D:/AI_Agents/Projects/Mikes_AI_Lab/Agents/Specialized/API_Agent/.venv/Scripts/python.exe"
+command = "D:/AI_Agents/Projects/Mikes_AI_Lab/Repos/AI-Automation-Tools/Org_Agents/API_Agent/.venv/Scripts/python.exe"
 args = ["-m", "api_agent.server"]
-cwd = "D:/AI_Agents/Projects/Mikes_AI_Lab/Agents/Specialized/API_Agent"
+cwd = "D:/AI_Agents/Projects/Mikes_AI_Lab/Repos/AI-Automation-Tools/Org_Agents/API_Agent"
 
 ```
 
