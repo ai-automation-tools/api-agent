@@ -8,6 +8,8 @@
 
 <p align="center">
   <a href="Docs/README.md"><strong>Explore the docs &raquo;</strong></a>
+  &nbsp;·&nbsp;
+  <a href="skills/README.md"><strong>Browse the skills &raquo;</strong></a>
 </p>
 
 <p align="center">
