@@ -60,7 +60,8 @@
     ],
     "risk_notes": [
       "ECB reference rates only. Not tradable market prices, and not investment advice.",
-      "Rates are published once per working day; weekend and holiday requests return the previous working day."
+      "Rates are published once per working day; weekend and holiday requests return the previous working day.",
+      "V1 responses now carry RFC 9745 Deprecation/Link headers pointing to V2 as of v2.4.0 (2026-09-09); V1 still functions with no announced sunset date."
     ],
     "attribution": "Exchange rates from Frankfurter, sourced from the European Central Bank.",
     "rate_limit_notes": [
