@@ -7,6 +7,10 @@ from api_agent.catalog import Catalog, CategoryTaxonomy, ProfileRegistry
 from api_agent.models import APIEntry, ResearchPlan, ResearchProfile
 
 STOPWORDS = {"a", "an", "and", "by", "for", "from", "in", "of", "on", "the", "to", "with"}
+# Words that describe every source rather than any one. "data" sits in the descriptions
+# of World Bank, Open-Meteo, REST Countries and FRED, so a finance question that said
+# "market data" ranked a weather API.
+STOPWORDS |= {"api", "apis", "data", "info", "information"}
 
 _WORD = re.compile(r"[a-z0-9]+")
 
