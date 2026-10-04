@@ -92,6 +92,9 @@ python -m api_agent.cli run nvd search_cves --params '{"q":"openssl","limit":5,"
 python -m api_agent.cli run cisakev search_known_exploited --params '{"q":"CVE-2021-44228"}'
 ```
 
+> [!NOTE]
+> These lines are written for PowerShell 7+, which passes the JSON's inner double quotes through as written: don't backslash-escape them. Windows PowerShell 5.1 strips them instead, so there use `--params '{\"q\":\"Apple\"}'`.
+
 Frankfurter `get_rates` requires `base` and accepts optional `symbols` (a comma-separated string or a list) and `date`. Omitting `date` returns the latest published rates; a weekend or holiday date returns the previous working day.
 
 NVD `search_cves` requires `q` and accepts optional `limit` and `published_since`. A `q` shaped like `CVE-2024-3094` becomes an ID lookup; anything else becomes a keyword search. NVD returns keyword matches in CVE ID order rather than by date, so an unfiltered first page is the oldest matches, not the newest: pass `published_since` for recent disclosures. The API needs both ends of a date window and rejects one wider than 120 days, so the adapter supplies the end date and clamps a wider window with a warning. Unkeyed callers get 5 requests per rolling 30 seconds.
