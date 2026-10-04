@@ -53,6 +53,12 @@ def test_a_query_of_only_filler_returns_an_empty_plan() -> None:
     assert "No catalog entries matched" in plan.reason
 
 
+def test_generic_words_do_not_pull_in_unrelated_sources() -> None:
+    plan = Planner(Catalog.load()).plan("microsoft company filings and market data", profile="market")
+    assert "secedgar" in plan.selected_apis
+    assert "openmeteo" not in plan.selected_apis
+
+
 def test_compound_catalog_terms_stay_reachable() -> None:
     """Tokenizing on every non-alphanumeric run is what keeps whole-word scoring honest.
 
