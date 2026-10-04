@@ -14,6 +14,15 @@
 
 ---
 
+## 2026-10-04 (planner noise words)
+
+### Fixed
+
+| Area | Change |
+|:---|:---|
+| [**Planner**](../../src/api_agent/planner.py) | `api`, `apis`, `data`, `info`, and `information` are now stopwords. "data" appears in four catalog descriptions, so `plan "microsoft company filings and market data" --profile market` ranked Open-Meteo and World Bank alongside SEC EDGAR and Frankfurter. Covered by a new planner test. |
+| [**Commands**](../development/commands.md#adapter-execution) | Added a note on `--params` quoting: the examples are written for PowerShell 7+, and Windows PowerShell 5.1 needs the inner quotes backslash-escaped. |
+
 ## 2026-09-21 (portable skills)
 
 ### Added
