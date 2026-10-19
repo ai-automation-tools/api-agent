@@ -1,7 +1,21 @@
 # API Changes
 
 > Maintained weekly by the Domain Intel routine. Newest first. Entries older than 90 days
-> move to `archive/<yyyy-Qn>.md`. Last updated: 2026-10-06.
+> move to `archive/<yyyy-Qn>.md`. Last updated: 2026-10-13.
+
+## 2026-10-13: frankfurter: v2.6.0/v2.6.1 tighten V2 validation, drop BCRP, relabel history
+
+- **What:** `v2.6.0` (2026-09-30) removed Banco Central de Reserva del Perú (BCRP) as a data
+  provider and fixed V2 behavior: 404 for trailing path segments, strict `YYYY-MM-DD` date
+  validation, and validation of unsupported currency scopes. `v2.6.1` (2026-10-02) changed
+  retired-currency names to CLDR names with year ranges instead of "(old)", and relabelled
+  several historical series under successor currency codes. The release notes mark nothing as
+  breaking or deprecated, and V1 still has no announced sunset date (see 2026-09-22).
+- **Why it matters here:** These changes touch V2 only; the `frankfurter` adapter calls V1,
+  so nothing breaks. When the adapter moves to V2, send strict ISO dates and no trailing
+  slashes, and don't parse currency names. Historical rates for relabelled currencies can
+  differ from earlier pulls. No registry field was changed.
+- **Source:** https://github.com/lineofflight/frankfurter/releases (retrieved 2026-10-13)
 
 ## 2026-10-06: nvd: enrichment is now risk-prioritized; CVE pages and history feed changed
 
