@@ -19,7 +19,7 @@
   ·
   <a href="Docs/development/architecture.md">Architecture</a>
   ·
-  <a href="Docs/project/ROADMAP.md">Roadmap</a>
+  <a href="Docs/ROADMAP.md">Roadmap</a>
   ·
   <a href="config/api_registry.seed.json">API Registry</a>
   ·
@@ -187,8 +187,8 @@ no-auth adapter. Runtime result history is written under `data/result_history/`,
 | [**User Guide**](Docs/user-guide/README.md) | Install the project, search the catalog, run chained weather research, execute adapters, and summarize saved results. |
 | [**Architecture Note**](Docs/development/architecture.md) | The original design decision: registry first, adapters only, small MCP surface. |
 | [**Command Reference**](Docs/development/commands.md) | Setup, catalog, planning, execution, validation, and refresh commands. |
-| [**Changelog**](Docs/project/CHANGELOG.md) | What changed while the scaffold, adapters, MCP setup, and result history came together. |
-| [**Roadmap**](Docs/project/ROADMAP.md) | Named next actions for API expansion, planner behavior, result history, and MCP hardening. |
+| [**Changelog**](Docs/CHANGELOG.md) | What changed while the scaffold, adapters, MCP setup, and result history came together. |
+| [**Roadmap**](Docs/ROADMAP.md) | Named next actions for API expansion, planner behavior, result history, and MCP hardening. |
 | [**Research skill**](.claude/skills/api-agent-research/SKILL.md) | The repo-local skill that keeps catalog and adapter changes inside the registry-and-adapters boundary. |
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
