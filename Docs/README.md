@@ -21,7 +21,8 @@
 | [**📋 CAPABILITIES.md**](CAPABILITIES.md) | **Start here.** Every API and allowlisted operation with a runnable command line, plus the CLI commands and MCP tools. Generated from the registry and the CLI/MCP source; CI fails if it is stale. |
 | [**🧭 User Guide**](user-guide/README.md) | Install the project, search the catalog, run chained weather research, call adapters directly, and summarize saved results. |
 | [**🛠️ Development**](development/README.md) | Architecture and the full command reference. |
-| [**🗺️ Project Notes**](project/README.md) | Roadmap and changelog entries that show what changed and what is queued next. |
+| [**🗺️ Roadmap**](ROADMAP.md) | Done phases, what is queued next, and the go-live gates. |
+| [**📜 Changelog**](CHANGELOG.md) | Dated entries that show what changed and why. |
 | [**🧩 Portable Skills**](../skills/README.md) | Five vendor-neutral API-engineering skills that install into any agent CLI, distinct from the repo-specific `api-agent-research` skill. |
 
 ## 🧩 Fast Paths
@@ -31,7 +32,7 @@
 | [**Run a query**](user-guide/README.md#-first-run) | Use catalog search, planning, chained research execution, direct operations, and result summaries in order. |
 | [**Change agent behavior**](development/architecture.md) | Read the registry, planner, adapter, envelope, and MCP boundaries before editing code. |
 | [**Check commands**](development/commands.md) | Copy the exact CLI, validation, smoke-test, and MCP setup commands. |
-| [**Review project status**](project/ROADMAP.md) | C06-C08 are complete; check known follow-up conditions before defining the next task. |
+| [**Review project status**](ROADMAP.md) | Phases 1-4 are done; check the known follow-up conditions and the go-live gates before defining the next task. |
 | [**Configure keyed APIs**](development/commands.md#keyed-api-setup) | Set up FRED and Shodan credentials and run their allowlisted operations. |
 
 ## 🔎 Navigation Audit
@@ -39,9 +40,9 @@
 | Check | Status |
 |:---|:---|
 | [**Root README links here**](../README.md) | The repository front door points to this docs hub. |
-| [**Section indexes exist**](README.md) | User guide, development, and project notes each have their own folder entry point. |
+| [**Section indexes exist**](README.md) | User guide and development each have their own folder entry point; the roadmap and changelog sit beside this hub. |
 | [**Leaf docs are reachable**](development/README.md) | Each moved document is linked from its section index instead of living only in a flat folder. |
-| [**Back-links are present**](project/README.md) | Section indexes link back to this hub, and this hub links back to the repository root. |
+| [**Back-links are present**](ROADMAP.md) | Section indexes link back to this hub, and this hub links back to the repository root. |
 
 <p align="right">(<a href="#docs-top">back to top</a>)</p>
 
@@ -51,5 +52,5 @@
   <a href="../README.md">← Repository home</a> ·
   <a href="user-guide/README.md">User guide</a> ·
   <a href="development/README.md">Development</a> ·
-  <a href="project/README.md">Project notes</a>
+  <a href="ROADMAP.md">Roadmap</a>
 </p>

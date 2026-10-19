@@ -137,5 +137,5 @@ process environment variable before running either adapter.
 <p align="center">
   <a href="../README.md">← Docs home</a> ·
   <a href="../development/README.md">Development</a> ·
-  <a href="../project/README.md">Project notes</a>
+  <a href="../ROADMAP.md">Roadmap</a>
 </p>
