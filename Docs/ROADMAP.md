@@ -12,8 +12,10 @@
 
 ---
 
-Worked by hand. The weekly refresh (API-Agent Weekly Refresh, part of the Org Agents weekly
-refresh) updates `Docs/intel/` and the portable skills, not this file. **Every item above
+Worked weekly by the **API-Agent Weekly Roadmap** routine (Mon 21:00, one item per run as a
+`roadmap/auto-` PR; it skips `🔒 Needs Mike` items) and by hand. The weekly refresh (API-Agent
+Weekly Refresh, part of the Org Agents weekly refresh) updates `Docs/intel/` and the portable
+skills, not this file. **Every item above
 `## After go-live` is a go-live gate**; go-live means the workspace is in daily use with its
 skills harvested into agent-skills. Ticking an item adds its line to the
 [changelog](CHANGELOG.md) and updates any doc it made stale, in the same commit. Item ids (`D01`,
