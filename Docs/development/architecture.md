@@ -447,7 +447,7 @@ anchor. Open-Meteo Geocoding closed the last gap: Nominatim and Zippopotam.us bo
 `limited` because of a mandatory User-Agent and a 1-request-per-second cap on one and undocumented
 terms on the other, so neither qualified as an anchor. The place-to-weather chain now runs through that anchor
 rather than Nominatim. Most anchors still expose a single operation, and the phase-1 target of 15 validated adapters is still ahead. The named next actions
-live in the [roadmap](../project/ROADMAP.md).
+live in the [roadmap](../ROADMAP.md).
 
 ---
 
