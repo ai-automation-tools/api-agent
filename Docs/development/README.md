@@ -33,5 +33,5 @@ Start with the architecture note when a change touches registry metadata, planne
 <p align="center">
   <a href="../README.md">← Docs home</a> ·
   <a href="../user-guide/README.md">User guide</a> ·
-  <a href="../project/README.md">Project notes</a>
+  <a href="../ROADMAP.md">Roadmap</a>
 </p>
