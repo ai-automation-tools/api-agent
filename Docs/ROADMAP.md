@@ -95,7 +95,7 @@ marks one only Mike can do.
 
 - [x] CI green on push and PR: lint, tests, registry validation, smoke-case discovery — done 2026-09-16: C10, `.github/workflows/ci.yml`
 - [x] Portable skills harvested into agent-skills — done 2026-09-22: the five `skills/` bundles are in `Skills/Domain/API/` of `ai-automation-tools/agent-skills`
-- [ ] small Full-history secret scan (gitleaks or equivalent) comes back clean; only variable names in `.env.example`
+- [-] `small` Full-history secret scan (gitleaks or equivalent) comes back clean; only variable names in `.env.example` — done 2026-10-19: `gitleaks git --redact -v .` (v8.30.1) scanned all 48 non-merge commits, no leaks; every `.env.example` value is empty and no `.env` was ever committed
 - [ ] The `api_agent` MCP server is used for real research questions from Mike's agent sessions for a week, and Mike calls it in daily use 🔒 Needs Mike
 
 ## After go-live

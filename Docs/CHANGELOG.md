@@ -14,6 +14,14 @@
 
 ---
 
+## 2026-10-19 (secret scan gate)
+
+### Verified
+
+| Area | Change |
+|:---|:---|
+| [**Go-live**](ROADMAP.md#-go-live) | *Go-live.* Full-history secret scan: `gitleaks git --redact -v .` (v8.30.1) scanned all 48 non-merge commits across every ref and found no leaks. Every variable in [`.env.example`](../.env.example) is empty, and no `.env` file appears anywhere in history. No code change. |
+
 ## 2026-10-19 (catalog text for common verbs)
 
 ### Fixed
