@@ -163,9 +163,9 @@ Restart Codex after changing MCP config so the new tool server is loaded.
 
 ## Keyed API setup
 
-Set `FRED_API_KEY` or `SHODAN_API_KEY` in the process environment before starting
-the CLI or MCP server. The app does not load `.env` automatically. Variable names
-and account links are in [**Environment example**](../../.env.example); a missing
+Copy [**`.env.example`**](../../.env.example) to `.env` and set `FRED_API_KEY` or
+`SHODAN_API_KEY` there. The adapters load `.env` on import; a variable already in the
+environment wins. Variable names and account links are in the example; a missing
 key raises `MissingAPIKeyError` with the setup link.
 
 | Source | Access | Operation |

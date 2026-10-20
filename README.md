@@ -163,7 +163,7 @@ See [**API Agent Commands**](docs/development/commands.md) for the full command 
 | [**Shodan**](https://developer.shodan.io/api) | `requires_key` | `lookup_host` (stored IP metadata) |
 
 REST Countries, FRED, and Shodan read `RESTCOUNTRIES_API_KEY`, `FRED_API_KEY`, and
-`SHODAN_API_KEY` from the process environment. See [**Keyed API setup**](docs/development/commands.md#keyed-api-setup) for commands and account links. `.env` is not loaded automatically.
+`SHODAN_API_KEY` from `.env` (copy `.env.example`). See [**Keyed API setup**](docs/development/commands.md#keyed-api-setup) for commands and account links.
 The default, market, and security profiles remain no-auth; keyed sources require an explicit opt-in.
 
 ## Validation
