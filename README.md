@@ -7,19 +7,19 @@
 </p>
 
 <p align="center">
-  <a href="Docs/README.md"><strong>Explore the docs &raquo;</strong></a>
+  <a href="docs/README.md"><strong>Explore the docs &raquo;</strong></a>
   &nbsp;·&nbsp;
   <a href="skills/README.md"><strong>Browse the skills &raquo;</strong></a>
 </p>
 
 <p align="center">
-  <a href="Docs/user-guide/README.md">User Guide</a>
+  <a href="docs/user-guide/README.md">User Guide</a>
   ·
-  <a href="Docs/development/commands.md">Commands</a>
+  <a href="docs/development/commands.md">Commands</a>
   ·
-  <a href="Docs/development/architecture.md">Architecture</a>
+  <a href="docs/development/architecture.md">Architecture</a>
   ·
-  <a href="Docs/ROADMAP.md">Roadmap</a>
+  <a href="docs/ROADMAP.md">Roadmap</a>
   ·
   <a href="config/api_registry.seed.json">API Registry</a>
   ·
@@ -72,7 +72,7 @@ pytest
 ## What you can do
 
 > [!TIP]
-> **[📋 `Docs/CAPABILITIES.md`](Docs/CAPABILITIES.md) is the full reference** — all 13 APIs and
+> **[📋 `docs/reference/CAPABILITIES.md`](docs/reference/CAPABILITIES.md) is the full reference** — all 13 APIs and
 > every allowlisted operation with a copy-paste command line, plus the 10 CLI commands and the 5
 > MCP tools. It's generated from the registry and from the CLI/MCP source, so it can't drift from
 > what's actually installed.
@@ -117,13 +117,13 @@ python scripts\validate_apis.py
 python scripts\smoke_test_adapters.py --dry-run
 ```
 
-See [**API Agent Commands**](Docs/development/commands.md) for the full command list.
+See [**API Agent Commands**](docs/development/commands.md) for the full command list.
 
 ## What's in here
 
 | Area | What it holds |
 |:---|:---|
-| [**📚 Docs**](Docs/README.md) | User guide, development notes, command reference, roadmap, changelog, and repo-local skill rules. |
+| [**📚 Docs**](docs/README.md) | User guide, development notes, command reference, roadmap, changelog, and repo-local skill rules. |
 | [**⚙️ Config**](config/api_registry.seed.json) | Curated API registry metadata, local overrides, category taxonomy, and research profiles. |
 | [**🐍 Source**](src/api_agent/) | Catalog search, planner logic, adapter execution, normalization, citations, CLI, and MCP server code. |
 | [**🔌 Adapters**](src/api_agent/adapters/) | Allowlisted API clients for Frankfurter, FRED, Shodan, SEC EDGAR, NVD, CISA KEV, Open Library, REST Countries, Open-Meteo, Open-Meteo Geocoding, World Bank, Nominatim, and Zippopotam.us. |
@@ -163,7 +163,7 @@ See [**API Agent Commands**](Docs/development/commands.md) for the full command 
 | [**Shodan**](https://developer.shodan.io/api) | `requires_key` | `lookup_host` (stored IP metadata) |
 
 REST Countries, FRED, and Shodan read `RESTCOUNTRIES_API_KEY`, `FRED_API_KEY`, and
-`SHODAN_API_KEY` from the process environment. See [**Keyed API setup**](Docs/development/commands.md#keyed-api-setup) for commands and account links. `.env` is not loaded automatically.
+`SHODAN_API_KEY` from the process environment. See [**Keyed API setup**](docs/development/commands.md#keyed-api-setup) for commands and account links. `.env` is not loaded automatically.
 The default, market, and security profiles remain no-auth; keyed sources require an explicit opt-in.
 
 ## Validation
@@ -183,12 +183,15 @@ no-auth adapter. Runtime result history is written under `data/result_history/`,
 
 | Document | Why read it |
 |:---|:---|
-| [**Docs Hub**](Docs/README.md) | Start here when you want the repo map instead of a command snippet. |
-| [**User Guide**](Docs/user-guide/README.md) | Install the project, search the catalog, run chained weather research, execute adapters, and summarize saved results. |
-| [**Architecture Note**](Docs/development/architecture.md) | The original design decision: registry first, adapters only, small MCP surface. |
-| [**Command Reference**](Docs/development/commands.md) | Setup, catalog, planning, execution, validation, and refresh commands. |
-| [**Changelog**](Docs/CHANGELOG.md) | What changed while the scaffold, adapters, MCP setup, and result history came together. |
-| [**Roadmap**](Docs/ROADMAP.md) | Named next actions for API expansion, planner behavior, result history, and MCP hardening. |
+| [**Docs Hub**](docs/README.md) | Start here when you want the repo map instead of a command snippet. |
+| [**Capabilities**](docs/reference/CAPABILITIES.md) | Every API, allowlisted operation, CLI command and MCP tool, generated from the registry and source. |
+| [**Resources**](docs/reference/RESOURCES.md) | Curated, dated links for public-API research and integration: directories, specs, the registry APIs' own docs, tools, MCP. |
+| [**Security**](SECURITY.md) | How to report a problem, and the guardrails that keep execution inside the allowlist. |
+| [**User Guide**](docs/user-guide/README.md) | Install the project, search the catalog, run chained weather research, execute adapters, and summarize saved results. |
+| [**Architecture Note**](docs/development/architecture.md) | The original design decision: registry first, adapters only, small MCP surface. |
+| [**Command Reference**](docs/development/commands.md) | Setup, catalog, planning, execution, validation, and refresh commands. |
+| [**Changelog**](docs/CHANGELOG.md) | What changed while the scaffold, adapters, MCP setup, and result history came together. |
+| [**Roadmap**](docs/ROADMAP.md) | Named next actions for API expansion, planner behavior, result history, and MCP hardening. |
 | [**Research skill**](.claude/skills/api-agent-research/SKILL.md) | The repo-local skill that keeps catalog and adapter changes inside the registry-and-adapters boundary. |
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
@@ -197,7 +200,7 @@ no-auth adapter. Runtime result history is written under `data/result_history/`,
 
 <p align="center">
   <a href="https://github.com/ai-automation-tools">← The other agent workspaces</a> ·
-  <a href="Docs/README.md">📚 Docs</a> ·
+  <a href="docs/README.md">📚 Docs</a> ·
   <a href="AGENTS.md">Agent doctrine</a> ·
   <a href="#readme-top">back to top ↑</a>
 </p>

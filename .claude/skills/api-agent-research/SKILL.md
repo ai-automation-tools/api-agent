@@ -11,7 +11,7 @@ Use this skill to preserve the project architecture: a searchable API registry, 
 
 ## Workflow
 
-1. Read `AGENTS.md` and `Docs/development/architecture.md` before changing architecture.
+1. Read `AGENTS.md` and `docs/development/architecture.md` before changing architecture.
 2. Search `config/api_registry.seed.json` and `config/api_registry.local.json` before adding a new API.
 3. Add or update catalog metadata before implementing execution.
 4. Implement execution only through `src/api_agent/adapters/<api_id>.py`.
