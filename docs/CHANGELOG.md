@@ -14,6 +14,10 @@
 
 ---
 
+## 2026-10-20 (headed public)
+
+- **2026-10-20: headed public.** The roadmap's go-live phase is now `## 🚦 Public release` above `## After public release`, with release-prep gates added (LICENSE, ready-for-a-stranger README, release dry run). The daily Agent Graduate job takes it public once they're all ticked and Mike approves the release issue. `AGENTS.md` *Standing defaults* updated.
+
 ## 2026-10-20 (FRED live-verified)
 
 - **FRED adapter verified live; keyed adapters done.** With `FRED_API_KEY` in `.env`, `python -m api_agent.cli run fred search_series --params '{"q":"federal funds rate","limit":3}'` returned FEDFUNDS, DFF and FF (3 of 103,276 matches), and the envelope's `source_url` carries no key. The roadmap's live-verify item is ticked.

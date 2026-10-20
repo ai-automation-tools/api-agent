@@ -16,7 +16,7 @@ Worked weekly by the **API-Agent Weekly Roadmap** routine (Mon 21:00, one item p
 `roadmap/auto-` PR; it skips `🔒 Needs Mike` items) and by hand. The weekly refresh (API-Agent
 Weekly Refresh, part of the Org Agents weekly refresh) updates `docs/intel/` and the portable
 skills, not this file. **Every item above
-`## After go-live` is a go-live gate**; go-live means the workspace is in daily use with its
+`## After public release` is a go-live gate**; go-live means the workspace is in daily use with its
 skills harvested into agent-skills. Ticking an item adds its line to the
 [changelog](CHANGELOG.md) and updates any doc it made stale, in the same commit. Item ids (`D01`,
 `B04`, `C14`, …) are referenced from the changelog and commit messages; keep them.
@@ -91,14 +91,17 @@ marks one only Mike can do.
 - [x] **Live-verify the keyed adapters** — done 2026-10-20: both keys in `.env`. Shodan: `run shodan lookup_host` on 8.8.8.8 returned the stored host record on the free `oss` plan. FRED: `run fred search_series` for "federal funds rate" returned FEDFUNDS, DFF and FF (3 of 103,276), with the key kept out of the recorded `source_url`
 - [x] **Improve catalog text for common verbs**: Whole-word scoring left a smaller version of the same problem: `lookup` appears in nine of thirteen entries, so "company cik lookup" still trails two unrelated sources behind the right one. This is catalog wording, not scoring: the fix is tightening `description` and `research_use_cases`, the way C09 did for `country` and `population`. — done 2026-10-19: reworded `description` and `research_use_cases` in `config/api_registry.seed.json` so `lookup` survives only in the `lookup_postal_code` and `lookup_host` operation names; "company cik lookup" now plans SEC EDGAR and Zippopotam.us instead of SEC EDGAR, CISA KEV and Frankfurter; regression test in `tests/test_planner.py`
 
-## 🚦 Go-live
+## 🚦 Public release
 
 - [x] CI green on push and PR: lint, tests, registry validation, smoke-case discovery — done 2026-09-16: C10, `.github/workflows/ci.yml`
 - [x] Portable skills harvested into agent-skills — done 2026-09-22: the five `skills/` bundles are in `Skills/Domain/API/` of `ai-automation-tools/agent-skills`
 - [ ] small Full-history secret scan (gitleaks or equivalent) comes back clean; only variable names in `.env.example`
 - [ ] `small` In daily use: `python scripts/usage.py --check --min-days 10` passes (at least 10 active days in the last 30, counted from local Claude Code session logs in this clone; scheduled jobs' worktrees don't count). Measured, so no one has to say it
+- [ ] `small` `LICENSE` at the root: Apache-2.0, the org's default for public tools (Agent-Chat, cronsole, edge-spectrum), with the README's licence line pointing at it
+- [ ] `small` Ready for a stranger: the README's setup works from a fresh clone with only what it says to install; no doc points at Mike's local folders, private repos or scheduled jobs as if the reader had them (say what they are, or drop the line); `.env.example` holds names only
+- [ ] `small` Release dry run: `Publish-OrgRepo.ps1 -Name <repo> -Path <clone> -Kind workspace -CheckOnly` (the org's release gates: open PRs, commit emails, gitleaks over all history, local paths, CI) reports every gate but `roadmap` as `ok`; paste its output in the PR
 
-## After go-live
+## After public release
 
 Nothing below blocks go-live.
 
