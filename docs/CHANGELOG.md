@@ -14,6 +14,13 @@
 
 ---
 
+## 2026-10-20 (secrets in .env)
+
+- **2026-10-20: secrets in `.env`, names in `.env.example`** (the agent workspace standard,
+  agent-skills #48). Real values live in a gitignored `.env`, not in shell profiles or user
+  environment variables, so the workspace says what it needs wherever it's cloned.
+  `scripts/envfile.py` loads it; the adapters load it through `require_env`'s module, and `check-structure.py` now enforces the rule.
+
 ## 2026-10-20 (agent workspace standard)
 
 ### Docs

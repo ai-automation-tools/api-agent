@@ -19,8 +19,8 @@ owner, not a public issue).
 
 ## Secrets
 
-Keyed sources (FRED, Shodan, REST Countries) read their key from the process environment
-only; the app never loads `.env` on its own. [`.env.example`](.env.example) holds variable
+Keyed sources (FRED, Shodan, REST Countries) read their key from the repo's gitignored
+`.env`, loaded by `src/api_agent/adapters/base.py`; a variable already in the environment wins. [`.env.example`](.env.example) holds variable
 names and where to get a value, nothing else. Never commit `.env*`, keys or tokens, and keep
 sensitive payloads out of the raw cache (`make_envelope(..., raw_payload=...)`).
 

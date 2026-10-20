@@ -2,9 +2,16 @@ from __future__ import annotations
 
 import os
 from abc import ABC, abstractmethod
+from pathlib import Path
 from typing import Any, ClassVar
 
 import httpx
+from dotenv import load_dotenv
+
+# Keys live in the repo's gitignored .env (names in .env.example). Loaded once, here,
+# because every keyed adapter reads its key through require_env below. An existing
+# environment variable wins (override=False); a missing file is a no-op.
+load_dotenv(Path(__file__).resolve().parents[3] / ".env", override=False)
 
 from api_agent.models import OperationSpec, ResultEnvelope
 
