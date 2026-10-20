@@ -108,7 +108,7 @@ Minimum fields:
   "base_url": "https://openlibrary.org",
   "status": "candidate",
   "tags": [],
-  "research_use_cases": ["book lookup", "author research", "publication history"],
+  "research_use_cases": ["book metadata", "author research", "publication history"],
   "supported_operations": ["search_books", "get_work", "get_author"],
   "risk_notes": ["Community data quality varies by record."],
   "attribution": "Data from Open Library (Internet Archive).",
@@ -211,9 +211,11 @@ Two properties of that are worth knowing before changing catalog text or scoring
   "population by country"; the same trap pulled Frankfurter in through a tag's `query_hints`.
   Write what a source is *for*.
 
-A residue of the second point is still open: `lookup` appears in nine of thirteen entries, so
-`company cik lookup` trails two unrelated sources behind the right one. That is catalog wording
-to tighten, not a scoring change.
+- **Generic verbs belong in operation names, not prose.** `lookup` once sat in nine of thirteen
+  entries' descriptions and use cases, so every "... lookup" question ranked CISA KEV and
+  Frankfurter behind the right source. The prose now names the domain instead ("book
+  metadata", "country profiles", "cve details by id"); only the `lookup_postal_code` and
+  `lookup_host` operation names still carry the word, and those are pinned to the adapters.
 
 ### Research Profiles
 
