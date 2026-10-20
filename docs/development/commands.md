@@ -24,7 +24,7 @@ Git refuses to touch a repository whose `.git` belongs to another account, so th
 path needs a one-time exception:
 
 ```powershell
-git config --global --add safe.directory D:/AI_Agents/Projects/Mikes_AI_Lab/Repos/AI-Automation-Tools/Org_Agents/API_Agent
+git config --global --add safe.directory (Resolve-Path .).Path.Replace('\', '/')   # run from the clone root
 ```
 
 Without it, every Git command in this repo fails with `detected dubious ownership`.
@@ -149,13 +149,13 @@ python -m api_agent.cli run restcountries search_country --params '{"name":"Cana
 
 ## MCP Setup
 
-Codex is configured to expose the API Agent FastMCP server with this entry in `C:\\Users\\mikes\\.codex\\config.toml`:
+To expose the API Agent FastMCP server to Codex, add this entry to `~/.codex/config.toml`, with `<clone>` replaced by the absolute path of your clone (forward slashes):
 
 ```toml
 [mcp_servers.api_agent]
-command = "D:/AI_Agents/Projects/Mikes_AI_Lab/Repos/AI-Automation-Tools/Org_Agents/API_Agent/.venv/Scripts/python.exe"
+command = "<clone>/.venv/Scripts/python.exe"
 args = ["-m", "api_agent.server"]
-cwd = "D:/AI_Agents/Projects/Mikes_AI_Lab/Repos/AI-Automation-Tools/Org_Agents/API_Agent"
+cwd = "<clone>"
 
 ```
 

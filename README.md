@@ -38,6 +38,7 @@
   <img src="https://img.shields.io/badge/Pydantic-2.x-e92063?style=flat-square&logo=pydantic&logoColor=white" alt="Pydantic 2">
   <img src="https://img.shields.io/badge/httpx-HTTP-2ea44f?style=flat-square" alt="httpx">
   <img src="https://img.shields.io/badge/pytest-tests-0A9EDC?style=flat-square&logo=pytest&logoColor=white" alt="pytest">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache_2.0-2ea44f?style=flat-square" alt="Apache-2.0"></a>
 </p>
 
 ---
