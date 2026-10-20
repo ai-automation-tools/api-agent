@@ -14,6 +14,14 @@
 
 ---
 
+## 2026-10-19 (catalog text for common verbs)
+
+### Fixed
+
+| Area | Change |
+|:---|:---|
+| [**Catalog**](../config/api_registry.seed.json) | *Phase 5: Verification.* Improve catalog text for common verbs: `lookup` sat in the prose of nine of thirteen entries, so "company cik lookup" planned SEC EDGAR, CISA KEV and Frankfurter. Rewrote eight `description` / `research_use_cases` strings to name the domain instead ("book metadata", "country profiles", "cve details by id", "company name to CIK"); the word now survives only in the `lookup_postal_code` and `lookup_host` operation names. The query now plans SEC EDGAR and Zippopotam.us. No scorer change. Regression test in [`tests/test_planner.py`](../tests/test_planner.py); [`CAPABILITIES.md`](CAPABILITIES.md) regenerated. |
+
 ## 2026-10-19 (roadmap standard)
 
 ### Docs

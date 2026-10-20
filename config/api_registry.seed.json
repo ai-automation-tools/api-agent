@@ -10,7 +10,7 @@
     "status": "validated",
     "tags": [],
     "research_use_cases": [
-      "known-exploited vulnerability lookup",
+      "known-exploited vulnerability checks",
       "remediation deadline tracking",
       "ransomware-linked CVE research"
     ],
@@ -51,7 +51,7 @@
       "economics-development"
     ],
     "research_use_cases": [
-      "exchange rate lookup",
+      "latest exchange rates",
       "currency conversion",
       "historical reference rates"
     ],
@@ -120,14 +120,14 @@
     "id": "nominatim",
     "name": "Nominatim",
     "category": "geo-places",
-    "description": "OpenStreetMap geocoding for place-name search and coordinate lookup.",
+    "description": "OpenStreetMap geocoding for place-name search and address-to-coordinate resolution.",
     "docs_url": "https://nominatim.org/release-docs/latest/api/Overview/",
     "auth": "none",
     "base_url": "https://nominatim.openstreetmap.org",
     "status": "limited",
     "research_use_cases": [
       "geocoding",
-      "place lookup",
+      "place and address geocoding",
       "coordinates for weather APIs"
     ],
     "supported_operations": [
@@ -164,7 +164,7 @@
     "status": "validated",
     "tags": [],
     "research_use_cases": [
-      "cve lookup",
+      "cve details by id",
       "vulnerability disclosure research",
       "cvss severity triage"
     ],
@@ -204,7 +204,7 @@
     "base_url": "https://openlibrary.org",
     "status": "validated",
     "research_use_cases": [
-      "book lookup",
+      "book metadata",
       "author research",
       "publication history"
     ],
@@ -318,7 +318,7 @@
       "geo-places"
     ],
     "research_use_cases": [
-      "country lookup",
+      "country profiles",
       "population by country",
       "regional comparisons"
     ],
@@ -357,7 +357,7 @@
       "finance-markets"
     ],
     "research_use_cases": [
-      "company lookup",
+      "company name to CIK",
       "ticker to CIK resolution",
       "public company identification"
     ],
@@ -391,7 +391,7 @@
     "name": "Shodan",
     "category": "cybersecurity-threat",
     "tags": [],
-    "description": "Passive host IP lookup of existing Shodan observations, ports and host metadata.",
+    "description": "Passive host IP context from existing Shodan observations, ports and host metadata.",
     "docs_url": "https://developer.shodan.io/api",
     "auth": "apiKey",
     "base_url": "https://api.shodan.io",
@@ -469,14 +469,14 @@
     "id": "zippopotam",
     "name": "Zippopotam.us",
     "category": "geo-places",
-    "description": "Postal/ZIP code to place name, state or region, and coordinate lookup for supported countries.",
+    "description": "Postal/ZIP code to place name, state or region, and coordinate resolution for supported countries.",
     "docs_url": "https://www.zippopotam.us/",
     "auth": "none",
     "base_url": "https://api.zippopotam.us",
     "status": "limited",
     "tags": [],
     "research_use_cases": [
-      "postal code to place lookup",
+      "postal code to place name",
       "postal code to coordinates",
       "reverse enrichment for place-name records"
     ],
