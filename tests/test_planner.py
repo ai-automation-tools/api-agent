@@ -73,3 +73,16 @@ def test_an_identifier_is_split_into_searchable_tokens() -> None:
     # "CVE-2024-3094" was one unsplittable term before, so it matched nothing at all.
     plan = Planner(Catalog.load()).plan("CVE-2024-3094", require_no_auth=True)
     assert plan.selected_apis[0] == "nvd"
+
+
+def test_a_common_verb_does_not_pull_in_unrelated_sources() -> None:
+    """Catalog prose avoids "lookup": it sat in nine of thirteen entries, so it ranked
+    a vulnerability catalog and an exchange-rate API behind every "... lookup" question.
+
+    Only operation names still carry it (`lookup_postal_code`, `lookup_host`), and
+    those are pinned to the adapters.
+    """
+    plan = Planner(Catalog.load()).plan("company cik lookup", require_no_auth=True)
+    assert plan.selected_apis[0] == "secedgar"
+    assert "cisakev" not in plan.selected_apis
+    assert "frankfurter" not in plan.selected_apis
