@@ -89,7 +89,7 @@ marks one only Mike can do.
 ## 🔎 Phase 5: Verification
 
 - [!] **Live-verify the keyed adapters**: blocked on credentials, not code. FRED and Shodan have never run against real credentials. A free FRED key closes half of it; Shodan needs an account whose plan allows host lookups 🔒 Needs Mike
-- [ ] **Improve catalog text for common verbs**: Whole-word scoring left a smaller version of the same problem: `lookup` appears in nine of thirteen entries, so "company cik lookup" still trails two unrelated sources behind the right one. This is catalog wording, not scoring: the fix is tightening `description` and `research_use_cases`, the way C09 did for `country` and `population`.
+- [x] **Improve catalog text for common verbs**: Whole-word scoring left a smaller version of the same problem: `lookup` appears in nine of thirteen entries, so "company cik lookup" still trails two unrelated sources behind the right one. This is catalog wording, not scoring: the fix is tightening `description` and `research_use_cases`, the way C09 did for `country` and `population`. — done 2026-10-19: reworded `description` and `research_use_cases` in `config/api_registry.seed.json` so `lookup` survives only in the `lookup_postal_code` and `lookup_host` operation names; "company cik lookup" now plans SEC EDGAR and Zippopotam.us instead of SEC EDGAR, CISA KEV and Frankfurter; regression test in `tests/test_planner.py`
 
 ## 🚦 Go-live
 
@@ -105,7 +105,7 @@ Nothing below blocks go-live.
 ### 🔭 Later
 
 - [ ] **Reach 15 validated adapters**: Eight validated no-auth adapters exist against a phase-1 target of 15. Depth inside existing categories, not new categories, is what is missing.
-- [ ] **Measure test coverage**: 171 tests pass but cover an unknown share of the package. `pytest-cov` is not installed, so there is no number to act on.
+- [ ] **Measure test coverage**: 185 tests pass but cover an unknown share of the package. `pytest-cov` is not installed, so there is no number to act on.
 - [ ] **Exercise the MCP server against a real client**: `test_mcp_contract.py` records against a stub FastMCP. Nothing proves a real client can start `api_agent.server` and call the five tools; only the manual A02 check has.
 
 ---
