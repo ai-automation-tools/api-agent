@@ -152,7 +152,7 @@ Decisions a scheduled job takes without asking. It records each as a proposal in
 [`docs/operations/OPEN-QUESTIONS.md`](docs/operations/OPEN-QUESTIONS.md) with a `Proceeds`
 date seven days out and applies it then unless Mike has answered no.
 
-- **Visibility:** stays private for now (the org notes call public defensible later; going public is Mike's call).
+- **Visibility:** headed public (2026-10-20). When every item under `## 🚦 Public release` is ticked, the daily Agent Graduate job runs the org's release gates and asks Mike on a `release-approval` issue; only his approval flips it. No job ever changes visibility.
 - **Real targets:** research questions answered from the registry's no-auth public APIs. Keyed APIs only once their key is in `.env`.
 - **Third-party skills, MCP servers and tools:** evaluated in a write-up first, then adopted
   by proposal; never installed silently. A `.mcp.json` change still waits in its held PR.
