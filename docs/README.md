@@ -8,7 +8,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/audience-users_and_builders-8B5CF6?style=for-the-badge" alt="Users and builders">
-  <img src="https://img.shields.io/badge/sections-3-2ea44f?style=for-the-badge" alt="Three documentation sections">
+  <img src="https://img.shields.io/badge/sections-4-2ea44f?style=for-the-badge" alt="Four documentation sections">
   <a href="../README.md"><img src="https://img.shields.io/badge/↩-repository_root-6B7280?style=for-the-badge" alt="Repository root"></a>
 </p>
 
@@ -18,12 +18,15 @@
 
 | Section | What to read there |
 |:---|:---|
-| [**📋 CAPABILITIES.md**](CAPABILITIES.md) | **Start here.** Every API and allowlisted operation with a runnable command line, plus the CLI commands and MCP tools. Generated from the registry and the CLI/MCP source; CI fails if it is stale. |
+| [**📋 reference/CAPABILITIES.md**](reference/CAPABILITIES.md) | **Start here.** Every API and allowlisted operation with a runnable command line, plus the CLI commands and MCP tools. Generated from the registry and the CLI/MCP source; CI fails if it is stale. |
+| [**🔗 reference/RESOURCES.md**](reference/RESOURCES.md) | Curated API directories, specs, the registry APIs' own docs and policies, tools and MCP material, each link verified and dated. |
+| [**📡 Intel**](intel/README.md) | Dated, sourced changes to registry APIs, candidate new APIs, and API practice, refreshed weekly. Check it before version or deprecation advice. |
 | [**🧭 User Guide**](user-guide/README.md) | Install the project, search the catalog, run chained weather research, call adapters directly, and summarize saved results. |
 | [**🛠️ Development**](development/README.md) | Architecture and the full command reference. |
 | [**🗺️ Roadmap**](ROADMAP.md) | Done phases, what is queued next, and the go-live gates. |
 | [**📜 Changelog**](CHANGELOG.md) | Dated entries that show what changed and why. |
 | [**🧩 Portable Skills**](../skills/README.md) | Five vendor-neutral API-engineering skills that install into any agent CLI, distinct from the repo-specific `api-agent-research` skill. |
+| [**🤖 Agent doctrine**](../AGENTS.md) | The rules every agent session here follows: registry first, adapters only, small MCP surface. |
 
 ## 🧩 Fast Paths
 
@@ -40,7 +43,7 @@
 | Check | Status |
 |:---|:---|
 | [**Root README links here**](../README.md) | The repository front door points to this docs hub. |
-| [**Section indexes exist**](README.md) | User guide and development each have their own folder entry point; the roadmap and changelog sit beside this hub. |
+| [**Section indexes exist**](README.md) | User guide, development and intel each have their own folder entry point, reference pages sit in `reference/`, and only the roadmap and changelog sit beside this hub. |
 | [**Leaf docs are reachable**](development/README.md) | Each moved document is linked from its section index instead of living only in a flat folder. |
 | [**Back-links are present**](ROADMAP.md) | Section indexes link back to this hub, and this hub links back to the repository root. |
 

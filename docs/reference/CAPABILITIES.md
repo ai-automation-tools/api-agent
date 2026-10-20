@@ -46,7 +46,7 @@ Run these from the repository root. `--help` on any of them prints the options.
 
 ## MCP tools
 
-The same surface for an agent instead of a shell. Install the extra (`python -m pip install -e ".[mcp]"`) and run `python -m api_agent.server`; [the setup entry](development/commands.md#mcp-setup) has the client config.
+The same surface for an agent instead of a shell. Install the extra (`python -m pip install -e ".[mcp]"`) and run `python -m api_agent.server`; [the setup entry](../development/commands.md#mcp-setup) has the client config.
 
 | Tool | What it does |
 |:---|:---|
@@ -200,8 +200,8 @@ python -m api_agent.cli run shodan lookup_host --params '{"ip":"8.8.8.8"}'
 ---
 
 <p align="center">
-  <a href="../README.md">← Repository home</a> ·
-  <a href="README.md">📚 Docs hub</a> ·
-  <a href="user-guide/README.md">User guide</a> ·
-  <a href="development/commands.md">Full command reference</a>
+  <a href="../../README.md">← Repository home</a> ·
+  <a href="../README.md">📚 Docs hub</a> ·
+  <a href="../user-guide/README.md">User guide</a> ·
+  <a href="../development/commands.md">Full command reference</a>
 </p>
