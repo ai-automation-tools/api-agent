@@ -14,6 +14,10 @@
 
 ---
 
+## 2026-10-20 (other agent CLIs)
+
+- *Tooling:* `scripts/gen-vendor-configs.py` generates Codex (`.codex/`), Gemini CLI (`.gemini/`, `.geminiignore`) and Antigravity (`.agents/`) config from `.claude/` and `.mcp.json`: shared skills, MCP servers, command rules and guard hooks, with every guardrail that doesn't carry over listed in `docs/reference/OTHER-CLIS.md`. AGENTS.md points there; CI checks the generated files are current.
+
 ## 2026-10-20 (release prep)
 
 - **Two Public release gates ticked.** Full-history secret scan clean (gitleaks over every ref, run by the release dry run) and an Apache-2.0 `LICENSE` with a README badge. `docs/development/commands.md` no longer names a local clone path (the release gates' `paths` check flagged it).
