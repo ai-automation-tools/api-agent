@@ -51,7 +51,7 @@ The folder name must match the `name:` in the frontmatter, or the skill silently
 
 <p align="center">
   <a href="../README.md">← API Agent home</a> ·
-  <a href="../Docs/README.md">Docs hub</a> ·
+  <a href="../docs/README.md">Docs hub</a> ·
   <a href="../.claude/skills/api-agent-research/SKILL.md">The repo-specific skill</a>
 </p>
 

@@ -14,13 +14,34 @@
 
 ---
 
+## 2026-10-20 (agent workspace standard)
+
+### Docs
+
+| Area | Change |
+|:---|:---|
+| [**Docs folder**](README.md) | Renamed `Docs/` to `docs/`. Windows hid the difference, but every `Docs/` link was broken on GitHub's case-sensitive paths. Fixed in the root README, AGENTS.md, CLAUDE.md, the roadmap, `skills/README.md`, the `api-agent-research` skill and `.claude/settings.json` (the `Edit`/`Write` allow rules). |
+| [**Capability reference**](reference/CAPABILITIES.md) | Moved `docs/CAPABILITIES.md` to `docs/reference/CAPABILITIES.md`, so the docs root holds only README, ROADMAP and CHANGELOG. [`scripts/gen_capabilities.py`](../scripts/gen_capabilities.py) now writes there and emits links one level deeper; the page was regenerated. |
+| [**Resources**](reference/RESOURCES.md) | New: 40 curated resources for public-API research and integration (OpenAPI, JSON Schema, RFC 9457, the RateLimit and OAuth 2.1 drafts, each registry API's own docs and usage policy, HTTP tooling, MCP spec and FastMCP, API directories), every link opened and dated 2026-10-20. |
+| [**Docs index**](README.md) | Added rows for RESOURCES, intel and AGENTS.md; CAPABILITIES row points at `reference/`. |
+| [**AGENTS.md**](../AGENTS.md) | Added Capabilities, Resources and intel, and Automations sections. The "current domain intel" note moved here from CLAUDE.md, since it isn't Claude-specific. The Automations table names the `roadmap/auto-*` and `workspace/refresh-*` jobs and holds settings, hooks, `.mcp.json` and the registry seed for a person. |
+| [**CLAUDE.md**](../CLAUDE.md) | Now only the import comment and `@AGENTS.md`. |
+| [**SECURITY.md**](../SECURITY.md) | New: how to report a problem, and the guardrails (registry allowlist, adapters only, no generic HTTP tool, permission rules, date hook, held paths, env-only keys). |
+
+### Added
+
+| Area | Change |
+|:---|:---|
+| [**Workspace checks**](../scripts/) | `check-structure.py`, `validate-skills.py` and `check-links.py` from the agent-workspace-builder skill. The repo keeps its own registry-driven `gen_capabilities.py`. |
+| [**CI**](../.github/workflows/ci.yml) | Runs the three checks and their self-checks after the existing lint, test, catalog and capability steps; the workflow is now `permissions: contents: read`. |
+
 ## 2026-10-19 (catalog text for common verbs)
 
 ### Fixed
 
 | Area | Change |
 |:---|:---|
-| [**Catalog**](../config/api_registry.seed.json) | *Phase 5: Verification.* Improve catalog text for common verbs: `lookup` sat in the prose of nine of thirteen entries, so "company cik lookup" planned SEC EDGAR, CISA KEV and Frankfurter. Rewrote eight `description` / `research_use_cases` strings to name the domain instead ("book metadata", "country profiles", "cve details by id", "company name to CIK"); the word now survives only in the `lookup_postal_code` and `lookup_host` operation names. The query now plans SEC EDGAR and Zippopotam.us. No scorer change. Regression test in [`tests/test_planner.py`](../tests/test_planner.py); [`CAPABILITIES.md`](CAPABILITIES.md) regenerated. |
+| [**Catalog**](../config/api_registry.seed.json) | *Phase 5: Verification.* Improve catalog text for common verbs: `lookup` sat in the prose of nine of thirteen entries, so "company cik lookup" planned SEC EDGAR, CISA KEV and Frankfurter. Rewrote eight `description` / `research_use_cases` strings to name the domain instead ("book metadata", "country profiles", "cve details by id", "company name to CIK"); the word now survives only in the `lookup_postal_code` and `lookup_host` operation names. The query now plans SEC EDGAR and Zippopotam.us. No scorer change. Regression test in [`tests/test_planner.py`](../tests/test_planner.py); [`CAPABILITIES.md`](reference/CAPABILITIES.md) regenerated. |
 
 ## 2026-10-19 (roadmap standard)
 
@@ -54,7 +75,7 @@
 
 | Area | Change |
 |:---|:---|
-| [**Capability reference**](CAPABILITIES.md) | One page answering "what can I ask this for": every API and allowlisted operation with a copy-paste command line, the 10 CLI commands, and the 5 MCP tools. The answer was previously spread across the registry, `commands.md` and `server.py`, and no page listed the MCP tools at all. |
+| [**Capability reference**](reference/CAPABILITIES.md) | One page answering "what can I ask this for": every API and allowlisted operation with a copy-paste command line, the 10 CLI commands, and the 5 MCP tools. The answer was previously spread across the registry, `commands.md` and `server.py`, and no page listed the MCP tools at all. |
 | [**`scripts/gen_capabilities.py`**](../scripts/gen_capabilities.py) | Builds that page from `config/api_registry.seed.json` plus an `ast` parse of `cli.py` and `server.py` -- no import, so it runs in CI where the `mcp` extra is not installed. A command or tool with no blurb, a keyed source with no named environment variable, or an unrecognized `auth` value each fail the script rather than producing a page that silently omits them. CI runs `--check`. |
 
 ## 2026-09-16 (planner scoring)
