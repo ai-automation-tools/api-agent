@@ -1,0 +1,42 @@
+{
+  "context": {
+    "fileName": [
+      "AGENTS.md"
+    ]
+  },
+  "advanced": {
+    "ignoreLocalEnv": true
+  },
+  "mcpServers": {
+    "memory": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-memory"
+      ],
+      "env": {
+        "MEMORY_FILE_PATH": "./.claude/mcp-memory.json"
+      }
+    }
+  },
+  "tools": {
+    "allowed": [
+      "run_shell_command(pytest)",
+      "run_shell_command(python -m pytest)",
+      "run_shell_command(python -m ruff)",
+      "run_shell_command(python -m api_agent.cli)",
+      "run_shell_command(git status)",
+      "run_shell_command(git diff)",
+      "run_shell_command(git log)",
+      "run_shell_command(git branch)"
+    ],
+    "exclude": [
+      "run_shell_command(rm -rf)",
+      "run_shell_command(git reset --hard)",
+      "run_shell_command(git push --force)",
+      "run_shell_command(git clean -fdx)"
+    ]
+  }
+}

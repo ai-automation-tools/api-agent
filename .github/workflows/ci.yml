@@ -50,6 +50,9 @@ jobs:
       - name: Capability reference is current
         run: python scripts/gen_capabilities.py --check
 
+      - name: Other CLIs' configs are current
+        run: python scripts/gen-vendor-configs.py --check
+
       - name: Smoke case discovery
         run: python scripts/smoke_test_adapters.py --dry-run
 
