@@ -111,6 +111,16 @@ MCP-tool-surface work here.
 For README and documentation-tree work, use the user-scoped `repo-docs-builder` skill.
 Keep links relative so GitHub and Obsidian both render the docs.
 
+## Other agent CLIs
+
+This workspace is built for Claude Code, and `scripts/gen-vendor-configs.py` generates what
+it can for **Codex** (`.codex/`), **Gemini CLI** (`.gemini/`, `.geminiignore`) and
+**Antigravity** (`.agents/`): the wired skills, MCP servers, command rules and guard hooks.
+**Not every guardrail carries over.** [`docs/reference/OTHER-CLIS.md`](docs/reference/OTHER-CLIS.md)
+lists what doesn't, per CLI; read it before working here outside Claude Code. Codex and
+Gemini load their folder only after you trust it. To change any of it, edit `.claude/` or
+`.mcp.json` and rerun the script; never edit the generated files.
+
 ## Capabilities
 
 Every API, allowlisted operation, CLI command and MCP tool is in
