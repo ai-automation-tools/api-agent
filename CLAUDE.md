@@ -17,10 +17,3 @@ Verify with /context — CLAUDE.md should appear under "Memory files".
 -->
 
 @AGENTS.md
-
-## Current domain intel
-
-`Docs/intel/` holds facts about the outside world for this workspace's domain, refreshed
-weekly: changes to registry APIs, candidate new APIs, and API spec/practice changes, each
-dated and sourced. Check it before giving version, deprecation, pricing, or platform advice
-about any API this repo touches.
