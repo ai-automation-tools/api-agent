@@ -14,6 +14,10 @@
 
 ---
 
+## 2026-10-20 (FRED live-verified)
+
+- **FRED adapter verified live; keyed adapters done.** With `FRED_API_KEY` in `.env`, `python -m api_agent.cli run fred search_series --params '{"q":"federal funds rate","limit":3}'` returned FEDFUNDS, DFF and FF (3 of 103,276 matches), and the envelope's `source_url` carries no key. The roadmap's live-verify item is ticked.
+
 ## 2026-10-20 (Shodan live-verified)
 
 - **Shodan adapter verified live.** With `SHODAN_API_KEY` in `.env`, `python -m api_agent.cli run shodan lookup_host --params '{"ip":"8.8.8.8"}'` returned the stored host record (Google LLC, AS15169, ports 53 and 443) on Shodan's free `oss` plan, so host lookups don't need a paid plan. FRED remains unverified.
