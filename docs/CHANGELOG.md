@@ -14,6 +14,14 @@
 
 ---
 
+## 2026-10-20 (proceed unless vetoed)
+
+- **2026-10-20: proceed unless vetoed.** Mike wants fewer asks. `🔒 Needs Mike` now marks
+  only money, credentials, going public, outward actions and permission changes; other
+  judgment calls are proposals in `docs/operations/OPEN-QUESTIONS.md` that apply after
+  seven days unless vetoed. AGENTS.md gains *Standing defaults*. The "Mike says it's in
+  daily use" gate is now measured by `scripts/usage.py`.
+
 ## 2026-10-20 (secrets in .env)
 
 - **2026-10-20: secrets in `.env`, names in `.env.example`** (the agent workspace standard,

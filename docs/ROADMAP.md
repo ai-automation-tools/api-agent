@@ -96,7 +96,7 @@ marks one only Mike can do.
 - [x] CI green on push and PR: lint, tests, registry validation, smoke-case discovery — done 2026-09-16: C10, `.github/workflows/ci.yml`
 - [x] Portable skills harvested into agent-skills — done 2026-09-22: the five `skills/` bundles are in `Skills/Domain/API/` of `ai-automation-tools/agent-skills`
 - [ ] small Full-history secret scan (gitleaks or equivalent) comes back clean; only variable names in `.env.example`
-- [ ] The `api_agent` MCP server is used for real research questions from Mike's agent sessions for a week, and Mike calls it in daily use 🔒 Needs Mike
+- [ ] `small` In daily use: `python scripts/usage.py --check --min-days 10` passes (at least 10 active days in the last 30, counted from local Claude Code session logs in this clone; scheduled jobs' worktrees don't count). Measured, so no one has to say it
 
 ## After go-live
 
