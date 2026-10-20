@@ -66,7 +66,7 @@ Grouped by how far each source has been proven. `validated` means the adapter ha
 
 Catalog of vulnerabilities CISA has confirmed are being actively exploited, with required remediation due dates.
 
-*Good for:* known-exploited vulnerability lookup, remediation deadline tracking, ransomware-linked CVE research. *Access:* open, no key. [Docs](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
+*Good for:* known-exploited vulnerability checks, remediation deadline tracking, ransomware-linked CVE research. *Access:* open, no key. [Docs](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
 
 ```powershell
 python -m api_agent.cli run cisakev search_known_exploited --params '{"q":"CVE-2021-44228","limit":3}'
@@ -76,7 +76,7 @@ python -m api_agent.cli run cisakev search_known_exploited --params '{"q":"CVE-2
 
 Foreign exchange reference rates published by the European Central Bank, latest and historical.
 
-*Good for:* exchange rate lookup, currency conversion, historical reference rates. *Access:* open, no key. [Docs](https://frankfurter.dev/)
+*Good for:* latest exchange rates, currency conversion, historical reference rates. *Access:* open, no key. [Docs](https://frankfurter.dev/)
 
 ```powershell
 python -m api_agent.cli run frankfurter get_rates --params '{"base":"USD","symbols":"EUR,GBP,JPY"}'
@@ -86,7 +86,7 @@ python -m api_agent.cli run frankfurter get_rates --params '{"base":"USD","symbo
 
 Published vulnerability records from the NIST National Vulnerability Database, with CVSS scores and CWE mappings.
 
-*Good for:* cve lookup, vulnerability disclosure research, cvss severity triage. *Access:* open, no key. [Docs](https://nvd.nist.gov/developers/vulnerabilities)
+*Good for:* cve details by id, vulnerability disclosure research, cvss severity triage. *Access:* open, no key. [Docs](https://nvd.nist.gov/developers/vulnerabilities)
 
 ```powershell
 python -m api_agent.cli run nvd search_cves --params '{"q":"CVE-2024-3094"}'
@@ -96,7 +96,7 @@ python -m api_agent.cli run nvd search_cves --params '{"q":"CVE-2024-3094"}'
 
 Books, authors, works, subjects, editions, and publication metadata.
 
-*Good for:* book lookup, author research, publication history. *Access:* open, no key. [Docs](https://openlibrary.org/developers/api)
+*Good for:* book metadata, author research, publication history. *Access:* open, no key. [Docs](https://openlibrary.org/developers/api)
 
 ```powershell
 python -m api_agent.cli run openlibrary search_books --params '{"q":"foundation isaac asimov","limit":3}'
@@ -126,7 +126,7 @@ python -m api_agent.cli run openmeteogeo search_places --params '{"q":"Seattle",
 
 Company records filed with the U.S. Securities and Exchange Commission, including the ticker-to-CIK index.
 
-*Good for:* company lookup, ticker to CIK resolution, public company identification. *Access:* open, no key. [Docs](https://www.sec.gov/search-filings/edgar-application-programming-interfaces)
+*Good for:* company name to CIK, ticker to CIK resolution, public company identification. *Access:* open, no key. [Docs](https://www.sec.gov/search-filings/edgar-application-programming-interfaces)
 
 ```powershell
 python -m api_agent.cli run secedgar search_companies --params '{"q":"Apple","limit":3}'
@@ -147,9 +147,9 @@ python -m api_agent.cli run worldbank get_indicator_values --params '{"country":
 
 #### Nominatim — `nominatim`
 
-OpenStreetMap geocoding for place-name search and coordinate lookup.
+OpenStreetMap geocoding for place-name search and address-to-coordinate resolution.
 
-*Good for:* geocoding, place lookup, coordinates for weather APIs. *Access:* open, no key. [Docs](https://nominatim.org/release-docs/latest/api/Overview/)
+*Good for:* geocoding, place and address geocoding, coordinates for weather APIs. *Access:* open, no key. [Docs](https://nominatim.org/release-docs/latest/api/Overview/)
 
 ```powershell
 python -m api_agent.cli run nominatim search_places --params '{"q":"Ottawa Canada","limit":1}'
@@ -157,9 +157,9 @@ python -m api_agent.cli run nominatim search_places --params '{"q":"Ottawa Canad
 
 #### Zippopotam.us — `zippopotam`
 
-Postal/ZIP code to place name, state or region, and coordinate lookup for supported countries.
+Postal/ZIP code to place name, state or region, and coordinate resolution for supported countries.
 
-*Good for:* postal code to place lookup, postal code to coordinates, reverse enrichment for place-name records. *Access:* open, no key. [Docs](https://www.zippopotam.us/)
+*Good for:* postal code to place name, postal code to coordinates, reverse enrichment for place-name records. *Access:* open, no key. [Docs](https://www.zippopotam.us/)
 
 ```powershell
 python -m api_agent.cli run zippopotam lookup_postal_code --params '{"country":"us","postal_code":"90210"}'
@@ -181,7 +181,7 @@ python -m api_agent.cli run fred search_series --params '{"q":"federal funds rat
 
 Country profile data including names, capitals, regions, population, and borders.
 
-*Good for:* country lookup, population by country, regional comparisons. *Access:* needs a bearer token in `RESTCOUNTRIES_API_KEY`. [Docs](https://restcountries.com/docs/countries)
+*Good for:* country profiles, population by country, regional comparisons. *Access:* needs a bearer token in `RESTCOUNTRIES_API_KEY`. [Docs](https://restcountries.com/docs/countries)
 
 ```powershell
 python -m api_agent.cli run restcountries search_country --params '{"name":"Canada"}'
@@ -189,7 +189,7 @@ python -m api_agent.cli run restcountries search_country --params '{"name":"Cana
 
 #### Shodan — `shodan`
 
-Passive host IP lookup of existing Shodan observations, ports and host metadata.
+Passive host IP context from existing Shodan observations, ports and host metadata.
 
 *Good for:* passive IP context, host exposure metadata. *Access:* needs an API key in `SHODAN_API_KEY`. [Docs](https://developer.shodan.io/api)
 
