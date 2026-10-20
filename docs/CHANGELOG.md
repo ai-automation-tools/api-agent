@@ -14,6 +14,10 @@
 
 ---
 
+## 2026-10-20 (release prep)
+
+- **Two Public release gates ticked.** Full-history secret scan clean (gitleaks over every ref, run by the release dry run) and an Apache-2.0 `LICENSE` with a README badge. `docs/development/commands.md` no longer names a local clone path (the release gates' `paths` check flagged it).
+
 ## 2026-10-20 (headed public)
 
 - **2026-10-20: headed public.** The roadmap's go-live phase is now `## 🚦 Public release` above `## After public release`, with release-prep gates added (LICENSE, ready-for-a-stranger README, release dry run). The daily Agent Graduate job takes it public once they're all ticked and Mike approves the release issue. `AGENTS.md` *Standing defaults* updated.

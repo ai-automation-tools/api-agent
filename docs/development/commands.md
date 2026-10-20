@@ -24,7 +24,7 @@ Git refuses to touch a repository whose `.git` belongs to another account, so th
 path needs a one-time exception:
 
 ```powershell
-git config --global --add safe.directory D:/AI_Agents/Projects/Mikes_AI_Lab/Repos/AI-Automation-Tools/Org_Agents/API_Agent
+git config --global --add safe.directory (Resolve-Path .).Path.Replace('\', '/')   # run from the clone root
 ```
 
 Without it, every Git command in this repo fails with `detected dubious ownership`.
