@@ -14,6 +14,10 @@
 
 ---
 
+## 2026-10-20 (release gate: other CLIs)
+
+- *Public release:* the "Ready for a stranger" gate now also requires the README to say the workspace works with Codex, Gemini CLI and Antigravity and to link `docs/reference/OTHER-CLIS.md`.
+
 ## 2026-10-20 (other agent CLIs)
 
 - *Tooling:* `scripts/gen-vendor-configs.py` generates Codex (`.codex/`), Gemini CLI (`.gemini/`, `.geminiignore`) and Antigravity (`.agents/`) config from `.claude/` and `.mcp.json`: shared skills, MCP servers, command rules and guard hooks, with every guardrail that doesn't carry over listed in `docs/reference/OTHER-CLIS.md`. AGENTS.md points there; CI checks the generated files are current.
