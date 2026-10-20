@@ -145,3 +145,18 @@ Two scheduled jobs open PRs here. Neither merges.
 Changes to `.claude/settings.json`, `.claude/hooks/`, `.mcp.json` and
 `config/api_registry.seed.json` are held for a person, whichever job makes them. The registry
 is the execution allowlist, so a new or re-statused entry widens what the agent can call.
+
+## Standing defaults
+
+Decisions a scheduled job takes without asking. It records each as a proposal in
+[`docs/operations/OPEN-QUESTIONS.md`](docs/operations/OPEN-QUESTIONS.md) with a `Proceeds`
+date seven days out and applies it then unless Mike has answered no.
+
+- **Visibility:** stays private for now (the org notes call public defensible later; going public is Mike's call).
+- **Real targets:** research questions answered from the registry's no-auth public APIs. Keyed APIs only once their key is in `.env`.
+- **Third-party skills, MCP servers and tools:** evaluated in a write-up first, then adopted
+  by proposal; never installed silently. A `.mcp.json` change still waits in its held PR.
+
+**Only these wait for Mike's answer:** spending money; accounts, keys or credentials;
+making anything public; real-world or outward actions (posting, emailing, publishing,
+scanning or testing systems that aren't a sandbox); widening what an agent may do.
