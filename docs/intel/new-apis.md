@@ -1,7 +1,7 @@
 # New API Candidates
 
 > Maintained weekly by the Domain Intel routine. Newest first. Entries older than 90 days
-> move to `archive/<yyyy-Qn>.md`. Last updated: 2026-09-22.
+> move to `archive/<yyyy-Qn>.md`. Last updated: 2026-10-20.
 >
 > Candidates only. Adding one of these to the registry means writing an adapter in `src/`,
 > which is a separate job from this log.
@@ -48,6 +48,14 @@
 - **Source:** https://www.crossref.org/documentation/retrieve-metadata/data-citations/,
   https://www.crossref.org/blog/strengthening-support-for-data-citations-and-saying-goodbye-to-event-data/
   (retrieved 2026-09-22)
+
+## Re-checked 2026-10-20
+
+- **EPSS** is still labeled BETA, no rate limit or terms on the `/epss` page
+  (https://api.first.org/epss/, retrieved 2026-10-20).
+- **Crossref Data Citations** is still beta, with no promotion date
+  (https://www.crossref.org/documentation/retrieve-metadata/data-citations/, retrieved
+  2026-10-20).
 
 ## Checked, not recorded
 
