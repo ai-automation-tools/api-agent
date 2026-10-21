@@ -14,6 +14,11 @@
 
 ---
 
+## 2026-10-20 (weekly upkeep)
+
+- *Intel:* REST Countries v5 limits and the Nauru rename recorded; Frankfurter, EPSS and Crossref re-checked with no change.
+- *Skills:* `api-client-resilience` now says throttling arrives as `503` + `Retry-After` (Frankfurter) or a quota `403` (REST Countries), not only `429`.
+
 ## 2026-10-20 (release gate: other CLIs)
 
 - *Public release:* the "Ready for a stranger" gate now also requires the README to say the workspace works with Codex, Gemini CLI and Antigravity and to link `docs/reference/OTHER-CLIS.md`.
