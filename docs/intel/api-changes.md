@@ -1,7 +1,33 @@
 # API Changes
 
 > Maintained weekly by the Domain Intel routine. Newest first. Entries older than 90 days
-> move to `archive/<yyyy-Qn>.md`. Last updated: 2026-10-13.
+> move to `archive/<yyyy-Qn>.md`. Last updated: 2026-10-20.
+
+## 2026-10-20: restcountries: v5 edge limit, soft monthly cap, Nauru renamed to Naoero
+
+- **What:** The REST Countries changelog records bearer-token auth on `/v5` endpoints (April
+  2026), a soft monthly request cap with a grace period before `403` (April 2026), and edge
+  rate limiting that returns `429` (June 2026). The changelog says the threshold is 20
+  requests per second; the docs page says 20 requests per 10 seconds. Treat the lower rate as
+  the limit. The free plan caps page size at 100. In October 2026 Nauru was renamed Naoero in
+  `names.common`, `names.official` and `names.native`; the old names moved to
+  `names.alternates`, country codes are unchanged. September 2026 added `descriptions.short`
+  and `descriptions.long`. The changelog says nothing about a v3.1 sunset.
+- **Why it matters here:** The registry entry (`requires_key`, bearer, `api.restcountries.com`)
+  already matches. Match countries by code, not by common name, and expect `429` on bursts
+  above the limit. Cite the `rc_live_demo` demo key only as sample data, not as research
+  output. The edge limit is not yet in the entry's `rate_limit_notes`; that file is a hold
+  path, so this run left it unchanged.
+- **Source:** https://restcountries.com/changelog and https://restcountries.com/docs/countries
+  (retrieved 2026-10-20)
+
+## 2026-10-20: frankfurter: no release after v2.6.1
+
+- **What:** `v2.6.1` (2026-10-02) is still the latest release; no breaking change, deprecation
+  or V1 sunset is announced. Its upgrade notes ask self-hosters to run a full backfill and a
+  blend rebuild.
+- **Why it matters here:** Nothing to change. The 2026-09-22 `risk_notes` line stays accurate.
+- **Source:** https://github.com/lineofflight/frankfurter/releases (retrieved 2026-10-20)
 
 ## 2026-10-13: frankfurter: v2.6.0/v2.6.1 tighten V2 validation, drop BCRP, relabel history
 
