@@ -94,7 +94,7 @@ marks one only Mike can do.
 ## 🚦 Public release
 
 - [x] CI green on push and PR: lint, tests, registry validation, smoke-case discovery — done 2026-09-16: C10, `.github/workflows/ci.yml`
-- [x] Portable skills harvested into agent-skills — done 2026-09-22: the five `skills/` bundles are in `Skills/Domain/API/` of `ai-automation-tools/agent-skills`
+- [x] Portable skills harvested into agent-skills — done 2026-09-22: the five `skills/` bundles are in `skills/domain/api/` of `ai-automation-tools/agent-skills`
 - [x] small Full-history secret scan (gitleaks or equivalent) comes back clean; only variable names in `.env.example` — done 2026-10-20: the `Publish-OrgRepo.ps1 -Kind workspace -CheckOnly` gitleaks pass over every ref is clean; `.env.example` holds names only (supersedes PR #26, which predated the `docs/` move)
 - [ ] `small` In daily use: `python scripts/usage.py --check --min-days 10` passes (at least 10 active days in the last 30, counted from local Claude Code session logs in this clone; scheduled jobs' worktrees don't count). Measured, so no one has to say it
 - [x] `small` `LICENSE` at the root: Apache-2.0, the org's default for public tools (Agent-Chat, cronsole, edge-spectrum), with the README's licence line pointing at it — done 2026-10-20: `LICENSE` (Apache-2.0, same text as media-studio) and a licence badge in the README
