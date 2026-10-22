@@ -2,12 +2,12 @@
 
 # 🔀 Other agent CLIs
 
-This workspace is built for Claude Code (`.claude/`), and `scripts/gen-vendor-configs.py` derives what it can for Codex, Gemini CLI and Antigravity. `AGENTS.md` is the doctrine for all of them. Edit `.claude/` or `.mcp.json`, then rerun the script; never edit the generated files.
+This workspace is built for Claude Code (`.claude/`), and `scripts/gen-vendor-configs.py` derives what it can for Codex and Antigravity. `AGENTS.md` is the doctrine for all of them. Edit `.claude/` or `.mcp.json`, then rerun the script; never edit the generated files.
 
 ## What carries over
 
-- **Skills** (1): `.agents/skills/`, read by all three.
-- **Generated files:** `.agents/mcp_config.json`, `.codex/config.toml`, `.codex/rules/workspace.rules`, `.gemini/settings.json`, `.geminiignore`
+- **Skills** (1): `.agents/skills/`, read by both.
+- **Generated files:** `.agents/mcp_config.json`, `.codex/config.toml`, `.codex/rules/workspace.rules`
 
 ## What doesn't, per CLI
 
@@ -18,13 +18,6 @@ Read this before relying on a guardrail outside Claude Code.
 - Codex loads `.codex/` only after you trust this folder; until then none of its settings, rules, hooks or MCP servers apply.
 - `Read(./.env)` (deny) has no equivalent: Codex rules cover commands only.
 - `Read(./.env.*)` (deny) has no equivalent: Codex rules cover commands only.
-- The `UserPromptSubmit` hook `pwsh -NoProfile -File ".claude/hooks/inject-date.ps1"` (matcher `*`) is Claude Code only.
-
-### Gemini CLI
-
-- Gemini CLI loads `.gemini/` only after you trust this folder; until then none of its settings, rules, hooks or MCP servers apply.
-- No project-level "ask" tier: shell commands outside `tools.allowed` prompt anyway, which covers `Bash(python -m pip install:*)`, `Bash(pip install:*)`, `Bash(git commit:*)`, `Bash(git push:*)`, `Bash(git checkout:*)`, `Bash(git merge:*)`, `Bash(rm:*)`, `Bash(mv:*)`, `Bash(curl:*)`, `Bash(wget:*)`, as long as you don't approve them for the session.
-- `.geminiignore` keeps `.env`, `.env.*` out of Gemini's file tools, but not out of a shell command like `cat`.
 - The `UserPromptSubmit` hook `pwsh -NoProfile -File ".claude/hooks/inject-date.ps1"` (matcher `*`) is Claude Code only.
 
 ### Antigravity
