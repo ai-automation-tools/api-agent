@@ -2,9 +2,9 @@
 
 ## Reporting a problem
 
-This is a private workspace. If you find a leaked key, an unsafe default, or a way to make
-the agent call something outside its allowlist, tell Mike directly (a message to the repo
-owner, not a public issue).
+If you find a leaked key, an unsafe default, or a way to make the agent call something
+outside its allowlist, report it privately through the repository's **Security** tab
+(**Report a vulnerability**), not in a public issue.
 
 ## Guardrails in this repo
 
