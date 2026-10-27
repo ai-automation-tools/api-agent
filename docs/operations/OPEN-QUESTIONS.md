@@ -8,7 +8,9 @@ Where the scheduled jobs ask Mike, in two kinds of entry:
 - **Questions** have no `Proceeds` line. They are one of the five things that always wait for
   Mike (money, credentials, going public, outward actions, widening permissions).
 
-The weekly Needs Mike digest lists both, separately.
+Mike is the maintainer; the scheduled jobs are his own runs (see
+[AGENTS.md](../../AGENTS.md#automations)), and a weekly digest he reads lists both kinds
+separately.
 
 ## Open
 

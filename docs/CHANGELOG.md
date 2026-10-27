@@ -14,6 +14,10 @@
 
 ---
 
+## 2026-10-26 (release gate: ready for a stranger)
+
+- *Public release:* **"Ready for a stranger" ticked.** The README quick start (`venv`, `pip install -e ".[dev,mcp]"`, `pytest`) passes from a fresh clone with 185 tests. The README has a new *Other agent CLIs* section (Codex, opencode, Antigravity) linking `docs/reference/OTHER-CLIS.md`. `SECURITY.md` points reporters at the repo's private vulnerability report instead of "tell Mike directly"; `AGENTS.md` and `docs/operations/OPEN-QUESTIONS.md` now say Mike is the maintainer and the scheduled jobs are his own runs. `.env.example` checked: names only.
+
 ## 2026-10-24 (roadmap sweep)
 
 - *Roadmap:* Phase 5 heading marked done (2026-10-20, both items ticked); the "now" badge points at Public release; the follow-up note no longer says FRED and Shodan still need live verification.

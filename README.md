@@ -133,6 +133,16 @@ See [**API Agent Commands**](docs/development/commands.md) for the full command 
 | [**🧩 skills/**](skills/README.md) | Portable, vendor-neutral API-engineering skills that install into any agent CLI — separate from the repo-specific `api-agent-research` skill in `.claude/`. |
 | [**⚙️ .claude/**](.claude/settings.json) | Agent config: the `api-agent-research` skill, the date hook, and scoped permissions. |
 
+## Other agent CLIs
+
+Built for Claude Code, but the workspace also works with **Codex**, **opencode** and
+**Antigravity**: all three read [`AGENTS.md`](AGENTS.md), the doctrine every CLI shares.
+Codex (`.codex/`) and Antigravity (`.agents/`) also get generated skills, MCP server config and
+command rules; opencode gets the doctrine only. Some guardrails don't carry over (Codex can't
+block reading `.env`, and only Claude Code runs the date hook), so read
+[**`docs/reference/OTHER-CLIS.md`**](docs/reference/OTHER-CLIS.md) before relying on one
+outside Claude Code.
+
 ## Architecture shape
 
 | Component | Job |

@@ -15,7 +15,7 @@ Do not model this repo as an agent with dozens of unrelated raw API tools. The r
 | 1 | Check the branch before the first commit — `git branch --show-current` must say `mike_desktop` |
 | 2 | Commit there, then `git push origin mike_desktop` |
 | 3 | `gh pr create --base main --head mike_desktop` |
-| 4 | **Stop.** Mike merges the PR. |
+| 4 | **Stop.** Mike (the maintainer) merges the PR. |
 
 Never merge into `main` locally and push the result, and never force-push. If
 `mike_desktop` has fallen behind, merge `origin/main` into it and push that — a PR is how
@@ -145,7 +145,8 @@ restate its counts elsewhere; link to it.
 
 ## Automations
 
-Two scheduled jobs open PRs here. Neither merges.
+Two scheduled jobs open PRs here. Neither merges. Both are the maintainer's own runs on his
+machine; a fresh clone has neither, and nothing in the repo needs them to work.
 
 | Job | Branch | May change |
 |:---|:---|:---|
