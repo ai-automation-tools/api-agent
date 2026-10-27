@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/now-phase_5:_verification-F59E0B?style=for-the-badge" alt="Now: Phase 5, verification">
+  <img src="https://img.shields.io/badge/now-public_release-F59E0B?style=for-the-badge" alt="Now: Public release">
   <img src="https://img.shields.io/badge/stage-private-2ea44f?style=for-the-badge" alt="Stage: private">
   <a href="README.md"><img src="https://img.shields.io/badge/↩-docs_home-6B7280?style=for-the-badge" alt="Back to docs"></a>
 </p>
@@ -27,8 +27,8 @@ marks one only Mike can do.
 
 > [!NOTE]
 > **Known follow-up conditions.**
-> FRED and Shodan still need live verification with configured credentials. Both
-> remain `requires_key`. The coverage report no longer flags any category: Open-Meteo
+> FRED and Shodan were live-verified on 2026-10-20 (Phase 5); both remain
+> `requires_key`. The coverage report no longer flags any category: Open-Meteo
 > Geocoding is the `geo-places` anchor, while Nominatim and Zippopotam.us stay
 > `limited` because a usable adapter does not necessarily qualify as a validated
 > anchor. The broader target of 15 validated adapters remains ahead of the current
@@ -86,7 +86,7 @@ marks one only Mike can do.
 
 - [x] [**S01 - Portable Skill Bundle**](../skills/README.md): Added a root `skills/` directory with five vendor-neutral API-engineering skills (`public-api-evaluation`, `api-client-resilience`, `api-response-normalization`, `rate-limit-and-quota-management`, `api-integration-testing`) as plain `SKILL.md` files that install into any agent CLI. Kept separate from the repo-specific `api-agent-research` skill in `.claude/`, which is wired to this repo's registry and adapters. A weekly Windows scheduled task reviews and refreshes them across all five specialized workspaces.
 
-## 🔎 Phase 5: Verification
+## 🔎 Phase 5: Verification (done 2026-10-20)
 
 - [x] **Live-verify the keyed adapters** — done 2026-10-20: both keys in `.env`. Shodan: `run shodan lookup_host` on 8.8.8.8 returned the stored host record on the free `oss` plan. FRED: `run fred search_series` for "federal funds rate" returned FEDFUNDS, DFF and FF (3 of 103,276), with the key kept out of the recorded `source_url`
 - [x] **Improve catalog text for common verbs**: Whole-word scoring left a smaller version of the same problem: `lookup` appears in nine of thirteen entries, so "company cik lookup" still trails two unrelated sources behind the right one. This is catalog wording, not scoring: the fix is tightening `description` and `research_use_cases`, the way C09 did for `country` and `population`. — done 2026-10-19: reworded `description` and `research_use_cases` in `config/api_registry.seed.json` so `lookup` survives only in the `lookup_postal_code` and `lookup_host` operation names; "company cik lookup" now plans SEC EDGAR and Zippopotam.us instead of SEC EDGAR, CISA KEV and Frankfurter; regression test in `tests/test_planner.py`

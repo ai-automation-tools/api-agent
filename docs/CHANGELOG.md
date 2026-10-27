@@ -14,6 +14,10 @@
 
 ---
 
+## 2026-10-24 (roadmap sweep)
+
+- *Roadmap:* Phase 5 heading marked done (2026-10-20, both items ticked); the "now" badge points at Public release; the follow-up note no longer says FRED and Shodan still need live verification.
+
 ## 2026-10-20 (weekly upkeep)
 
 - *Intel:* REST Countries v5 limits and the Nauru rename recorded; Frankfurter, EPSS and Crossref re-checked with no change.
