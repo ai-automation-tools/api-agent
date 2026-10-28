@@ -14,6 +14,11 @@
 
 ---
 
+## 2026-10-27 (weekly upkeep)
+
+- *Intel:* no new entries. Frankfurter (v2.6.1 still latest), REST Countries, NVD, CISA KEV, OpenAPI 3.2.1 and OAuth 2.1 draft -16 checked; nothing changed since 2026-10-20.
+- *Skills:* `api-integration-testing` (rotation) gained a contract-test rule: assert only fields the provider always populates, from the 2026-10-06 NVD enrichment entry.
+
 ## 2026-10-26 (release gate: ready for a stranger)
 
 - *Public release:* **"Ready for a stranger" ticked.** The README quick start (`venv`, `pip install -e ".[dev,mcp]"`, `pytest`) passes from a fresh clone with 185 tests. The README has a new *Other agent CLIs* section (Codex, opencode, Antigravity) linking `docs/reference/OTHER-CLIS.md`. `SECURITY.md` points reporters at the repo's private vulnerability report instead of "tell Mike directly"; `AGENTS.md` and `docs/operations/OPEN-QUESTIONS.md` now say Mike is the maintainer and the scheduled jobs are his own runs. `.env.example` checked: names only.
