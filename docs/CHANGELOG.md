@@ -14,6 +14,10 @@
 
 ---
 
+## 2026-11-02 (release gate: dry run)
+
+- *Public release:* **"Release dry run" ticked.** `Publish-OrgRepo.ps1 -Kind workspace -CheckOnly` at `26ef9e2` reports `prs`, `emails`, `secrets`, `paths` and `ci` as `ok`; only `roadmap` fails, on the two open gates (this one and "In daily use"). "In daily use" stays open: `usage.py --check --min-days 10` counts 1 active day of the 10 needed.
+
 ## 2026-10-27 (weekly upkeep)
 
 - *Intel:* no new entries. Frankfurter (v2.6.1 still latest), REST Countries, NVD, CISA KEV, OpenAPI 3.2.1 and OAuth 2.1 draft -16 checked; nothing changed since 2026-10-20.
