@@ -14,6 +14,13 @@
 
 ---
 
+## 2026-11-03 (weekly upkeep)
+
+- *Intel:* Open-Meteo 1.8.0 (`X-RateLimit-*` headers, quota rejection) and Nominatim 5.3.3 (debug view off by default) recorded; Frankfurter, REST Countries and NVD unchanged.
+- *Skills:* `public-api-evaluation` now checks for `Deprecation`/`Sunset` headers; `api-response-normalization` (rotation) matched the repo and needed nothing.
+- *Resources:* 39 rows re-verified; SEC EDGAR and FRED returned 403/no response to a script and kept their old date.
+- *Roadmap:* one Later item proposed (surface provider headers as warnings).
+
 ## 2026-11-02 (release gate: dry run)
 
 - *Public release:* **"Release dry run" ticked.** `Publish-OrgRepo.ps1 -Kind workspace -CheckOnly` at `26ef9e2` reports `prs`, `emails`, `secrets`, `paths` and `ci` as `ok`; only `roadmap` fails, on the two open gates (this one and "In daily use"). "In daily use" stays open: `usage.py --check --min-days 10` counts 1 active day of the 10 needed.
