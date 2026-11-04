@@ -1,7 +1,44 @@
 # API Changes
 
 > Maintained weekly by the Domain Intel routine. Newest first. Entries older than 90 days
-> move to `archive/<yyyy-Qn>.md`. Last updated: 2026-10-20.
+> move to `archive/<yyyy-Qn>.md`. Last updated: 2026-11-03.
+
+## 2026-11-03: openmeteo: server 1.8.0 adds `X-RateLimit-*` headers and quota rejection
+
+- **What:** Open-Meteo `1.8.0` (2026-11-03) lists `X-RateLimit-*` response headers as a feature
+  and rejects API requests once a quota is exceeded. It removes the GloFAS reader, makes date
+  parameter errors return their message, and changes best-match model selection and the IFS
+  saturation vapour pressure formula, so some output values can shift. `1.7.0` (2026-10-16)
+  migrated ICON to v1 URLs, dropped Météo-France HD 15-minute precipitation and snow, and
+  changed HRRR and NAM wind direction to true north. The release notes label nothing breaking,
+  and name no change to auth. The notes describe the server software; the hosted free tier's
+  limits are not stated there.
+- **Why it matters here:** The `openmeteo` adapter should read `X-RateLimit-*` headers when
+  present and treat an over-quota rejection as a warning in the `ResultEnvelope`, not an
+  empty result. Wind-direction and best-match values may differ from earlier pulls. No
+  registry field was changed.
+- **Source:** https://github.com/open-meteo/open-meteo/releases (retrieved 2026-11-03)
+
+## 2026-11-03: nominatim: 5.3.3 disables the debug view and tightens API validation
+
+- **What:** Nominatim `5.3.3` (2026-10-14) turns the debug view off by default (re-enabled with
+  `NOMINATIM_SERVE_DEBUG_OUTPUT=yes`), validates API parameters more strictly, escapes API
+  output differently, restricts overlong query terms, and skips country searches when a country
+  restriction is set. No migration is needed. This applies to self-hosted servers; the public
+  instance's policy is unchanged in these notes.
+- **Why it matters here:** Don't rely on `debug=1` output. Expect stricter rejection of odd
+  input, and keep one request per second with a real User-Agent on the public instance. No
+  registry field was changed.
+- **Source:** https://github.com/osm-search/Nominatim/releases (retrieved 2026-11-03)
+
+## 2026-11-03: checked, no change
+
+- **frankfurter:** `v2.6.1` (2026-10-02) is still the latest release, no sunset date for V1
+  (https://github.com/lineofflight/frankfurter/releases, retrieved 2026-11-03).
+- **restcountries:** the changelog's newest entry is still the October Nauru to Naoero rename
+  (https://restcountries.com/changelog, retrieved 2026-11-03).
+- **nvd:** newest announcement is still 2026-08-26 (https://www.nist.gov/itl/nvd, retrieved
+  2026-11-03).
 
 ## 2026-10-20: restcountries: v5 edge limit, soft monthly cap, Nauru renamed to Naoero
 
