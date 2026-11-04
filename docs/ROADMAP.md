@@ -110,6 +110,7 @@ Nothing below blocks go-live.
 - [ ] **Reach 15 validated adapters**: Eight validated no-auth adapters exist against a phase-1 target of 15. Depth inside existing categories, not new categories, is what is missing.
 - [ ] **Measure test coverage**: 185 tests pass but cover an unknown share of the package. `pytest-cov` is not installed, so there is no number to act on.
 - [ ] **Exercise the MCP server against a real client**: `test_mcp_contract.py` records against a stub FastMCP. Nothing proves a real client can start `api_agent.server` and call the five tools; only the manual A02 check has.
+- [ ] **Surface provider deprecation and rate-limit headers as envelope warnings**: Frankfurter V1 already sends RFC 9745 `Deprecation` headers and Open-Meteo 1.8.0 adds `X-RateLimit-*` headers, but adapters drop response headers, so `ResultEnvelope.warnings` never shows them. Source: https://github.com/lineofflight/frankfurter/releases, https://github.com/open-meteo/open-meteo/releases (proposed by upkeep 2026-11-03)
 
 ---
 
