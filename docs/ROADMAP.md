@@ -13,7 +13,7 @@
 ---
 
 Worked weekly by the **API-Agent Weekly Roadmap** routine (Mon 21:00, one item per run as a
-`roadmap/auto-` PR; it skips `🔒 Needs Mike` items) and by hand. The weekly refresh (API-Agent
+`roadmap/auto-` PR; it skips `🔒 Needs owner` items) and by hand. The weekly refresh (API-Agent
 Weekly Refresh, part of the Org Agents weekly refresh) updates `docs/intel/` and the portable
 skills, not this file. **Every item above
 `## After public release` is a go-live gate**; go-live means the workspace is in daily use with its
@@ -22,8 +22,8 @@ skills harvested into agent-skills. Ticking an item adds its line to the
 `B04`, `C14`, …) are referenced from the changelog and commit messages; keep them.
 
 Markers: `- [ ]` open, `- [-]` claimed by a run in progress, `- [x]` done, `- [!]` blocked
-(the reason follows on the line). `small` marks an item a check verifies; `🔒 Needs Mike`
-marks one only Mike can do.
+(the reason follows on the line). `small` marks an item a check verifies; `🔒 Needs owner`
+marks one only the owner can do.
 
 > [!NOTE]
 > **Known follow-up conditions.**
