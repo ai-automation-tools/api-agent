@@ -1,7 +1,17 @@
 # API Changes
 
 > Maintained weekly by the Domain Intel routine. Newest first. Entries older than 90 days
-> move to `archive/<yyyy-Qn>.md`. Last updated: 2026-11-03.
+> move to `archive/<yyyy-Qn>.md`. Last updated: 2026-11-10.
+
+## 2026-11-10: checked, no change
+
+- **openmeteo:** `1.8.0` (2026-11-03) is still the latest release; **nominatim:** `v5.3.3`
+  (2026-10-14) and **frankfurter:** `v2.6.1` (2026-10-02) likewise
+  (`gh api repos/<owner>/<repo>/releases`, retrieved 2026-11-10).
+- **restcountries:** newest changelog entry is still October's Nauru to Naoero rename
+  (https://restcountries.com/changelog, retrieved 2026-11-10).
+- **nvd:** newest announcement is still 2026-08-26 (https://www.nist.gov/itl/nvd, retrieved
+  2026-11-10).
 
 ## 2026-11-03: openmeteo: server 1.8.0 adds `X-RateLimit-*` headers and quota rejection
 

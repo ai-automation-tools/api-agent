@@ -1,7 +1,15 @@
 # API Spec & Practice Changes
 
 > Maintained weekly by the Domain Intel routine. Newest first. Entries older than 90 days
-> move to `archive/<yyyy-Qn>.md`. Last updated: 2026-09-22.
+> move to `archive/<yyyy-Qn>.md`. Last updated: 2026-11-10.
+
+## 2026-11-10: OAuth 2.1 draft -17 published, still not an RFC
+
+- **What:** `draft-ietf-oauth-v2-1-17` is dated 2026-10-31, after -16 (2026-09-02). It is an
+  Active Internet-Draft with no RFC number; it expires 2027-05-04.
+- **Why it matters here:** No action. No registry adapter uses OAuth. Treat OAuth 2.1 as a
+  draft if a candidate API needs it.
+- **Source:** https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/ (retrieved 2026-11-10)
 
 ## 2026-09-22: OAuth 2.1 draft revised again, still not an RFC
 
