@@ -12,10 +12,10 @@
 
 ---
 
-Worked weekly by the **API-Agent Weekly Roadmap** routine (Mon 21:00, one item per run as a
-`roadmap/auto-` PR; it skips `🔒 Needs owner` items) and by hand. The weekly refresh (API-Agent
-Weekly Refresh, part of the Org Agents weekly refresh) updates `docs/intel/` and the portable
-skills, not this file. **Every item above
+The **API-Agent roadmap** routine works this file top to bottom, one item per run, as
+`roadmap/auto-` PRs (it skips `🔒 Needs owner` items); it is also worked by hand. The upkeep job
+(the Org Agents refresh) owns `docs/intel/`, `skills/`, `docs/reference/RESOURCES.md` and routine
+`.claude/` drift, and adds proposals under `### 🔭 Later`. **Every item above
 `## After public release` is a go-live gate**; go-live means the workspace is in daily use with its
 skills harvested into agent-skills. Ticking an item adds its line to the
 [changelog](CHANGELOG.md) and updates any doc it made stale, in the same commit. Item ids (`D01`,
@@ -96,10 +96,11 @@ marks one only the owner can do.
 - [x] CI green on push and PR: lint, tests, registry validation, smoke-case discovery — done 2026-09-16: C10, `.github/workflows/ci.yml`
 - [x] Portable skills harvested into agent-skills — done 2026-09-22: the five `skills/` bundles are in `skills/domain/api/` of `ai-automation-tools/agent-skills`
 - [x] small Full-history secret scan (gitleaks or equivalent) comes back clean; only variable names in `.env.example` — done 2026-10-20: the `Publish-OrgRepo.ps1 -Kind workspace -CheckOnly` gitleaks pass over every ref is clean; `.env.example` holds names only (supersedes PR #26, which predated the `docs/` move)
-- [ ] `small` In daily use: `python scripts/usage.py --check --min-days 10` passes (at least 10 active days in the last 30, counted from local Claude Code session logs in this clone; scheduled jobs' worktrees don't count). Measured, so no one has to say it
+- [ ] In daily use: `python scripts/usage.py --check --min-days 10` passes (at least 10 active days in the last 30, counted from local Claude Code session logs in this clone; scheduled jobs' worktrees don't count). Measured, so no one has to say it
 - [x] `small` `LICENSE` at the root: Apache-2.0, the org's default for public tools (Agent-Chat, cronsole, edge-spectrum), with the README's licence line pointing at it — done 2026-10-20: `LICENSE` (Apache-2.0, same text as media-studio) and a licence badge in the README
 - [x] `small` Ready for a stranger: the README's setup works from a fresh clone with only what it says to install; no doc points at Mike's local folders, private repos or scheduled jobs as if the reader had them (say what they are, or drop the line); `.env.example` holds names only; the README says the workspace also works with Codex, opencode and Antigravity and links [`docs/reference/OTHER-CLIS.md`](reference/OTHER-CLIS.md) for what each gets and which guardrails don't carry over — done 2026-10-26: README quick start passes from a fresh clone (185 tests); README gains an "Other agent CLIs" section linking OTHER-CLIS.md; SECURITY.md reports through the Security tab instead of "tell Mike"; AGENTS.md and OPEN-QUESTIONS.md say who Mike and the scheduled jobs are; `.env.example` holds names only
 - [x] `small` Release dry run: `Publish-OrgRepo.ps1 -Name <repo> -Path <clone> -Kind workspace -CheckOnly` (the org's release gates: open PRs, commit emails, gitleaks over all history, local paths, CI) reports every gate but `roadmap` as `ok`; paste its output in the PR — done 2026-11-02: run at `26ef9e2` with no PR open; `prs`, `emails`, `secrets`, `paths`, `ci` all `ok`, `roadmap` failing only on the two open gates; output in the PR
+- [ ] Public release checklist (the org's `PUBLIC-RELEASE-CHECKLIST.md`) rows that apply to a workspace checked: A06 history scan, A07 claims, A08 licence, B04 repo controls, and C10 for the API terms each adapter's `commercial_use` field records; result in `docs/reports/<date>-release-checklist.md`
 
 ## After public release
 
@@ -111,6 +112,7 @@ Nothing below blocks go-live.
 - [ ] **Measure test coverage**: 185 tests pass but cover an unknown share of the package. `pytest-cov` is not installed, so there is no number to act on.
 - [ ] **Exercise the MCP server against a real client**: `test_mcp_contract.py` records against a stub FastMCP. Nothing proves a real client can start `api_agent.server` and call the five tools; only the manual A02 check has.
 - [ ] **Surface provider deprecation and rate-limit headers as envelope warnings**: Frankfurter V1 already sends RFC 9745 `Deprecation` headers and Open-Meteo 1.8.0 adds `X-RateLimit-*` headers, but adapters drop response headers, so `ResultEnvelope.warnings` never shows them. Source: https://github.com/lineofflight/frankfurter/releases, https://github.com/open-meteo/open-meteo/releases (proposed by upkeep 2026-11-03)
+- [ ] `small` Bump `actions/checkout` and `actions/setup-python` in `.github/workflows/ci.yml` to the agent-workspace-builder pins (`@v7`); CI green
 
 ---
 
