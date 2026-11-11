@@ -14,6 +14,11 @@
 
 ---
 
+## 2026-11-10 (weekly upkeep)
+
+- *Intel:* OAuth 2.1 draft -17 recorded; no new releases for Open-Meteo, Nominatim, Frankfurter, REST Countries or NVD.
+- *Skills and wired config:* rotation items (`api-response-normalization`, `api-agent-research`) matched the repo and needed nothing.
+
 ## 2026-11-03 (weekly upkeep)
 
 - *Intel:* Open-Meteo 1.8.0 (`X-RateLimit-*` headers, quota rejection) and Nominatim 5.3.3 (debug view off by default) recorded; Frankfurter, REST Countries and NVD unchanged.
