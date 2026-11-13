@@ -1,4 +1,14 @@
-# Domain intel
+<h1 align="center">📡 Domain intel</h1>
+
+<p align="center">
+  <em>Dated, sourced changes to registry APIs, candidate new APIs and API practice, written by a weekly routine.</em>
+</p>
+
+<p align="center">
+  <a href="../README.md"><img src="https://img.shields.io/badge/↩-Docs-6B7280?style=for-the-badge" alt="Back to Docs"></a>
+</p>
+
+---
 
 Written by a weekly automated routine that checks the registry's APIs, candidate new APIs,
 and API-practice standards against the outside world. Every entry is dated and cites a URL
@@ -9,3 +19,9 @@ that was actually fetched that week.
 | [api-changes.md](api-changes.md) | Changes to APIs already in `config/api_registry.seed.json` | 2026-11-10 |
 | [new-apis.md](new-apis.md) | Candidate new public APIs, not yet in the registry | 2026-10-20 |
 | [practice.md](practice.md) | OpenAPI/OAuth/OWASP spec and API-practice changes | 2026-11-10 |
+
+---
+
+<p align="center">
+  <a href="../README.md">← Docs home</a>
+</p>
