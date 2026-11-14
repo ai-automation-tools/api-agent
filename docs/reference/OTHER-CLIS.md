@@ -17,7 +17,11 @@ Read this before relying on a guardrail outside Claude Code.
 
 - Codex loads `.codex/` only after you trust this folder; until then none of its settings, rules, hooks or MCP servers apply.
 - `Read(./.env)` (deny) has no equivalent: Codex rules cover commands only.
-- `Read(./.env.*)` (deny) has no equivalent: Codex rules cover commands only.
+- `Read(./.env.local)` (deny) has no equivalent: Codex rules cover commands only.
+- `Read(./.env.*.local)` (deny) has no equivalent: Codex rules cover commands only.
+- `Read(./.env.development)` (deny) has no equivalent: Codex rules cover commands only.
+- `Read(./.env.production)` (deny) has no equivalent: Codex rules cover commands only.
+- `Read(./.env.test)` (deny) has no equivalent: Codex rules cover commands only.
 - The `UserPromptSubmit` hook `pwsh -NoProfile -File ".claude/hooks/inject-date.ps1"` (matcher `*`) is Claude Code only.
 
 ### Antigravity
