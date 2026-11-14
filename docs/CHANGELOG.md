@@ -14,6 +14,11 @@
 
 ---
 
+## 2026-11-13 (roadmap)
+
+- *Fix:* `QueryLog.record` mixed the entry count into the query id, since two identical records in the same clock tick overwrote each other and flaked `test_query_log_records_repeated_identical_queries_as_separate_entries` on Windows.
+- *Public release:* ticked the release-checklist gate. `docs/reports/2026-11-13-release-checklist.md` records A06 (gitleaks clean), A07, A08 and C10 as passing and B04 as partly met (no `CODEOWNERS`; actions pinned by tag).
+
 ## 2026-11-13 (docs sweep)
 
 - *Docs:* added `docs/reference/README.md` as the index for the three reference pages, and gave `docs/intel/README.md` the section header and an up-link footer.
