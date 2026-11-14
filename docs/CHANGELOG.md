@@ -14,6 +14,10 @@
 
 ---
 
+## 2026-11-13 (docs sweep)
+
+- *Docs:* added `docs/reference/README.md` as the index for the three reference pages, and gave `docs/intel/README.md` the section header and an up-link footer.
+
 ## 2026-11-11 (roadmap recheck)
 
 - *Roadmap:* rechecked against the org's 2026-11 requirements. The intro names the roadmap routine and the upkeep job's scope instead of a weekday and time; the "In daily use" gate loses its `small` tag, since `usage.py` reads local logs and CI never runs it; a public-release-checklist gate (A06, A07, A08, B04, C10) and a Later item to bump the CI action pins to `@v7` were added.
