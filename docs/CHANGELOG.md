@@ -17,7 +17,7 @@
 ## 2026-11-13 (roadmap)
 
 - *Fix:* `QueryLog.record` mixed the entry count into the query id, since two identical records in the same clock tick overwrote each other and flaked `test_query_log_records_repeated_identical_queries_as_separate_entries` on Windows.
-- *Public release:* ticked the release-checklist gate. `docs/reports/2026-11-13-release-checklist.md` records A06 (gitleaks clean), A07, A08 and C10 as passing and B04 as partly met (no `CODEOWNERS`; actions pinned by tag).
+- *Public release:* checked the release-checklist rows. `docs/reports/2026-11-13-release-checklist.md` records A06 (gitleaks clean), A07, A08 and C10 as passing and B04 as partly met (no `CODEOWNERS`; actions pinned by tag), so the gate stays open until B04 is fully met (Mike, 2026-11-13).
 
 ## 2026-11-13 (docs sweep)
 
