@@ -30,7 +30,9 @@ class QueryLog:
     ) -> str:
         entries = self._load()
         logged_at = datetime.now(UTC).isoformat()
-        query_id = self._query_id(query, profile, selected_apis, result_ids, logged_at)
+        # Windows' clock can return the same microsecond twice; entries never shrink, so
+        # the running count keeps two back-to-back identical records distinct.
+        query_id = self._query_id(query, profile, selected_apis, result_ids, f"{logged_at}#{len(entries)}")
         entries[query_id] = {
             "query": query,
             "profile": profile,
