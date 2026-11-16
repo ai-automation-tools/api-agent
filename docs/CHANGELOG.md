@@ -14,6 +14,10 @@
 
 ---
 
+## 2026-11-16 (gate change)
+
+- **2026-11-16: go-live gate changed** (owner's decision, org agents usefulness review). The *In daily use* gate (`usage.py --min-days 10`) is now *In real use*: three reviewed deliverables. `usage.py` counts only the owner's own sessions, which no job can produce, so the gate could never tick and Graduate skipped forever. `usage.py` stays as information.
+
 ## 2026-11-13 (roadmap)
 
 - *Fix:* `QueryLog.record` mixed the entry count into the query id, since two identical records in the same clock tick overwrote each other and flaked `test_query_log_records_repeated_identical_queries_as_separate_entries` on Windows.
