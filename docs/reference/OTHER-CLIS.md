@@ -2,11 +2,11 @@
 
 # 🔀 Other agent CLIs
 
-This workspace is built for Claude Code (`.claude/`), and `scripts/gen-vendor-configs.py` derives what it can for Codex and Antigravity. `AGENTS.md` is the doctrine for all of them. Edit `.claude/` or `.mcp.json`, then rerun the script; never edit the generated files.
+This workspace is built for Claude Code (`.claude/`), and `scripts/gen-vendor-configs.py` derives what it can for Codex and Antigravity; opencode reads the Claude Code layout directly. `AGENTS.md` is the doctrine for all of them. Edit `.claude/` or `.mcp.json`, then rerun the script; never edit the generated files.
 
 ## What carries over
 
-- **Skills** (1): `.agents/skills/`, read by both.
+- **Skills** (1): `.agents/skills/`, read by Codex and Antigravity; opencode reads `.claude/skills/`.
 - **Generated files:** `.agents/mcp_config.json`, `.codex/config.toml`, `.codex/rules/workspace.rules`
 
 ## What doesn't, per CLI
@@ -28,3 +28,10 @@ Read this before relying on a guardrail outside Claude Code.
 
 - The `UserPromptSubmit` hook `pwsh -NoProfile -File ".claude/hooks/inject-date.ps1"` (matcher `*`) is Claude Code only.
 - No repo-level permissions file exists: none of `.claude/settings.json`'s allow, ask or deny rules apply. Set them in your user `settings.json` (`~/.gemini/antigravity-cli/`) or the app before working here.
+
+### opencode
+
+- opencode reads `AGENTS.md` and `.claude/skills/` (and `.agents/skills/`) as they are; nothing is generated for it.
+- The `UserPromptSubmit` hook `pwsh -NoProfile -File ".claude/hooks/inject-date.ps1"` (matcher `*`) is Claude Code only.
+- MCP servers (`memory`) aren't generated: add them to your `opencode.json` if you want them.
+- None of `.claude/settings.json`'s allow, ask or deny rules apply. Set `permission` in your `opencode.json` before working here.
