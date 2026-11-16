@@ -1,7 +1,7 @@
 <h1 align="center">🗺️ Roadmap</h1>
 
 <p align="center">
-  <em>From a working registry-driven scaffold to an API research agent in daily use, its skills harvested.</em>
+  <em>From a working registry-driven scaffold to an API research agent in real use, its skills harvested.</em>
 </p>
 
 <p align="center">
@@ -16,7 +16,7 @@ The **API-Agent roadmap** routine works this file top to bottom, one item per ru
 `roadmap/auto-` PRs (it skips `🔒 Needs owner` items); it is also worked by hand. The upkeep job
 (the Org Agents refresh) owns `docs/intel/`, `skills/`, `docs/reference/RESOURCES.md` and routine
 `.claude/` drift, and adds proposals under `### 🔭 Later`. **Every item above
-`## After public release` is a go-live gate**; go-live means the workspace is in daily use with its
+`## After public release` is a go-live gate**; go-live means the workspace is in real use (three reviewed deliverables) with its
 skills harvested into agent-skills. Ticking an item adds its line to the
 [changelog](CHANGELOG.md) and updates any doc it made stale, in the same commit. Item ids (`D01`,
 `B04`, `C14`, …) are referenced from the changelog and commit messages; keep them.
@@ -96,7 +96,7 @@ marks one only the owner can do.
 - [x] CI green on push and PR: lint, tests, registry validation, smoke-case discovery — done 2026-09-16: C10, `.github/workflows/ci.yml`
 - [x] Portable skills harvested into agent-skills — done 2026-09-22: the five `skills/` bundles are in `skills/domain/api/` of `ai-automation-tools/agent-skills`
 - [x] small Full-history secret scan (gitleaks or equivalent) comes back clean; only variable names in `.env.example` — done 2026-10-20: the `Publish-OrgRepo.ps1 -Kind workspace -CheckOnly` gitleaks pass over every ref is clean; `.env.example` holds names only (supersedes PR #26, which predated the `docs/` move)
-- [ ] In daily use: `python scripts/usage.py --check --min-days 10` passes (at least 10 active days in the last 30, counted from local Claude Code session logs in this clone; scheduled jobs' worktrees don't count). Measured, so no one has to say it
+- [ ] In real use: Three new adapters in real use: each added to the registry, passing `python scripts/validate_apis.py` and `python scripts/smoke_test_adapters.py`, with contract tests, and each used to answer one real question recorded in its PR. Replaced the `usage.py` daily-use gate on 2026-11-16 (owner's decision): an agent can produce and a reviewer can check this
 - [x] `small` `LICENSE` at the root: Apache-2.0, the org's default for public tools (Agent-Chat, cronsole, edge-spectrum), with the README's licence line pointing at it — done 2026-10-20: `LICENSE` (Apache-2.0, same text as media-studio) and a licence badge in the README
 - [x] `small` Ready for a stranger: the README's setup works from a fresh clone with only what it says to install; no doc points at Mike's local folders, private repos or scheduled jobs as if the reader had them (say what they are, or drop the line); `.env.example` holds names only; the README says the workspace also works with Codex, opencode and Antigravity and links [`docs/reference/OTHER-CLIS.md`](reference/OTHER-CLIS.md) for what each gets and which guardrails don't carry over — done 2026-10-26: README quick start passes from a fresh clone (185 tests); README gains an "Other agent CLIs" section linking OTHER-CLIS.md; SECURITY.md reports through the Security tab instead of "tell Mike"; AGENTS.md and OPEN-QUESTIONS.md say who Mike and the scheduled jobs are; `.env.example` holds names only
 - [x] `small` Release dry run: `Publish-OrgRepo.ps1 -Name <repo> -Path <clone> -Kind workspace -CheckOnly` (the org's release gates: open PRs, commit emails, gitleaks over all history, local paths, CI) reports every gate but `roadmap` as `ok`; paste its output in the PR — done 2026-11-02: run at `26ef9e2` with no PR open; `prs`, `emails`, `secrets`, `paths`, `ci` all `ok`, `roadmap` failing only on the two open gates; output in the PR
