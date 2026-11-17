@@ -14,6 +14,10 @@
 
 ---
 
+## 2026-11-16 (roadmap)
+
+- *Public release (In real use, 1 of 3):* landed FIRST EPSS as a second no-auth `cybersecurity-threat` adapter, `get_epss_scores`, taking one or more comma-separated CVE IDs (validated against `CVE-YYYY-N`, at most 30) and returning the exploitation probability, percentile and score date as numbers. Fixture and mocked-HTTP tests, a live smoke case, the quality block filled; `validated` after a live run returned records. Real question: how likely is CVE-2024-3094 (the xz backdoor) to be exploited, recorded in the PR. The gate stays open until two more adapters land.
+
 ## 2026-11-16 (gate change)
 
 - **2026-11-16: go-live gate changed** (owner's decision, org agents usefulness review). The *In daily use* gate (`usage.py --min-days 10`) is now *In real use*: three reviewed deliverables. `usage.py` counts only the owner's own sessions, which no job can produce, so the gate could never tick and Graduate skipped forever. `usage.py` stays as information.

@@ -28,7 +28,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/status-MVP_Prototype-F59E0B?style=for-the-badge" alt="Status: MVP Prototype">
-  <img src="https://img.shields.io/badge/catalog-13_APIs-2ea44f?style=for-the-badge" alt="Catalog has 13 APIs">
+  <img src="https://img.shields.io/badge/catalog-14_APIs-2ea44f?style=for-the-badge" alt="Catalog has 14 APIs">
   <img src="https://img.shields.io/badge/org-ai--automation--tools-0078D4?style=for-the-badge&logo=github&logoColor=white" alt="Org: ai-automation-tools">
 </p>
 
@@ -73,7 +73,7 @@ pytest
 ## What you can do
 
 > [!TIP]
-> **[📋 `docs/reference/CAPABILITIES.md`](docs/reference/CAPABILITIES.md) is the full reference** — all 13 APIs and
+> **[📋 `docs/reference/CAPABILITIES.md`](docs/reference/CAPABILITIES.md) is the full reference** — all 14 APIs and
 > every allowlisted operation with a copy-paste command line, plus the 10 CLI commands and the 5
 > MCP tools. It's generated from the registry and from the CLI/MCP source, so it can't drift from
 > what's actually installed.
@@ -108,6 +108,7 @@ python -m api_agent.cli run frankfurter get_rates --params '{"base":"USD","symbo
 python -m api_agent.cli run secedgar search_companies --params '{"q":"Apple","limit":3}'
 python -m api_agent.cli run nvd search_cves --params '{"q":"CVE-2024-3094"}'
 python -m api_agent.cli run cisakev search_known_exploited --params '{"q":"CVE-2021-44228"}'
+python -m api_agent.cli run epss get_epss_scores --params '{"q":"CVE-2024-3094"}'
 python -m api_agent.cli run zippopotam lookup_postal_code --params '{"country":"us","postal_code":"90210"}'
 python -m api_agent.cli research "weather forecast in Seattle tomorrow" --max-sources 1
 python -m api_agent.cli run openlibrary search_books --params '{"q":"foundation isaac asimov","limit":3}'
@@ -127,7 +128,7 @@ See [**API Agent Commands**](docs/development/commands.md) for the full command 
 | [**📚 Docs**](docs/README.md) | User guide, development notes, command reference, roadmap, changelog, and repo-local skill rules. |
 | [**⚙️ Config**](config/api_registry.seed.json) | Curated API registry metadata, local overrides, category taxonomy, and research profiles. |
 | [**🐍 Source**](src/api_agent/) | Catalog search, planner logic, adapter execution, normalization, citations, CLI, and MCP server code. |
-| [**🔌 Adapters**](src/api_agent/adapters/) | Allowlisted API clients for Frankfurter, FRED, Shodan, SEC EDGAR, NVD, CISA KEV, Open Library, REST Countries, Open-Meteo, Open-Meteo Geocoding, World Bank, Nominatim, and Zippopotam.us. |
+| [**🔌 Adapters**](src/api_agent/adapters/) | Allowlisted API clients for Frankfurter, FRED, Shodan, SEC EDGAR, NVD, CISA KEV, FIRST EPSS, Open Library, REST Countries, Open-Meteo, Open-Meteo Geocoding, World Bank, Nominatim, and Zippopotam.us. |
 | [**🧪 Tests**](tests/) | Focused coverage for catalog loading, planner ranking, research profiles, the MCP tool contract, executor dispatch, result history, and mocked-HTTP adapter normalization. |
 | [**🛠️ Scripts**](scripts/) | Catalog refresh, registry validation, and adapter smoke tests. |
 | [**🧩 skills/**](skills/README.md) | Portable, vendor-neutral API-engineering skills that install into any agent CLI — separate from the repo-specific `api-agent-research` skill in `.claude/`. |
@@ -163,6 +164,7 @@ outside Claude Code.
 | [**SEC EDGAR**](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) | `validated` | `search_companies` |
 | [**NVD CVE**](https://nvd.nist.gov/developers/vulnerabilities) | `validated` | `search_cves` |
 | [**CISA KEV**](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | `validated` | `search_known_exploited` |
+| [**FIRST EPSS**](https://www.first.org/epss/api) | `validated` | `get_epss_scores` |
 | [**Open Library**](https://openlibrary.org/developers/api) | `validated` | `search_books` |
 | [**Open-Meteo**](https://open-meteo.com/en/docs) | `validated` | `forecast`; chained from Open-Meteo Geocoding during place-name weather research |
 | [**Open-Meteo Geocoding**](https://open-meteo.com/en/docs/geocoding-api) | `validated` | `search_places` |

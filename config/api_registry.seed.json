@@ -39,6 +39,44 @@
     }
   },
   {
+    "id": "epss",
+    "name": "FIRST EPSS",
+    "category": "cybersecurity-threat",
+    "description": "Exploit Prediction Scoring System: the daily-updated probability that a published CVE will be exploited in the next 30 days, with its percentile rank.",
+    "docs_url": "https://www.first.org/epss/api",
+    "auth": "none",
+    "base_url": "https://api.first.org",
+    "status": "validated",
+    "tags": [],
+    "research_use_cases": [
+      "exploit likelihood of a vulnerability",
+      "patch prioritization",
+      "ranking vulnerabilities by exploitation probability"
+    ],
+    "supported_operations": [
+      "get_epss_scores"
+    ],
+    "risk_notes": [
+      "Passive lookup of published scores only. This entry must never carry a scanning, submission, or exploitation operation.",
+      "EPSS is a probability estimate, not a severity rating or proof of exploitation; pair with NVD for CVSS and CISA KEV for confirmed exploitation.",
+      "Scores are recomputed daily, so a value is only meaningful with its score_date."
+    ],
+    "source_catalogs": [
+      "curated"
+    ],
+    "attribution": "EPSS scores by FIRST.org (https://www.first.org/epss). Free to use; cite FIRST.org as the source.",
+    "rate_limit_notes": [
+      "No documented key or quota for light use; batch several CVE IDs into one call (up to 30 here) instead of looping."
+    ],
+    "freshness": "Scores are republished once per day.",
+    "commercial_use": "allowed",
+    "example_params": {
+      "get_epss_scores": {
+        "q": "CVE-2024-3094"
+      }
+    }
+  },
+  {
     "id": "frankfurter",
     "name": "Frankfurter",
     "category": "finance-markets",
