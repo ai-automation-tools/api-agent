@@ -1,5 +1,6 @@
 from api_agent.adapters.base import APIAdapter
 from api_agent.adapters.cisakev import CisaKevAdapter
+from api_agent.adapters.epss import EpssAdapter
 from api_agent.adapters.frankfurter import FrankfurterAdapter
 from api_agent.adapters.fred import FredAdapter
 from api_agent.adapters.nominatim import NominatimAdapter
@@ -15,6 +16,7 @@ from api_agent.adapters.zippopotam import ZippopotamAdapter
 
 ADAPTERS: dict[str, type[APIAdapter]] = {
     "cisakev": CisaKevAdapter,
+    "epss": EpssAdapter,
     "frankfurter": FrankfurterAdapter,
     "fred": FredAdapter,
     "nominatim": NominatimAdapter,

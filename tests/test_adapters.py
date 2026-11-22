@@ -19,6 +19,7 @@ from conftest import MockHTTP, load_fixture
 from api_agent.adapters import ADAPTERS
 from api_agent.adapters.base import MissingAPIKeyError
 from api_agent.adapters.cisakev import CisaKevAdapter
+from api_agent.adapters.epss import EpssAdapter
 from api_agent.adapters.frankfurter import FrankfurterAdapter
 from api_agent.adapters.nominatim import NominatimAdapter
 from api_agent.adapters.nvd import NvdAdapter
@@ -713,6 +714,47 @@ def test_cisakev_warns_when_nothing_matches(mock_http: MockHTTP) -> None:
 def test_cisakev_rejects_unknown_operation() -> None:
     with pytest.raises(ValueError, match="Unsupported CISA KEV operation"):
         run_sync(CisaKevAdapter().run("scan_host", {"q": "example.com"}))
+
+
+# --- EPSS ------------------------------------------------------------------------
+
+
+def test_epss_normalizes_scores_to_numbers(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("epss_scores.json"))
+
+    envelope = run_sync(EpssAdapter().run("get_epss_scores", {"q": "cve-2024-3094, CVE-2021-44228"}))
+
+    assert envelope.source_api == "epss"
+    assert envelope.records[0] == {
+        "cve_id": "CVE-2024-3094",
+        "epss": 0.909,
+        "percentile": 0.9981,
+        "score_date": "2026-11-16",
+    }
+    assert envelope.warnings == []
+    assert query_params(mock_http.request) == {"cve": ["CVE-2024-3094,CVE-2021-44228"]}
+
+
+def test_epss_warns_for_a_cve_without_a_score(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("epss_scores.json"))
+
+    envelope = run_sync(
+        EpssAdapter().run("get_epss_scores", {"q": "CVE-2024-3094,CVE-2021-44228,CVE-2099-0001"})
+    )
+
+    assert len(envelope.records) == 2
+    assert envelope.warnings == ["No EPSS score published for CVE-2099-0001."]
+
+
+@pytest.mark.parametrize("q", ["log4j", "", "CVE-2024-3094,nonsense"])
+def test_epss_rejects_input_that_is_not_a_cve_id(q: str) -> None:
+    with pytest.raises(ValueError, match="CVE IDs"):
+        run_sync(EpssAdapter().run("get_epss_scores", {"q": q}))
+
+
+def test_epss_rejects_unknown_operation() -> None:
+    with pytest.raises(ValueError, match="Unsupported EPSS operation"):
+        run_sync(EpssAdapter().run("scan_host", {"q": "CVE-2024-3094"}))
 
 
 # --- Zippopotam ----------------------------------------------------------------
