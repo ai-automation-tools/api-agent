@@ -1,7 +1,7 @@
 # New API Candidates
 
 > Maintained weekly by the Domain Intel routine. Newest first. Entries older than 90 days
-> move to `archive/<yyyy-Qn>.md`. Last updated: 2026-10-20.
+> move to `archive/<yyyy-Qn>.md`. Last updated: 2026-11-24.
 >
 > Candidates only. Adding one of these to the registry means writing an adapter in `src/`,
 > which is a separate job from this log.
@@ -20,6 +20,9 @@
 - **Source:** https://google.github.io/osv.dev/api/ (retrieved 2026-09-22)
 
 ## 2026-09-22: EPSS — Exploit Prediction Scoring System (FIRST.org)
+
+> Update 2026-11-24: now in the registry as `epss` (PR #52). The docs page states a limit of
+> 1000 requests per minute; see `api-changes.md`.
 
 - **Category:** cybersecurity-threat
 - **Auth:** none

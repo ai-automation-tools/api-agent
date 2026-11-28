@@ -43,7 +43,7 @@
     "name": "FIRST EPSS",
     "category": "cybersecurity-threat",
     "description": "Exploit Prediction Scoring System: the daily-updated probability that a published CVE will be exploited in the next 30 days, with its percentile rank.",
-    "docs_url": "https://www.first.org/epss/api",
+    "docs_url": "https://api.first.org/epss/",
     "auth": "none",
     "base_url": "https://api.first.org",
     "status": "validated",

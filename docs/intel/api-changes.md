@@ -1,7 +1,31 @@
 # API Changes
 
 > Maintained weekly by the Domain Intel routine. Newest first. Entries older than 90 days
-> move to `archive/<yyyy-Qn>.md`. Last updated: 2026-11-10.
+> move to `archive/<yyyy-Qn>.md`. Last updated: 2026-11-24.
+
+## 2026-11-24: epss: registry docs_url returned 404; moved to the API docs page
+
+- **What:** The `epss` entry's `docs_url` (`https://www.first.org/epss/api`) returns 404. The
+  live reference is `https://api.first.org/epss/`: endpoint `https://api.first.org/data/v1/epss`,
+  still labelled BETA, public endpoints limited to 1000 requests per minute with `429` and a
+  temporary block on abuse, and a `cve` filter of up to 2000 characters of comma-separated IDs.
+  `https://api.first.org/data/v1/epss?cve=CVE-2021-44228` answered 200. This run changed
+  `docs_url` only.
+- **Why it matters here:** Batch CVE lookups into one comma-separated `cve` call instead of
+  looping, and keep the BETA flag in `risk_notes`. The 1000/min limit is not in the entry's
+  notes; that is a separate hold-path edit for a person.
+- **Source:** https://api.first.org/epss/ and https://api.first.org/ (retrieved 2026-11-24)
+
+## 2026-11-24: checked, no change
+
+- **openmeteo** `1.8.0` (2026-11-03), **nominatim** `v5.3.3` (2026-10-14) and **frankfurter**
+  `v2.6.1` (2026-10-02) are still the latest releases (`gh api repos/<owner>/<repo>/releases`,
+  retrieved 2026-11-24).
+- **restcountries:** the changelog's newest entries are November 2026 performance and billing
+  items (about 10% faster requests, invoice PDFs and email); no auth, limit or sunset change
+  (https://restcountries.com/changelog, retrieved 2026-11-24).
+- **nvd:** newest announcement is still 2026-08-26 (https://www.nist.gov/itl/nvd, retrieved
+  2026-11-24).
 
 ## 2026-11-10: checked, no change
 

@@ -3,7 +3,7 @@
 > Curated starting points for agents and people finding, vetting and wiring public APIs into
 > this agent's registry. Every link was opened on the date in its row. Kept current by the
 > weekly upkeep run, which re-checks links, retires dead ones and adds what's new.
-> Last updated: 2026-11-03.
+> Last updated: 2026-11-24.
 
 **Source** says who stands behind a resource: `first-party` (the vendor, a standards body,
 the maintainer's own repo) or `community`. Community repos listed here had commits within the
@@ -13,12 +13,12 @@ last year when verified.
 
 | Resource | What it's for | Source | Verified |
 |:---|:---|:---|:---|
-| [OpenAPI Specification (latest)](https://spec.openapis.org/oas/latest.html) | Reading or writing an API description; currently resolves to v3.2.1 | first-party | 2026-11-03 |
-| [JSON Schema specification](https://json-schema.org/specification) | Validating response shapes and `example_params`; the draft an API's schema targets matters | first-party | 2026-11-03 |
+| [OpenAPI Specification (latest)](https://spec.openapis.org/oas/latest.html) | Reading or writing an API description; currently resolves to v3.2.1 | first-party | 2026-11-24 |
+| [JSON Schema specification](https://json-schema.org/specification) | Validating response shapes and `example_params`; the draft an API's schema targets matters | first-party | 2026-11-24 |
 | [RFC 9110: HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html) | Settling what a status code, method or header actually means before an adapter retries on it | first-party | 2026-11-03 |
-| [RFC 9457: Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc9457.html) | Parsing `application/problem+json` error bodies into envelope warnings | first-party | 2026-11-03 |
-| [RateLimit header fields (IETF draft)](https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/) | Reading `RateLimit` / `RateLimit-Policy` headers; still a draft (-11), so expect vendor variants | first-party | 2026-11-03 |
-| [OAuth 2.1 (IETF draft)](https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/) | The consolidated OAuth flow rules before wiring any keyed source that uses OAuth (draft -16) | first-party | 2026-11-03 |
+| [RFC 9457: Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc9457.html) | Parsing `application/problem+json` error bodies into envelope warnings | first-party | 2026-11-24 |
+| [RateLimit header fields (IETF draft)](https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/) | Reading `RateLimit` / `RateLimit-Policy` headers; still a draft (-12), so expect vendor variants | first-party | 2026-11-24 |
+| [OAuth 2.1 (IETF draft)](https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/) | The consolidated OAuth flow rules before wiring any keyed source that uses OAuth (draft -17) | first-party | 2026-11-24 |
 | [OWASP API Security Top 10](https://api-security.owasp.org/) | Checking an adapter or MCP tool against the common API failure classes (SSRF, broken auth, unsafe consumption) | first-party | 2026-11-03 |
 
 ## 🌐 Registry APIs: their own docs and policies
@@ -26,13 +26,13 @@ last year when verified.
 | Resource | What it's for | Source | Verified |
 |:---|:---|:---|:---|
 | [Open-Meteo API docs](https://open-meteo.com/en/docs) | Parameters for the `openmeteo` adapter's forecast operations | first-party | 2026-11-03 |
-| [Open-Meteo terms](https://open-meteo.com/en/terms) | Free tier is non-commercial, CC-BY 4.0, 10,000 calls a day per IP; check before a bulk run | first-party | 2026-11-03 |
+| [Open-Meteo terms](https://open-meteo.com/en/terms) | Free tier is non-commercial, CC-BY 4.0, 10,000 calls a day per IP; check before a bulk run | first-party | 2026-11-24 |
 | [NVD vulnerabilities API](https://nvd.nist.gov/developers/vulnerabilities) | CVE API 2.0 parameters for the `nvd` adapter | first-party | 2026-11-03 |
 | [CISA KEV catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | The feed behind `cisakev`; formats and update cadence | first-party | 2026-11-03 |
-| [SEC EDGAR APIs](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) | data.sec.gov submissions and XBRL endpoints for `secedgar`; no key, no CORS, automated access under SEC fair-access policy | first-party | 2026-10-20 |
+| [SEC EDGAR APIs](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) | data.sec.gov submissions and XBRL endpoints for `secedgar`; no key, no CORS, automated access under SEC fair-access policy | first-party | 2026-11-24 |
 | [World Bank developer information](https://datahelpdesk.worldbank.org/knowledgebase/topics/125589-developer-information) | Indicators API v2 query structure for `worldbank` | first-party | 2026-11-03 |
-| [FRED API docs](https://fred.stlouisfed.org/docs/api/fred/) | Endpoints and key setup for `fred`; also describes a bulk-oriented API version 2 | first-party | 2026-10-20 |
-| [Nominatim usage policy](https://operations.osmfoundation.org/policies/nominatim/) | Why `nominatim` is `limited`: at most one request a second, a real User-Agent (not a library default), bulk geocoding discouraged, cache results | first-party | 2026-11-03 |
+| [FRED API docs](https://fred.stlouisfed.org/docs/api/fred/) | Endpoints and key setup for `fred`; also describes a bulk-oriented API version 2 | first-party | 2026-11-24 |
+| [Nominatim usage policy](https://operations.osmfoundation.org/policies/nominatim/) | Why `nominatim` is `limited`: at most one request a second, a real User-Agent (not a library default), bulk geocoding discouraged, cache results | first-party | 2026-11-24 |
 | [Nominatim API overview](https://nominatim.org/release-docs/latest/api/Overview/) | Search and reverse endpoints and their parameters | first-party | 2026-11-03 |
 | [Open Library APIs](https://openlibrary.org/developers/api) | Search and book endpoints for `openlibrary` | first-party | 2026-11-03 |
 | [Frankfurter](https://frankfurter.dev/) | Exchange-rate endpoints for `frankfurter` | first-party | 2026-11-03 |
@@ -56,20 +56,20 @@ last year when verified.
 
 | Resource | What it's for | Source | Verified |
 |:---|:---|:---|:---|
-| [MCP specification (latest)](https://modelcontextprotocol.io/specification/latest) | The protocol `src/api_agent/server.py` speaks; currently resolves to the 2026-07-28 revision | first-party | 2026-11-03 |
-| [FastMCP docs](https://gofastmcp.com/) | The framework behind the five-tool server (`[mcp]` extra) | first-party | 2026-11-03 |
-| [Official MCP Registry](https://registry.modelcontextprotocol.io/) | Finding published MCP servers before proposing one as a roadmap item | first-party | 2026-11-03 |
-| [MCP reference servers](https://github.com/modelcontextprotocol/servers) | Reference implementations, including the `memory` server in `.mcp.json` | first-party | 2026-11-03 |
+| [MCP specification (latest)](https://modelcontextprotocol.io/specification/latest) | The protocol `src/api_agent/server.py` speaks; currently resolves to the 2026-07-28 revision | first-party | 2026-11-24 |
+| [FastMCP docs](https://gofastmcp.com/) | The framework behind the five-tool server (`[mcp]` extra) | first-party | 2026-11-24 |
+| [Official MCP Registry](https://registry.modelcontextprotocol.io/) | Finding published MCP servers before proposing one as a roadmap item | first-party | 2026-11-24 |
+| [MCP reference servers](https://github.com/modelcontextprotocol/servers) | Reference implementations, including the `memory` server in `.mcp.json` | first-party | 2026-11-24 |
 | [public-apis](https://github.com/public-apis/public-apis) | The broad list of free APIs; the first stop when looking for a new registry candidate | community | 2026-11-03 |
-| [APIs.guru](https://apis.guru/) | Directory of machine-readable OpenAPI definitions for public APIs | community | 2026-11-03 |
-| [OSV API](https://google.github.io/osv.dev/api/) | Open-source vulnerability data; a candidate in `docs/intel/new-apis.md` | first-party | 2026-11-03 |
-| [FIRST EPSS API](https://api.first.org/epss/) | Exploit-probability scores per CVE; a candidate in `docs/intel/new-apis.md` | first-party | 2026-11-03 |
+| [APIs.guru](https://apis.guru/) | Directory of machine-readable OpenAPI definitions for public APIs | community | 2026-11-24 |
+| [OSV API](https://google.github.io/osv.dev/api/) | Open-source vulnerability data; a candidate in `docs/intel/new-apis.md` | first-party | 2026-11-24 |
+| [FIRST EPSS API](https://api.first.org/epss/) | Exploit-probability scores per CVE; the docs for the `epss` adapter (still BETA, 1000 requests a minute) | first-party | 2026-11-24 |
 
 ## 🧩 Skills, agents and prompts
 
 | Resource | What it's for | Source | Verified |
 |:---|:---|:---|:---|
-| [Agent Skills](https://agentskills.io/) | The open `SKILL.md` format the portable skills in `skills/` follow | first-party | 2026-11-03 |
+| [Agent Skills](https://agentskills.io/) | The open `SKILL.md` format the portable skills in `skills/` follow | first-party | 2026-11-24 |
 | [anthropics/skills](https://github.com/anthropics/skills) | Published example skills to compare against before writing a new one | first-party | 2026-11-03 |
 
 ## 📚 Learning and community

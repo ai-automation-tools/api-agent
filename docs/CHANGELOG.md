@@ -18,6 +18,13 @@
 
 - **2026-11-27: no more CLAUDE.md.** Claude Code reads `AGENTS.md` directly, so the `@AGENTS.md` import is gone. `scripts/check-structure.py` now fails on a `CLAUDE.md` (agent-workspace-builder standard).
 
+## 2026-11-24 (upkeep)
+
+- *Intel:* the `epss` registry entry's `docs_url` returned 404; it now points at `https://api.first.org/epss/` (data field only). Re-checked registry API releases, OAuth 2.1 (-17), OpenAPI 3.2.1 and OWASP: no change.
+- *Wired config:* `api-agent-research` now lists `ruff check` and the capabilities generator among its validation steps; capabilities and vendor copies regenerated.
+- *Resources:* 17 rows re-verified, OAuth 2.1 and RateLimit draft revisions updated, EPSS row points at the adapter.
+- *Scripts:* synced the shared scripts with agent-skills.
+
 ## 2026-11-16 (roadmap)
 
 - *Public release (In real use, 1 of 3):* landed FIRST EPSS as a second no-auth `cybersecurity-threat` adapter, `get_epss_scores`, taking one or more comma-separated CVE IDs (validated against `CVE-YYYY-N`, at most 30) and returning the exploitation probability, percentile and score date as numbers. Fixture and mocked-HTTP tests, a live smoke case, the quality block filled; `validated` after a live run returned records. Real question: how likely is CVE-2024-3094 (the xz backdoor) to be exploited, recorded in the PR. The gate stays open until two more adapters land.

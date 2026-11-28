@@ -76,7 +76,7 @@ python -m api_agent.cli run cisakev search_known_exploited --params '{"q":"CVE-2
 
 Exploit Prediction Scoring System: the daily-updated probability that a published CVE will be exploited in the next 30 days, with its percentile rank.
 
-*Good for:* exploit likelihood of a vulnerability, patch prioritization, ranking vulnerabilities by exploitation probability. *Access:* open, no key. [Docs](https://www.first.org/epss/api)
+*Good for:* exploit likelihood of a vulnerability, patch prioritization, ranking vulnerabilities by exploitation probability. *Access:* open, no key. [Docs](https://api.first.org/epss/)
 
 ```powershell
 python -m api_agent.cli run epss get_epss_scores --params '{"q":"CVE-2024-3094"}'

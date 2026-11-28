@@ -50,4 +50,8 @@ pytest
 python scripts\validate_apis.py
 python scripts\smoke_test_adapters.py --dry-run
 python -m api_agent.cli plan "population by country"
+python -m ruff check .
+python scripts\gen_capabilities.py
 ```
+
+`docs/reference/CAPABILITIES.md` is generated and CI runs the generator with `--check`, so rerun it and commit the result with any registry, CLI or MCP change.
