@@ -20,6 +20,9 @@
 - *Wired config:* `api-agent-research` now lists `ruff check` and the capabilities generator among its validation steps; capabilities and vendor copies regenerated.
 - *Resources:* 17 rows re-verified, OAuth 2.1 and RateLimit draft revisions updated, EPSS row points at the adapter.
 - *Scripts:* synced the shared scripts with agent-skills.
+## 2026-11-27
+
+- **2026-11-27: no more CLAUDE.md.** Claude Code reads `AGENTS.md` directly, so the `@AGENTS.md` import is gone. `scripts/check-structure.py` now fails on a `CLAUDE.md` (agent-workspace-builder standard).
 
 ## 2026-11-16 (roadmap)
 
@@ -126,7 +129,7 @@
 | [**Resources**](reference/RESOURCES.md) | New: 40 curated resources for public-API research and integration (OpenAPI, JSON Schema, RFC 9457, the RateLimit and OAuth 2.1 drafts, each registry API's own docs and usage policy, HTTP tooling, MCP spec and FastMCP, API directories), every link opened and dated 2026-10-20. |
 | [**Docs index**](README.md) | Added rows for RESOURCES, intel and AGENTS.md; CAPABILITIES row points at `reference/`. |
 | [**AGENTS.md**](../AGENTS.md) | Added Capabilities, Resources and intel, and Automations sections. The "current domain intel" note moved here from CLAUDE.md, since it isn't Claude-specific. The Automations table names the `roadmap/auto-*` and `workspace/refresh-*` jobs and holds settings, hooks, `.mcp.json` and the registry seed for a person. |
-| [**CLAUDE.md**](../CLAUDE.md) | Now only the import comment and `@AGENTS.md`. |
+| [**CLAUDE.md**](../AGENTS.md) | Now only the import comment and `@AGENTS.md`. |
 | [**SECURITY.md**](../SECURITY.md) | New: how to report a problem, and the guardrails (registry allowlist, adapters only, no generic HTTP tool, permission rules, date hook, held paths, env-only keys). |
 
 ### Added
@@ -625,7 +628,7 @@ were not run. Catalog status remains `requires_key` until credentials are config
 | [**Registry sync test**](../tests/test_adapters.py) | Added a check that every adapter's operation names match its catalog entry's `supported_operations`. |
 | [**Git baseline**](../.gitattributes) | Committed the scaffold as the repository's first commit (66 files) so adapter work has a clean comparison point. |
 | [**Line-ending policy**](../.gitattributes) | Added `.gitattributes` pinning `eol=lf` (CRLF for `*.ps1`) so the machine-global `core.autocrlf=true` cannot turn the baseline into a whole-repo phantom diff. |
-| [**Shared agent instructions**](../CLAUDE.md) | Replaced the prose pointer in `CLAUDE.md` with an `@AGENTS.md` import so Claude Code actually loads the rules Codex reads, with a stripped HTML comment explaining why the bare import form is required. |
+| [**Shared agent instructions**](../AGENTS.md) | Replaced the prose pointer in `CLAUDE.md` with an `@AGENTS.md` import so Claude Code actually loads the rules Codex reads, with a stripped HTML comment explaining why the bare import form is required. |
 | [**Git environment notes**](development/commands.md) | Documented the cross-account `safe.directory` requirement, the `.gitattributes` line-ending policy, and the sandbox-owned cache recovery steps in the command reference. |
 | [**Troubleshooting rows**](user-guide/README.md) | Added user-guide entries for `detected dubious ownership`, pytest `WinError 5` cache permissions, and a whole-repo phantom diff. |
 | [**World Bank values operation**](../src/api_agent/adapters/worldbank.py) | Added `get_indicator_values` for country and country-group indicator data after an indicator code is known. It supports `date`, `mrv`, `mrnev`, and local `limit` truncation. |
