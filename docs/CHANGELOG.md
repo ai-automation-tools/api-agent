@@ -14,15 +14,16 @@
 
 ---
 
+## 2026-11-27
+
+- **2026-11-27: no more CLAUDE.md.** Claude Code reads `AGENTS.md` directly, so the `@AGENTS.md` import is gone. `scripts/check-structure.py` now fails on a `CLAUDE.md` (agent-workspace-builder standard).
+
 ## 2026-11-24 (upkeep)
 
 - *Intel:* the `epss` registry entry's `docs_url` returned 404; it now points at `https://api.first.org/epss/` (data field only). Re-checked registry API releases, OAuth 2.1 (-17), OpenAPI 3.2.1 and OWASP: no change.
 - *Wired config:* `api-agent-research` now lists `ruff check` and the capabilities generator among its validation steps; capabilities and vendor copies regenerated.
 - *Resources:* 17 rows re-verified, OAuth 2.1 and RateLimit draft revisions updated, EPSS row points at the adapter.
 - *Scripts:* synced the shared scripts with agent-skills.
-## 2026-11-27
-
-- **2026-11-27: no more CLAUDE.md.** Claude Code reads `AGENTS.md` directly, so the `@AGENTS.md` import is gone. `scripts/check-structure.py` now fails on a `CLAUDE.md` (agent-workspace-builder standard).
 
 ## 2026-11-16 (roadmap)
 
