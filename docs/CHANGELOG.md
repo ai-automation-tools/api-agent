@@ -14,6 +14,10 @@
 
 ---
 
+## 2026-11-30 (report fix)
+
+- *Tests:* `test_nvd_does_not_suggest_a_window_the_caller_already_set` passed a fixed `published_since` of 2026-08-01, which fell outside NVD's 120-day cap on 2026-11-29 and turned `main` CI red with an extra clamp warning. It now uses a date 30 days back, like its neighbours.
+
 ## 2026-11-27
 
 - **2026-11-27: no more CLAUDE.md.** Claude Code reads `AGENTS.md` directly, so the `@AGENTS.md` import is gone. `scripts/check-structure.py` now fails on a `CLAUDE.md` (agent-workspace-builder standard).

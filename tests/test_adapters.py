@@ -636,9 +636,11 @@ def test_nvd_warns_that_a_truncated_page_is_id_ordered(mock_http: MockHTTP) -> N
 
 def test_nvd_does_not_suggest_a_window_the_caller_already_set(mock_http: MockHTTP) -> None:
     mock_http.serve(load_fixture("nvd_cves.json"))
+    # Relative, so the window stays inside NVD's 120-day cap and no clamp warning joins the list.
+    since = (datetime.now(UTC) - timedelta(days=30)).date().isoformat()
 
     envelope = run_sync(
-        NvdAdapter().run("search_cves", {"q": "openssl", "limit": 2, "published_since": "2026-08-01"})
+        NvdAdapter().run("search_cves", {"q": "openssl", "limit": 2, "published_since": since})
     )
 
     assert envelope.warnings == ["Showing 2 of 7 matches. NVD returns CVEs in ID order, not by date."]
