@@ -28,6 +28,7 @@ from api_agent.adapters.openmeteo import OpenMeteoAdapter
 from api_agent.adapters.openmeteogeo import OpenMeteoGeocodingAdapter
 from api_agent.adapters.restcountries import RestCountriesAdapter
 from api_agent.adapters.secedgar import SecEdgarAdapter
+from api_agent.adapters.usgs import UsgsEarthquakeAdapter
 from api_agent.adapters.worldbank import WorldBankAdapter
 from api_agent.adapters.zippopotam import ZippopotamAdapter
 from api_agent.catalog import Catalog
@@ -755,6 +756,76 @@ def test_epss_rejects_input_that_is_not_a_cve_id(q: str) -> None:
 def test_epss_rejects_unknown_operation() -> None:
     with pytest.raises(ValueError, match="Unsupported EPSS operation"):
         run_sync(EpssAdapter().run("scan_host", {"q": "CVE-2024-3094"}))
+
+
+# --- USGS earthquakes ----------------------------------------------------------
+
+
+def test_usgs_normalizes_events_and_sends_filters(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("usgs_earthquakes.json"))
+
+    envelope = run_sync(
+        UsgsEarthquakeAdapter().run(
+            "search_earthquakes", {"min_magnitude": 6, "days": 30, "limit": 2}
+        )
+    )
+
+    assert envelope.source_api == "usgs_earthquakes"
+    assert envelope.records[0] == {
+        "event_id": "us6000uei4",
+        "magnitude": 6.8,
+        "place": "4 km ESE of Nueva Palestina, Mexico",
+        "time": "2026-11-30T13:36:01+00:00",
+        "latitude": 16.475,
+        "longitude": -93.598,
+        "depth_km": 138.61,
+        "tsunami_flag": True,
+        "alert": "green",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uei4",
+    }
+    assert envelope.records[1]["tsunami_flag"] is False
+    assert envelope.warnings == []
+    sent = query_params(mock_http.request)
+    assert sent["minmagnitude"] == ["6.0"]
+    assert sent["limit"] == ["2"]
+    assert sent["orderby"] == ["magnitude"]
+
+
+def test_usgs_defaults_and_limit_cap(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("usgs_earthquakes.json"))
+
+    envelope = run_sync(UsgsEarthquakeAdapter().run("search_earthquakes", {"limit": 5000}))
+
+    assert envelope.query == {"min_magnitude": 4.5, "days": 7, "limit": 100}
+    assert query_params(mock_http.request)["limit"] == ["100"]
+
+
+def test_usgs_warns_when_no_events(mock_http: MockHTTP) -> None:
+    mock_http.serve({"type": "FeatureCollection", "features": []})
+
+    envelope = run_sync(UsgsEarthquakeAdapter().run("search_earthquakes", {"min_magnitude": 9}))
+
+    assert envelope.records == []
+    assert envelope.warnings == ["No earthquakes at M9 or above in the last 7 days."]
+
+
+@pytest.mark.parametrize(
+    "params", [{"days": "abc"}, {"limit": None}, {"min_magnitude": "nan"}, {"min_magnitude": "x"}]
+)
+def test_usgs_rejects_non_numeric_input(params: dict) -> None:
+    with pytest.raises(ValueError, match="USGS"):
+        run_sync(UsgsEarthquakeAdapter().run("search_earthquakes", params))
+
+
+@pytest.mark.parametrize("days", [0, 366])
+def test_usgs_rejects_days_out_of_range(days: int) -> None:
+    with pytest.raises(ValueError, match="days"):
+        run_sync(UsgsEarthquakeAdapter().run("search_earthquakes", {"days": days}))
+
+
+def test_usgs_rejects_unknown_operation() -> None:
+    with pytest.raises(ValueError, match="Unsupported USGS operation"):
+        run_sync(UsgsEarthquakeAdapter().run("scan_host", {}))
 
 
 # --- Zippopotam ----------------------------------------------------------------

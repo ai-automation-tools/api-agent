@@ -1,0 +1,34 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {"title": "USGS Earthquakes", "status": 200, "api": "2.8.4", "limit": 2},
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "mag": 6.8,
+        "place": "4 km ESE of Nueva Palestina, Mexico",
+        "time": 1796045761024,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uei4",
+        "alert": "green",
+        "tsunami": 1,
+        "type": "earthquake"
+      },
+      "geometry": {"type": "Point", "coordinates": [-93.598, 16.475, 138.61]},
+      "id": "us6000uei4"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "mag": 6,
+        "place": "287 km ESE of Attu Station, Alaska",
+        "time": 1796008370907,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uee7",
+        "alert": null,
+        "tsunami": 0,
+        "type": "earthquake"
+      },
+      "geometry": {"type": "Point", "coordinates": [177.1265, 51.9239, 10]},
+      "id": "us6000uee7"
+    }
+  ]
+}

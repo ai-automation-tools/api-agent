@@ -14,6 +14,10 @@
 
 ---
 
+## 2026-11-30
+
+- **2026-11-30: USGS earthquake adapter** *(Phase 5, real-use gate, 2 of 3)*. `usgs_earthquakes` / `search_earthquakes` lists recent earthquakes at or above a magnitude, largest first (`min_magnitude`, `days` 1-365, `limit` capped at 100). Validated by a live run. New `natural-hazards` taxonomy category: filed under `weather-environment` it scored into every weather plan and displaced the place geocoder.
+
 ## 2026-11-27
 
 - **2026-11-27: no more CLAUDE.md.** Claude Code reads `AGENTS.md` directly, so the `@AGENTS.md` import is gone. `scripts/check-structure.py` now fails on a `CLAUDE.md` (agent-workspace-builder standard).

@@ -11,6 +11,7 @@ from api_agent.adapters.openmeteogeo import OpenMeteoGeocodingAdapter
 from api_agent.adapters.restcountries import RestCountriesAdapter
 from api_agent.adapters.secedgar import SecEdgarAdapter
 from api_agent.adapters.shodan import ShodanAdapter
+from api_agent.adapters.usgs import UsgsEarthquakeAdapter
 from api_agent.adapters.worldbank import WorldBankAdapter
 from api_agent.adapters.zippopotam import ZippopotamAdapter
 
@@ -27,6 +28,7 @@ ADAPTERS: dict[str, type[APIAdapter]] = {
     "restcountries": RestCountriesAdapter,
     "secedgar": SecEdgarAdapter,
     "shodan": ShodanAdapter,
+    "usgs_earthquakes": UsgsEarthquakeAdapter,
     "worldbank": WorldBankAdapter,
     "zippopotam": ZippopotamAdapter,
 }
