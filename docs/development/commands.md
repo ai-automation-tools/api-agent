@@ -91,6 +91,7 @@ python -m api_agent.cli run nvd search_cves --params '{"q":"CVE-2024-3094"}'
 python -m api_agent.cli run nvd search_cves --params '{"q":"openssl","limit":5,"published_since":"2026-07-01"}'
 python -m api_agent.cli run cisakev search_known_exploited --params '{"q":"CVE-2021-44228"}'
 python -m api_agent.cli run epss get_epss_scores --params '{"q":"CVE-2024-3094,CVE-2021-44228"}'
+python -m api_agent.cli run usgs_earthquakes search_earthquakes --params '{"min_magnitude":6,"days":30,"limit":5}'
 ```
 
 > [!NOTE]

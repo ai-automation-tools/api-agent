@@ -428,6 +428,7 @@ category the taxonomy defines now has a validated no-auth anchor:
 | `books-media` | Open Library | — | `search_books` |
 | `geo-places` | Open-Meteo Geocoding | Nominatim, Zippopotam.us | `search_places`; `search_places`, `lookup_postal_code` |
 | `weather-environment` | Open-Meteo | — | `forecast` |
+| `natural-hazards` | USGS Earthquake Catalog | — | `search_earthquakes` |
 | `economics-development` | World Bank | — | `search_indicators`, `get_indicator_values` |
 | `finance-markets` | Frankfurter | — | `get_rates` |
 | `business-patents` | SEC EDGAR | — | `search_companies` |

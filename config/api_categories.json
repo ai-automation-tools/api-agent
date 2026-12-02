@@ -39,6 +39,13 @@
     ]
   },
   {
+    "id": "natural-hazards",
+    "name": "Natural hazards",
+    "description": "Earthquakes and other geophysical hazard events, with magnitude, location, and time.",
+    "query_hints": ["earthquake", "seismic", "tsunami", "magnitude", "hazard"],
+    "scope_notes": ["Passive reads of published event catalogs only; not an early-warning or safety service."]
+  },
+  {
     "id": "business-patents",
     "name": "Business / patents",
     "description": "Company records, corporate registrations, patents, and trademarks.",

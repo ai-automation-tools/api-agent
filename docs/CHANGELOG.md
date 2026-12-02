@@ -14,6 +14,10 @@
 
 ---
 
+## 2026-11-30
+
+- **2026-11-30: USGS earthquake adapter** *(Phase 5, real-use gate, 2 of 3)*. `usgs_earthquakes` / `search_earthquakes` lists recent earthquakes at or above a magnitude, largest first (`min_magnitude`, `days` 1-365, `limit` capped at 100). Validated by a live run. New `natural-hazards` taxonomy category: filed under `weather-environment` it scored into every weather plan and displaced the place geocoder.
+
 ## 2026-11-30 (report fix)
 
 - *Tests:* `test_nvd_does_not_suggest_a_window_the_caller_already_set` passed a fixed `published_since` of 2026-08-01, which fell outside NVD's 120-day cap on 2026-11-29 and turned `main` CI red with an extra clamp warning. It now uses a date 30 days back, like its neighbours.

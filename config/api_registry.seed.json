@@ -462,6 +462,46 @@
     }
   },
   {
+    "id": "usgs_earthquakes",
+    "name": "USGS Earthquake Catalog",
+    "category": "natural-hazards",
+    "description": "USGS earthquake event catalog: magnitude, location, depth and time of recent seismic events worldwide, with tsunami and alert flags.",
+    "docs_url": "https://earthquake.usgs.gov/fdsnws/event/1/",
+    "auth": "none",
+    "base_url": "https://earthquake.usgs.gov",
+    "status": "validated",
+    "tags": [],
+    "research_use_cases": [
+      "largest earthquakes in recent weeks",
+      "seismic activity above a magnitude",
+      "earthquake hazard events"
+    ],
+    "supported_operations": [
+      "search_earthquakes"
+    ],
+    "risk_notes": [
+      "Public-domain US government data; the catalog is a feed of detections, and magnitudes of recent events are revised as review completes.",
+      "Passive read of published events only; this is not an earthquake early-warning or safety service.",
+      "A single query returns at most 20,000 events upstream; this adapter caps results at 100."
+    ],
+    "source_catalogs": [
+      "curated"
+    ],
+    "attribution": "Earthquake data from the U.S. Geological Survey (https://earthquake.usgs.gov). USGS data is public domain; credit USGS as the source.",
+    "rate_limit_notes": [
+      "No key or documented quota; the service asks for reasonable use and rejects very large queries with HTTP 400."
+    ],
+    "freshness": "Events appear within minutes of detection; recent magnitudes may be revised.",
+    "commercial_use": "allowed",
+    "example_params": {
+      "search_earthquakes": {
+        "min_magnitude": 6,
+        "days": 30,
+        "limit": 5
+      }
+    }
+  },
+  {
     "id": "worldbank",
     "name": "World Bank",
     "category": "economics-development",
