@@ -14,6 +14,10 @@
 
 ---
 
+## 2026-12-04
+
+- *Docs:* docs sweep. `docs/reference/README.md` is linked from the docs hub. The two FIRST EPSS links (root README, user guide) point at `https://api.first.org/epss/`, since `www.first.org/epss/api` returns 404. `docs/development/architecture.md` names Roundtable, not Agent-Chat.
+
 ## 2026-11-30
 
 - **2026-11-30: USGS earthquake adapter** *(Phase 5, real-use gate, 2 of 3)*. `usgs_earthquakes` / `search_earthquakes` lists recent earthquakes at or above a magnitude, largest first (`min_magnitude`, `days` 1-365, `limit` capped at 100). Validated by a live run. New `natural-hazards` taxonomy category: filed under `weather-environment` it scored into every weather plan and displaced the place geocoder.

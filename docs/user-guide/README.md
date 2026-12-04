@@ -106,7 +106,7 @@ python -m api_agent.cli citations worldbank_<result_hash> --format markdown --ou
 | [**SEC EDGAR**](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) | U.S. public company lookup through `search_companies`: a name or ticker in, a CIK identifier out. |
 | [**NVD CVE**](https://nvd.nist.gov/developers/vulnerabilities) | Published vulnerability lookup through `search_cves`, by CVE ID or keyword, with CVSS scores. Passive lookup only. |
 | [**CISA KEV**](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | Known-exploited-vulnerability lookup through `search_known_exploited`, by CVE ID, vendor, product, or name keyword. Passive lookup only. |
-| [**FIRST EPSS**](https://www.first.org/epss/api) | Exploit-probability and percentile lookup through `get_epss_scores`, for one or more comma-separated CVE IDs. Passive lookup only. |
+| [**FIRST EPSS**](https://api.first.org/epss/) | Exploit-probability and percentile lookup through `get_epss_scores`, for one or more comma-separated CVE IDs. Passive lookup only. |
 | [**USGS Earthquakes**](https://earthquake.usgs.gov/fdsnws/event/1/) | Recent earthquakes above a magnitude through `search_earthquakes`: magnitude, place, time, depth and tsunami flag, largest first. Passive read of published events only. |
 | [**Open Library**](https://openlibrary.org/developers/api) | Book and author searches through `search_books`. |
 | [**Open-Meteo**](https://open-meteo.com/en/docs) | Weather forecasts by latitude and longitude. Research plan execution feeds it coordinates from Open-Meteo Geocoding, so a place-name weather question works without supplying coordinates. |

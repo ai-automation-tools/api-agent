@@ -165,7 +165,7 @@ outside Claude Code.
 | [**SEC EDGAR**](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) | `validated` | `search_companies` |
 | [**NVD CVE**](https://nvd.nist.gov/developers/vulnerabilities) | `validated` | `search_cves` |
 | [**CISA KEV**](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | `validated` | `search_known_exploited` |
-| [**FIRST EPSS**](https://www.first.org/epss/api) | `validated` | `get_epss_scores` |
+| [**FIRST EPSS**](https://api.first.org/epss/) | `validated` | `get_epss_scores` |
 | [**USGS Earthquakes**](https://earthquake.usgs.gov/fdsnws/event/1/) | `validated` | `search_earthquakes` |
 | [**Open Library**](https://openlibrary.org/developers/api) | `validated` | `search_books` |
 | [**Open-Meteo**](https://open-meteo.com/en/docs) | `validated` | `forecast`; chained from Open-Meteo Geocoding during place-name weather research |
