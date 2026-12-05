@@ -21,6 +21,7 @@
 | [**📋 reference/CAPABILITIES.md**](reference/CAPABILITIES.md) | **Start here.** Every API and allowlisted operation with a runnable command line, plus the CLI commands and MCP tools. Generated from the registry and the CLI/MCP source; CI fails if it is stale. |
 | [**🔀 reference/OTHER-CLIS.md**](reference/OTHER-CLIS.md) | What Codex and Antigravity get from this workspace, and which guardrails don't carry over; generated |
 | [**🔗 reference/RESOURCES.md**](reference/RESOURCES.md) | Curated API directories, specs, the registry APIs' own docs and policies, tools and MCP material, each link verified and dated. |
+| [**📋 Reference**](reference/README.md) | The index of the three reference pages above: capabilities, other agent CLIs and vetted resources. |
 | [**📡 Intel**](intel/README.md) | Dated, sourced changes to registry APIs, candidate new APIs, and API practice, refreshed weekly. Check it before version or deprecation advice. |
 | [**🧭 User Guide**](user-guide/README.md) | Install the project, search the catalog, run chained weather research, call adapters directly, and summarize saved results. |
 | [**🛠️ Development**](development/README.md) | Architecture and the full command reference. |

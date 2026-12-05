@@ -339,7 +339,7 @@ Use Python unless there is a strong reason to align with a JS app:
 - `pydantic` for request/result schemas
 - `typer` for CLI commands
 - `pytest` for adapter tests
-- optional `FastMCP` server if the agent should expose tools to Codex, Claude, OpenCode, or Agent-Chat
+- optional `FastMCP` server if the agent should expose tools to Codex, Claude, OpenCode, or Roundtable
 - optional SQLite for persistent query/result history
 
 The most useful interface is an MCP server with a small tool surface:
