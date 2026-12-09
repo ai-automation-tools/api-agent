@@ -1,7 +1,16 @@
 # API Spec & Practice Changes
 
 > Maintained weekly by the Domain Intel routine. Newest first. Entries older than 90 days
-> move to `archive/<yyyy-Qn>.md`. Last updated: 2026-11-24.
+> move to `archive/<yyyy-Qn>.md`. Last updated: 2026-12-08.
+
+## 2026-12-08: checked, no change
+
+- **OAuth 2.1:** `-17` (2026-10-31) is still the newest revision, no RFC number
+  (https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/, retrieved 2026-12-08).
+- **OpenAPI:** `3.2.1` (2026-09-10) is still the latest release
+  (https://github.com/OAI/OpenAPI-Specification/releases, retrieved 2026-12-08).
+- **OWASP API Security Top 10:** the site still shows only the 2023 edition
+  (https://api-security.owasp.org/, retrieved 2026-12-08).
 
 ## 2026-11-24: checked, no change
 

@@ -14,6 +14,10 @@
 
 ---
 
+## 2026-12-08
+
+- *Upkeep:* weekly refresh. Intel records REST Countries' December bot protection and `Authorization` CORS header, plus no-change checks on releases, specs and docs links. Resources: 23 rows re-verified. No skill or wired-config changes; the rotation items (`api-response-normalization`, `api-agent-research`) needed nothing.
+
 ## 2026-12-04
 
 - *Docs:* docs sweep. `docs/reference/README.md` is linked from the docs hub. The two FIRST EPSS links (root README, user guide) point at `https://api.first.org/epss/`, since `www.first.org/epss/api` returns 404. `docs/development/architecture.md` names Roundtable, not Agent-Chat.

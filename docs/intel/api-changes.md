@@ -1,7 +1,31 @@
 # API Changes
 
 > Maintained weekly by the Domain Intel routine. Newest first. Entries older than 90 days
-> move to `archive/<yyyy-Qn>.md`. Last updated: 2026-11-24.
+> move to `archive/<yyyy-Qn>.md`. Last updated: 2026-12-08.
+
+## 2026-12-08: restcountries: December changelog adds bot protection and an `Authorization` CORS header
+
+- **What:** The REST Countries changelog's December 2026 entries add "protections to prevent
+  abuse from bots and automated agents", and a CORS change: the preflight response now lists
+  `Authorization` in `Access-Control-Allow-Headers`, ahead of browsers rejecting preflights
+  that omit it. It also adds checks that hold back transient or incorrect upstream country
+  data before it reaches the API. The page states no auth, limit or sunset change.
+- **Why it matters here:** The adapter sends its bearer key from a server, so the CORS change
+  doesn't affect it. The bot protection could return blocks to scripted clients; if a `403` or
+  challenge page appears, report it as a warning and keep a real User-Agent. No registry field
+  was changed.
+- **Source:** https://restcountries.com/changelog (retrieved 2026-12-08)
+
+## 2026-12-08: checked, no change
+
+- **openmeteo** `1.8.0` (2026-11-03), **nominatim** `v5.3.3` (2026-10-14) and **frankfurter**
+  `v2.6.1` (2026-10-02) are still the latest releases (`gh api repos/<owner>/<repo>/releases`,
+  retrieved 2026-12-08).
+- **nvd:** newest announcement is still 2026-08-26 (https://www.nist.gov/itl/nvd, retrieved
+  2026-12-08).
+- **docs_url reachability:** 13 of 15 registry `docs_url`s answered 200. `fred` (no response)
+  and `secedgar` (403) are known to refuse scripted requests, so that is inconclusive, not a
+  dead link. `epss` still answers 200 and its `cve` lookup returned 200.
 
 ## 2026-11-24: epss: registry docs_url returned 404; moved to the API docs page
 
