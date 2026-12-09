@@ -16,9 +16,9 @@ that was actually fetched that week.
 
 | File | Tracks | Last updated |
 |:---|:---|:---|
-| [api-changes.md](api-changes.md) | Changes to APIs already in `config/api_registry.seed.json` | 2026-11-24 |
+| [api-changes.md](api-changes.md) | Changes to APIs already in `config/api_registry.seed.json` | 2026-12-08 |
 | [new-apis.md](new-apis.md) | Candidate new public APIs, not yet in the registry | 2026-11-24 |
-| [practice.md](practice.md) | OpenAPI/OAuth/OWASP spec and API-practice changes | 2026-11-24 |
+| [practice.md](practice.md) | OpenAPI/OAuth/OWASP spec and API-practice changes | 2026-12-08 |
 
 ---
 
