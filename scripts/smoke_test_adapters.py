@@ -25,6 +25,7 @@ SMOKE_CASES = [
     ("nvd", "search_cves", {"q": "CVE-2024-3094"}),
     ("cisakev", "search_known_exploited", {"q": "CVE-2021-44228"}),
     ("epss", "get_epss_scores", {"q": "CVE-2024-3094"}),
+    ("osv", "get_vulnerability", {"q": "GHSA-q2x7-8rv6-6q7h"}),
     ("usgs_earthquakes", "search_earthquakes", {"min_magnitude": 6, "days": 30, "limit": 3}),
     ("zippopotam", "lookup_postal_code", {"country": "us", "postal_code": "90210"}),
 ]

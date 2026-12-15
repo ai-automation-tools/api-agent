@@ -109,6 +109,7 @@ python -m api_agent.cli run secedgar search_companies --params '{"q":"Apple","li
 python -m api_agent.cli run nvd search_cves --params '{"q":"CVE-2024-3094"}'
 python -m api_agent.cli run cisakev search_known_exploited --params '{"q":"CVE-2021-44228"}'
 python -m api_agent.cli run epss get_epss_scores --params '{"q":"CVE-2024-3094"}'
+python -m api_agent.cli run osv get_vulnerability --params '{"q":"GHSA-q2x7-8rv6-6q7h"}'
 python -m api_agent.cli run usgs_earthquakes search_earthquakes --params '{"min_magnitude":6,"days":30,"limit":5}'
 python -m api_agent.cli run zippopotam lookup_postal_code --params '{"country":"us","postal_code":"90210"}'
 python -m api_agent.cli research "weather forecast in Seattle tomorrow" --max-sources 1
@@ -129,7 +130,7 @@ See [**API Agent Commands**](docs/development/commands.md) for the full command 
 | [**📚 Docs**](docs/README.md) | User guide, development notes, command reference, roadmap, changelog, and repo-local skill rules. |
 | [**⚙️ Config**](config/api_registry.seed.json) | Curated API registry metadata, local overrides, category taxonomy, and research profiles. |
 | [**🐍 Source**](src/api_agent/) | Catalog search, planner logic, adapter execution, normalization, citations, CLI, and MCP server code. |
-| [**🔌 Adapters**](src/api_agent/adapters/) | Allowlisted API clients for Frankfurter, FRED, Shodan, SEC EDGAR, NVD, CISA KEV, FIRST EPSS, USGS Earthquakes, Open Library, REST Countries, Open-Meteo, Open-Meteo Geocoding, World Bank, Nominatim, and Zippopotam.us. |
+| [**🔌 Adapters**](src/api_agent/adapters/) | Allowlisted API clients for Frankfurter, FRED, Shodan, SEC EDGAR, NVD, CISA KEV, FIRST EPSS, OSV.dev, USGS Earthquakes, Open Library, REST Countries, Open-Meteo, Open-Meteo Geocoding, World Bank, Nominatim, and Zippopotam.us. |
 | [**🧪 Tests**](tests/) | Focused coverage for catalog loading, planner ranking, research profiles, the MCP tool contract, executor dispatch, result history, and mocked-HTTP adapter normalization. |
 | [**🛠️ Scripts**](scripts/) | Catalog refresh, registry validation, and adapter smoke tests. |
 | [**🧩 skills/**](skills/README.md) | Portable, vendor-neutral API-engineering skills that install into any agent CLI — separate from the repo-specific `api-agent-research` skill in `.claude/`. |
@@ -166,6 +167,7 @@ outside Claude Code.
 | [**NVD CVE**](https://nvd.nist.gov/developers/vulnerabilities) | `validated` | `search_cves` |
 | [**CISA KEV**](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | `validated` | `search_known_exploited` |
 | [**FIRST EPSS**](https://api.first.org/epss/) | `validated` | `get_epss_scores` |
+| [**OSV.dev**](https://google.github.io/osv.dev/api/) | `validated` | `get_vulnerability` |
 | [**USGS Earthquakes**](https://earthquake.usgs.gov/fdsnws/event/1/) | `validated` | `search_earthquakes` |
 | [**Open Library**](https://openlibrary.org/developers/api) | `validated` | `search_books` |
 | [**Open-Meteo**](https://open-meteo.com/en/docs) | `validated` | `forecast`; chained from Open-Meteo Geocoding during place-name weather research |

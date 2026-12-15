@@ -432,7 +432,7 @@ category the taxonomy defines now has a validated no-auth anchor:
 | `economics-development` | World Bank | — | `search_indicators`, `get_indicator_values` |
 | `finance-markets` | Frankfurter | — | `get_rates` |
 | `business-patents` | SEC EDGAR | — | `search_companies` |
-| `cybersecurity-threat` | NVD | CISA KEV, FIRST EPSS | `search_cves`; `search_known_exploited`; `get_epss_scores` |
+| `cybersecurity-threat` | NVD | CISA KEV, FIRST EPSS, OSV.dev | `search_cves`; `search_known_exploited`; `get_epss_scores`; `get_vulnerability` |
 
 REST Countries, FRED, and Shodan are the keyed entries. Each reads its credential
 through shared `require_env` handling. FRED adds `search_series` in finance-markets;

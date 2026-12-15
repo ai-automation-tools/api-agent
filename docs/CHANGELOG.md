@@ -14,6 +14,10 @@
 
 ---
 
+## 2026-12-14
+
+- **2026-12-14: OSV.dev adapter** *(Phase 5, real-use gate, 3 of 3)*. `osv` / `get_vulnerability` returns one open-source advisory by ID (GHSA, PYSEC, RUSTSEC, Go, CVE): affected packages with fixed versions, CVE aliases, CVSS vectors and references. An unknown ID is a warning, not an error. Only the single-advisory GET is allowlisted; the package/version query is POST-only and stays unwired. Validated by a live run; the real-use gate is ticked.
+
 ## 2026-12-08
 
 - *Upkeep:* weekly refresh. Intel records REST Countries' December bot protection and `Authorization` CORS header, plus no-change checks on releases, specs and docs links. Resources: 23 rows re-verified. No skill or wired-config changes; the rotation items (`api-response-normalization`, `api-agent-research`) needed nothing.
