@@ -14,6 +14,10 @@
 
 ---
 
+## 2026-12-16
+
+- *Docs:* slimmer agent instructions. AGENTS.md 173 → 80 lines: *Commands* and *Validation Expectations* merged into one block, the *Repository Map* (README has it), the note about skill copies removed on 2026-09-17 and "update README examples" are gone; the job table moved to `docs/operations/README.md`. `scripts/gen-vendor-configs.py` re-vendored from agent-skills (#173), which writes a `.claude/rules` file with `paths:` as an Antigravity glob rule (this repo has no rules, so no output changed).
+
 ## 2026-12-08
 
 - *Upkeep:* weekly refresh. Intel records REST Countries' December bot protection and `Authorization` CORS header, plus no-change checks on releases, specs and docs links. Resources: 23 rows re-verified. No skill or wired-config changes; the rotation items (`api-response-normalization`, `api-agent-research`) needed nothing.

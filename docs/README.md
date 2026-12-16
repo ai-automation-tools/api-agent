@@ -27,6 +27,7 @@
 | [**🛠️ Development**](development/README.md) | Architecture and the full command reference. |
 | [**🗺️ Roadmap**](ROADMAP.md) | Done phases, what is queued next, and the go-live gates. |
 | [**📋 reports/2026-11-13-release-checklist.md**](reports/2026-11-13-release-checklist.md) | Public release checklist rows A06, A07, A08, B04 and C10, checked with evidence |
+| [**⚙️ operations/**](operations/README.md) | The scheduled jobs: branches, what each may change, what's held for a person |
 | [**❓ operations/OPEN-QUESTIONS.md**](operations/OPEN-QUESTIONS.md) | Proposals the scheduled jobs will apply unless Mike vetoes, and the few questions only he can answer |
 | [**📜 Changelog**](CHANGELOG.md) | Dated entries that show what changed and why. |
 | [**🧩 Portable Skills**](../skills/README.md) | Five vendor-neutral API-engineering skills that install into any agent CLI, distinct from the repo-specific `api-agent-research` skill. |
