@@ -26,6 +26,7 @@ from api_agent.adapters.nvd import NvdAdapter
 from api_agent.adapters.openlibrary import OpenLibraryAdapter
 from api_agent.adapters.openmeteo import OpenMeteoAdapter
 from api_agent.adapters.openmeteogeo import OpenMeteoGeocodingAdapter
+from api_agent.adapters.osv import OsvAdapter
 from api_agent.adapters.restcountries import RestCountriesAdapter
 from api_agent.adapters.secedgar import SecEdgarAdapter
 from api_agent.adapters.usgs import UsgsEarthquakeAdapter
@@ -717,6 +718,55 @@ def test_cisakev_warns_when_nothing_matches(mock_http: MockHTTP) -> None:
 def test_cisakev_rejects_unknown_operation() -> None:
     with pytest.raises(ValueError, match="Unsupported CISA KEV operation"):
         run_sync(CisaKevAdapter().run("scan_host", {"q": "example.com"}))
+
+
+# --- OSV.dev ---------------------------------------------------------------------
+
+
+def test_osv_normalizes_advisory(mock_http: MockHTTP) -> None:
+    mock_http.serve(load_fixture("osv_vulnerability.json"))
+
+    envelope = run_sync(OsvAdapter().run("get_vulnerability", {"q": " GHSA-q2x7-8rv6-6q7h "}))
+
+    assert envelope.source_api == "osv"
+    assert envelope.source_url == "https://api.osv.dev/v1/vulns/GHSA-q2x7-8rv6-6q7h"
+    record = envelope.records[0]
+    assert record["id"] == "GHSA-q2x7-8rv6-6q7h"
+    assert "CVE-2024-56326" in record["aliases"]
+    assert record["severity_label"] == "MODERATE"
+    assert record["cvss"][0]["type"] == "CVSS_V3"
+    assert record["affected"] == [
+        {"ecosystem": "PyPI", "package": "jinja2", "fixed_versions": ["3.1.5"]}
+    ]
+    assert record["references"][0].startswith("https://")
+    assert envelope.warnings == []
+
+
+def test_osv_unknown_id_is_a_warning_not_an_error(mock_http: MockHTTP) -> None:
+    mock_http.serve({"code": 5, "message": "Bug not found."}, status_code=404)
+
+    envelope = run_sync(OsvAdapter().run("get_vulnerability", {"q": "GHSA-0000-0000-0000"}))
+
+    assert envelope.records == []
+    assert envelope.warnings == ["No OSV record for GHSA-0000-0000-0000."]
+
+
+def test_osv_server_error_still_raises(mock_http: MockHTTP) -> None:
+    mock_http.serve({}, status_code=500)
+
+    with pytest.raises(httpx.HTTPStatusError):
+        run_sync(OsvAdapter().run("get_vulnerability", {"q": "GHSA-q2x7-8rv6-6q7h"}))
+
+
+@pytest.mark.parametrize("q", ["", "jinja2", "../etc/passwd", "GHSA-1/../x"])
+def test_osv_rejects_input_that_is_not_an_advisory_id(q: str) -> None:
+    with pytest.raises(ValueError, match="advisory ID"):
+        run_sync(OsvAdapter().run("get_vulnerability", {"q": q}))
+
+
+def test_osv_rejects_unknown_operation() -> None:
+    with pytest.raises(ValueError, match="Unsupported OSV operation"):
+        run_sync(OsvAdapter().run("query_package", {"q": "GHSA-q2x7-8rv6-6q7h"}))
 
 
 # --- EPSS ------------------------------------------------------------------------

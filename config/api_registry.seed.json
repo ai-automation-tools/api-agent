@@ -344,6 +344,44 @@
     }
   },
   {
+    "id": "osv",
+    "name": "OSV.dev",
+    "category": "cybersecurity-threat",
+    "description": "Open-source vulnerability database: one advisory by ID (GHSA, PYSEC, RUSTSEC, Go, CVE) with the affected package ecosystems, fixed versions, aliases, and references.",
+    "docs_url": "https://google.github.io/osv.dev/api/",
+    "auth": "none",
+    "base_url": "https://api.osv.dev",
+    "status": "validated",
+    "tags": [],
+    "research_use_cases": [
+      "which package versions fix an advisory",
+      "open-source dependency vulnerability advisory",
+      "map a GHSA or PYSEC advisory to its CVE alias"
+    ],
+    "supported_operations": [
+      "get_vulnerability"
+    ],
+    "risk_notes": [
+      "Passive read of published advisories only. This entry must never carry a scanning or submission operation.",
+      "Only the single-advisory GET is allowlisted; the package/version query endpoint is POST-only and is not wired.",
+      "Records come from many upstream databases (GitHub, PyPA, RustSec, Go); each advisory's own license is stated by its source, so cite the source database."
+    ],
+    "source_catalogs": [
+      "curated"
+    ],
+    "attribution": "Data from OSV.dev (https://osv.dev); advisory content is published by the originating database named in each record's ID prefix.",
+    "rate_limit_notes": [
+      "No documented key or quota; keep volume modest and fetch one advisory per call."
+    ],
+    "freshness": "Advisories are updated continuously by their source databases; compare `modified`.",
+    "commercial_use": "allowed",
+    "example_params": {
+      "get_vulnerability": {
+        "q": "GHSA-q2x7-8rv6-6q7h"
+      }
+    }
+  },
+  {
     "id": "restcountries",
     "name": "REST Countries",
     "category": "economics-development",
