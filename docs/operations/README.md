@@ -1,4 +1,14 @@
-# Operations
+<h1 align="center">⚙️ Operations</h1>
+
+<p align="center">
+  <em>How the maintainer's scheduled jobs work on this repo.</em>
+</p>
+
+<p align="center">
+  <a href="../README.md"><img src="https://img.shields.io/badge/%E2%86%A9-Docs-6B7280?style=for-the-badge" alt="Back to Docs"></a>
+</p>
+
+---
 
 How the maintainer's scheduled jobs work on this repo. They run on the maintainer's machine, not in the repo: a
 fresh clone has neither, and nothing in the repo needs them to work.
