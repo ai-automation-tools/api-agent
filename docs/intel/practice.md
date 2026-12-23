@@ -1,7 +1,35 @@
 # API Spec & Practice Changes
 
 > Maintained weekly by the Domain Intel routine. Newest first. Entries older than 90 days
-> move to `archive/<yyyy-Qn>.md`. Last updated: 2026-12-08.
+> move to `archive/<yyyy-Qn>.md`. Last updated: 2026-12-22.
+
+## 2026-12-22: OAuth 2.1 draft -18, still not an RFC
+
+- **What:** `draft-ietf-oauth-v2-1-18` is dated 2026-12-11. Its history lists a restriction of
+  access token values to the `token68` syntax and a reference to RFC 10027 on consent phishing.
+  It expires 2027-06-14.
+- **Why it matters here:** No registry adapter uses OAuth. Cite -18, and treat OAuth 2.1 as a
+  draft.
+- **Source:** https://www.ietf.org/archive/id/draft-ietf-oauth-v2-1-18.txt (retrieved 2026-12-22)
+
+## 2026-12-22: RateLimit header draft -12 uses `RateLimit` and `RateLimit-Policy`
+
+- **What:** `draft-ietf-httpapi-ratelimit-headers-12` (2026-11-20) defines two structured fields,
+  for example `RateLimit: "default";a=50;w=30`, where `a` is the available quota and `w` the
+  effective window. `RateLimit-Policy` carries the quota `q` and window `w`. When a response
+  also has `Retry-After`, `Retry-After` takes precedence.
+- **Why it matters here:** `RateLimit-Limit`, `-Remaining` and `-Reset` are older vendor or
+  early-draft forms. Parse whichever the provider documents. The portable
+  `rate-limit-and-quota-management` skill now says so.
+- **Source:** https://www.ietf.org/archive/id/draft-ietf-httpapi-ratelimit-headers-12.txt
+  (retrieved 2026-12-22)
+
+## 2026-12-22: checked, no change
+
+- **OpenAPI:** `3.2.1` (2026-09-10) is still the latest release
+  (https://github.com/OAI/OpenAPI-Specification/releases, retrieved 2026-12-22).
+- **OWASP API Security Top 10:** the site still shows the 2023 edition
+  (https://api-security.owasp.org/, retrieved 2026-12-22).
 
 ## 2026-12-08: checked, no change
 
@@ -29,15 +57,6 @@
 - **Why it matters here:** No action. No registry adapter uses OAuth. Treat OAuth 2.1 as a
   draft if a candidate API needs it.
 - **Source:** https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/ (retrieved 2026-11-10)
-
-## 2026-09-22: OAuth 2.1 draft revised again, still not an RFC
-
-- **What:** `draft-ietf-oauth-v2-1-16` was published 2026-09-02 (the previous revision, -15,
-  was 2026-03-02). It remains an active Internet-Draft with no assigned RFC number; the
-  working group's own milestone targets IESG submission in December 2026.
-- **Why it matters here:** No action needed — none of this registry's adapters are OAuth-gated
-  today. Worth knowing OAuth 2.1 still isn't final if a future candidate API needs OAuth.
-- **Source:** https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/ (retrieved 2026-09-22)
 
 ## Checked, nothing notable
 

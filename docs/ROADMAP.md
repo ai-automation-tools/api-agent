@@ -113,6 +113,7 @@ Nothing below blocks go-live.
 - [ ] **Exercise the MCP server against a real client**: `test_mcp_contract.py` records against a stub FastMCP. Nothing proves a real client can start `api_agent.server` and call the five tools; only the manual A02 check has.
 - [ ] **Surface provider deprecation and rate-limit headers as envelope warnings**: Frankfurter V1 already sends RFC 9745 `Deprecation` headers and Open-Meteo 1.8.0 adds `X-RateLimit-*` headers, but adapters drop response headers, so `ResultEnvelope.warnings` never shows them. Source: https://github.com/lineofflight/frankfurter/releases, https://github.com/open-meteo/open-meteo/releases (proposed by upkeep 2026-11-03)
 - [ ] `small` Bump `actions/checkout` and `actions/setup-python` in `.github/workflows/ci.yml` to the agent-workspace-builder pins (`@v7`); CI green
+- [ ] `small` **Identify the `openlibrary` adapter and record its limit**: it sends no identifying User-Agent, so it gets 1 request per second instead of 3, and its `rate_limit_notes` says no hard limit is documented. Take the contact email from `.env`, never a committed one. Source: https://openlibrary.org/developers/api (proposed by upkeep 2026-12-22)
 
 ---
 
