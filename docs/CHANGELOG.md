@@ -14,6 +14,10 @@
 
 ---
 
+## 2026-12-22
+
+- *Upkeep:* weekly refresh. Intel records Open-Meteo 1.9.0 to 1.10.1, Frankfurter v2.7.0, Open Library's 1 or 3 requests-per-second limits, OAuth 2.1 -18, the RateLimit header draft -12 and an OPM API candidate; September entries archived. `rate-limit-and-quota-management` now covers the draft `RateLimit` fields and its token bucket rejects a request larger than its capacity. Resources: two RFCs added. One roadmap proposal.
+
 ## 2026-12-18
 
 - *Docs:* docs sweep. `docs/operations/README.md` gets the folder header the other doc folders use; the `OPEN-QUESTIONS.md` link to AGENTS.md now points at *Automations and standing defaults*.
