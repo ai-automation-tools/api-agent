@@ -1,7 +1,51 @@
 # API Changes
 
 > Maintained weekly by the Domain Intel routine. Newest first. Entries older than 90 days
-> move to `archive/<yyyy-Qn>.md`. Last updated: 2026-12-08.
+> move to `archive/<yyyy-Qn>.md`. Last updated: 2026-12-22.
+
+## 2026-12-22: openmeteo: server 1.9.0 to 1.10.1 tighten request errors
+
+- **What:** `1.9.0` (2026-12-14) returns `400` for requests without coordinates, rejects start or
+  end dates that do not exist in the month, fails incomplete forecast streams on data errors,
+  removes ICON visibility and drops GeoSphere AROME Austria from `geosphere_seamless`. `1.10.0`
+  (2026-12-22) changes the direct normal irradiance calculation; `1.10.1` the same day is a CI
+  build fix. The notes name no auth or limit change.
+- **Why it matters here:** The `openmeteo` adapter does not request visibility. Treat a `400` as a
+  bad request to report, not to retry. Irradiance values may differ from earlier pulls. No
+  registry field was changed.
+- **Source:** https://github.com/open-meteo/open-meteo/releases (retrieved 2026-12-22)
+
+## 2026-12-22: frankfurter: v2.7.0 adds providers and returns 422 in two V2 cases
+
+- **What:** `v2.7.0` (2026-12-15) adds many central-bank, customs and crypto providers, returns
+  `422` for `format=csv` (use the `.csv` suffix) and for a base the selected providers never
+  quote (previously an empty list), and writes rates under 0.0001 as plain decimals. The notes
+  announce no V1 sunset.
+- **Why it matters here:** The adapter calls V1. A move to V2 should treat `422` as a request
+  error, not as "no data". No registry field was changed.
+- **Source:** https://github.com/lineofflight/frankfurter/releases (retrieved 2026-12-22)
+
+## 2026-12-22: openlibrary: documented rate limits are 1 or 3 requests per second
+
+- **What:** The developer page states 1 request per second for non-identified requests and 3 per
+  second for requests whose User-Agent names the application and a contact email. It also asks
+  clients to cache, not to spread requests across IPs and not to make bulk single-book calls.
+  The page does not say when the limits were introduced.
+- **Why it matters here:** The `openlibrary` adapter sends no identifying User-Agent, so pace it
+  at 1 request per second. The registry still says "no documented hard limit";
+  `rate_limit_notes` is outside this job's fields, so it is on the roadmap.
+- **Source:** https://openlibrary.org/developers/api (retrieved 2026-12-22)
+
+## 2026-12-22: checked, no change
+
+- **nominatim:** `v5.3.3` (2026-10-14) is still the latest release
+  (https://github.com/osm-search/Nominatim/releases, retrieved 2026-12-22).
+- **restcountries:** no auth, limit or sunset change since the 2026-12-08 entry
+  (https://restcountries.com/changelog, retrieved 2026-12-22).
+- **nvd:** newest announcement is still 2026-08-26 (https://www.nist.gov/itl/nvd, retrieved
+  2026-12-22).
+- **docs_url reachability:** no 404s. `fred` (timeout), `cisakev` and `secedgar` (403) refused
+  scripted requests, which is inconclusive; the CISA KEV JSON feed answered 200.
 
 ## 2026-12-08: restcountries: December changelog adds bot protection and an `Authorization` CORS header
 
@@ -150,16 +194,3 @@
   non-KEV CVEs. Treat missing CVSS/CPE as "not yet enriched", not "none", and prefer `cisakev`
   to confirm exploitation status. No registry field was changed.
 - **Source:** https://www.nist.gov/itl/nvd (retrieved 2026-10-06)
-
-## 2026-09-22: Frankfurter marks V1 responses as deprecated in favor of V2
-
-- **What:** Frankfurter `v2.4.0` (released 2026-09-09) added RFC 9745 `Deprecation` and
-  `Link` HTTP response headers to every V1 API response, pointing callers to V2. V1 still
-  works and no sunset date has been announced. The follow-up `v2.5.0`/`v2.5.1` releases
-  (2026-09-10) added new data providers and changed V2 range-query behavior: a live range
-  computation that gets rate-limited now returns 503 with `Retry-After`, and single-provider
-  cross-rate logic changed.
-- **Why it matters here:** The `frankfurter` registry entry and its adapter call V1. Nothing
-  breaks today, but plan a move to V2 before Frankfurter sets a sunset date. This run added
-  a line to the entry's `risk_notes` recording the deprecation signal.
-- **Source:** https://github.com/lineofflight/frankfurter/releases/tag/v2.4.0 (retrieved 2026-09-22)
