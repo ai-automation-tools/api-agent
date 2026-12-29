@@ -28,7 +28,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/status-MVP_Prototype-F59E0B?style=for-the-badge" alt="Status: MVP Prototype">
-  <img src="https://img.shields.io/badge/catalog-14_APIs-2ea44f?style=for-the-badge" alt="Catalog has 14 APIs">
+  <img src="https://img.shields.io/badge/catalog-16_APIs-2ea44f?style=for-the-badge" alt="Catalog has 16 APIs">
   <img src="https://img.shields.io/badge/org-ai--automation--tools-0078D4?style=for-the-badge&logo=github&logoColor=white" alt="Org: ai-automation-tools">
 </p>
 
@@ -45,9 +45,9 @@
 
 ## What this is
 
-One of the five specialized agent workspaces in the
+One of the specialized agent workspaces in the
 [`ai-automation-tools`](https://github.com/ai-automation-tools) organization. This one is the
-**public-API research surface** the other four call when they need sourced external data.
+**public-API research surface** the others call when they need sourced external data.
 
 API Agent is a registry-driven research scaffold. It searches a curated API catalog, builds a deterministic source plan, runs selected operations through adapters, stores normalized result envelopes, and returns source URLs, timestamps, records, warnings, cache references, and result IDs.
 
@@ -73,7 +73,7 @@ pytest
 ## What you can do
 
 > [!TIP]
-> **[📋 `docs/reference/CAPABILITIES.md`](docs/reference/CAPABILITIES.md) is the full reference** — all 14 APIs and
+> **[📋 `docs/reference/CAPABILITIES.md`](docs/reference/CAPABILITIES.md) is the full reference** — all 16 APIs and
 > every allowlisted operation with a copy-paste command line, plus the 10 CLI commands and the 5
 > MCP tools. It's generated from the registry and from the CLI/MCP source, so it can't drift from
 > what's actually installed.
