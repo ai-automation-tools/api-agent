@@ -14,6 +14,10 @@
 
 ---
 
+## 2026-12-28 (roadmap)
+
+- *Public release:* release-checklist gate closed. CI actions pinned by commit SHA (`checkout` v7.0.1, `setup-python` v7.1.0, which also closes the Later bump item), `.github/CODEOWNERS` added, and the README's API count corrected from 14 to 16. A06, A07, A08, B04 and C10 pass in [`reports/2026-12-28-release-checklist.md`](reports/2026-12-28-release-checklist.md).
+
 ## 2026-12-22
 
 - *Upkeep:* weekly refresh. Intel records Open-Meteo 1.9.0 to 1.10.1, Frankfurter v2.7.0, Open Library's 1 or 3 requests-per-second limits, OAuth 2.1 -18, the RateLimit header draft -12 and an OPM API candidate; September entries archived. `rate-limit-and-quota-management` now covers the draft `RateLimit` fields and its token bucket rejects a request larger than its capacity. Resources: two RFCs added. One roadmap proposal.
