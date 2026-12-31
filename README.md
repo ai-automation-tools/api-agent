@@ -28,6 +28,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/status-MVP_Prototype-F59E0B?style=for-the-badge" alt="Status: MVP Prototype">
+  <img src="https://img.shields.io/badge/stage-public_since_2026--12--30-2ea44f?style=for-the-badge" alt="Public since 2026-12-30">
   <img src="https://img.shields.io/badge/catalog-16_APIs-2ea44f?style=for-the-badge" alt="Catalog has 16 APIs">
   <img src="https://img.shields.io/badge/org-ai--automation--tools-0078D4?style=for-the-badge&logo=github&logoColor=white" alt="Org: ai-automation-tools">
 </p>

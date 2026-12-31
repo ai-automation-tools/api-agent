@@ -14,6 +14,10 @@
 
 ---
 
+## 2026-12-30
+
+- *Public release:* the repository was made public and Dependabot version updates (`pip`, `github-actions`) were added.
+
 ## 2026-12-28 (roadmap)
 
 - *Public release:* release-checklist gate closed. CI actions pinned by commit SHA (`checkout` v7.0.1, `setup-python` v7.1.0, which also closes the Later bump item), `.github/CODEOWNERS` added, and the README's API count corrected from 14 to 16. A06, A07, A08, B04 and C10 pass in [`reports/2026-12-28-release-checklist.md`](reports/2026-12-28-release-checklist.md).
