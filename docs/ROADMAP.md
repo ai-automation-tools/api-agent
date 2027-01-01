@@ -106,6 +106,9 @@ marks one only the owner can do.
 
 Nothing below blocks go-live.
 
+- [ ] **Cronsole template catalog**: publish the work a user would schedule as Cronsole templates (Registry v1, ids `api-agent-<job>`, one pack `api-agent`): the live adapter check (`python scripts/smoke_test_adapters.py`) and the catalog review queue (`python scripts/refresh_catalog.py`). Done when: a builder script modelled on edge-spectrum's `site/scripts/build-registry.mjs` writes deterministic LF bytes with a sha256 index, has a `--check` mode that CI runs, and the README links each template's gallery page (`https://cronsole.ai-automation-tools.dev/#/t/<id>`). Templates use only commands the repo has. Rule: the org's Cronsole catalog playbook (proposed by graduate 2026-12-31)
+- [ ] **Serve the Cronsole catalog** 🔒 Needs owner: this workspace has no homepage host, so decide where `/registry/` is served. Done when: `/registry/index.json` is live with `Access-Control-Allow-Origin: *`, a daily *Registry drift* check confirms it and Cronsole's gallery lists it (proposed by graduate 2026-12-31)
+
 ### 🔭 Later
 
 - [ ] **Reach 15 validated adapters**: Eleven validated no-auth adapters exist against a phase-1 target of 15. Depth inside existing categories, not new categories, is what is missing.
